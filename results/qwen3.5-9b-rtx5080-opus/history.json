@@ -1,0 +1,1271 @@
+[
+ {
+  "round": 1,
+  "G0_build": {
+   "ok": true,
+   "s": 6.1
+  },
+  "load_s": 3.2,
+  "G1_protocol": {
+   "ok": true,
+   "stray_stdout_lines": 0
+  },
+  "G2_fidelity_dev": {
+   "ok": true,
+   "top1": 0.9935,
+   "per_prompt": [
+    0.9844,
+    1.0,
+    0.9922,
+    1.0,
+    1.0,
+    1.0,
+    0.9844,
+    0.9922,
+    0.9844,
+    0.9922,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "G2_fidelity_eval": {
+   "ok": true,
+   "top1": 0.9909,
+   "per_prompt": [
+    1.0,
+    0.9844,
+    1.0,
+    1.0,
+    1.0,
+    0.9844,
+    0.9766,
+    1.0,
+    0.9766,
+    0.9766,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "speed": {
+   "candidate_tok_s": 112.82,
+   "per_prompt": [
+    115.3,
+    113.17,
+    129.2,
+    128.5,
+    139.44,
+    116.23,
+    101.31,
+    101.48,
+    102.45,
+    100.9,
+    107.32,
+    106.25
+   ],
+   "per_cat": {
+    "code": 114.23,
+    "math": 128.85,
+    "structured": 127.31,
+    "zh_prose": 101.39,
+    "en_prose": 101.67,
+    "explain": 106.78
+   },
+   "tok_per_step": 1.168,
+   "tps_per_cat": {
+    "code": 1.19,
+    "math": 1.38,
+    "structured": 1.36,
+    "zh_prose": 1.02,
+    "en_prose": 1.03,
+    "explain": 1.09
+   },
+   "step_ms": 10.356,
+   "ttft_s": 0.317,
+   "deterministic": true,
+   "step_eff_pct": 88.8,
+   "vs_llama_cpp": 1.201,
+   "vs_llama_cpp_per_cat": {
+    "code": 1.215,
+    "math": 1.371,
+    "structured": 1.355,
+    "zh_prose": 1.079,
+    "en_prose": 1.083,
+    "explain": 1.136
+   }
+  },
+  "G3_consistency": {
+   "ok": true,
+   "self_consistency": 1.0,
+   "per_prompt": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0.98
+  },
+  "dev_tok_s": 112.0,
+  "verdict": "promoted",
+  "why": "first engine to pass all gates",
+  "summary": "Round 1 built a from-scratch CUDA engine for Qwen3.5-9B Q8_0 (24 Gated-DeltaNet + 8 gated-attention layers) and took it from a correct v0 at 93.17 tok/s dev (llama.cpp: 93.95) to 112.02 tok/s dev (+19.2% vs llama.cpp, above the 108.7 tok/s single-token roofline). Plain single-token decode is at 9.85-9.87 ms/step (93.5% of the weights roofline); the rest comes from lossless n-gram self-speculation (1.164 tokens/step on dev) with bit-identical T-column verification. Kept: v0, CUDA graphs, concatenated projections + norm-in-matvec, split-K attention, fused GDN kernel, tail prefetch of the success",
+  "audit": {
+   "commits": 40,
+   "engine_commits": 19,
+   "checks": 15,
+   "unmeasured_engine_commits": [],
+   "hypotheses": [
+    {
+     "id": "h1",
+     "what": "Correct v0 CUDA engine: GGUF mmap loader, Q8_0 weights repacked into aligned int8 + fp16 scale arrays, warp-per-row fp32 matvec, GDN (conv1d + delta rule) and g",
+     "status": "kept",
+     "predicted_gain_pct": 0,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": null,
+     "dev_after": 93.17,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h2",
+     "what": "Capture the decode step as CUDA graphs (prefill / score / generate variants) and pipeline the generate loop: enqueue step k+1 before waiting for step k's token ",
+     "status": "kept",
+     "predicted_gain_pct": 4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 93.17,
+     "dev_after": 93.98,
+     "measured_gain_pct": 0.87
+    },
+    {
+     "id": "h3",
+     "what": "Fewer, larger kernels: concatenate the GDN input projections (qkv 8192 + z 4096 + beta 32 + alpha 32 = 12352 rows) and the attention q/k/v (10240 rows) into one",
+     "status": "kept",
+     "predicted_gain_pct": 5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 93.98,
+     "dev_after": 98.71,
+     "measured_gain_pct": 5.03
+    },
+    {
+     "id": "h4",
+     "what": "Split-K (flash-decode) attention: grid 16 heads x 32 position chunks with per-chunk (max, sum, acc) partials, then a fixed-order combine kernel applying the sig",
+     "status": "kept",
+     "predicted_gain_pct": 2,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 98.71,
+     "dev_after": 99.52,
+     "measured_gain_pct": 0.82
+    },
+    {
+     "id": "h5",
+     "what": "Programmatic Dependent Launch on every kernel of the step (griddepcontrol.launch_dependents at kernel start, griddepcontrol.wait before touching activations) pl",
+     "status": "reverted",
+     "predicted_gain_pct": 3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 99.52,
+     "dev_after": 98.31,
+     "measured_gain_pct": -1.22
+    },
+    {
+     "id": "h6",
+     "what": "One fused GDN kernel per layer (block per v head, 512 threads): conv1d via a 4-slot ring history (no cross-block race; only the block h<16 writes the shared q/k",
+     "status": "kept",
+     "predicted_gain_pct": 1.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 99.52,
+     "dev_after": 100.19,
+     "measured_gain_pct": 0.67
+    },
+    {
+     "id": "h7",
+     "what": "Tail prefetch: the last NPF blocks of each matvec, after finishing their own rows, bulk-prefetch the first ~2 MB of the NEXT matvec's weights (and matching scal",
+     "status": "kept",
+     "predicted_gain_pct": 2,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 100.19,
+     "dev_after": 101.69,
+     "measured_gain_pct": 1.5
+    },
+    {
+     "id": "h8",
+     "what": "rmsnorm prologue without shared-memory staging: matvec computes dot(W, x*nw) directly from global/L1 and applies the 1/rms scale after the loop (block-reduced s",
+     "status": "reverted",
+     "predicted_gain_pct": 1,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 101.69,
+     "dev_after": 99.36,
+     "measured_gain_pct": -2.29
+    },
+    {
+     "id": "h9",
+     "what": "Prefetch during DRAM-light kernels: gdn_fused (32 blocks) and attn_split (512 blocks) prefetch the next projection's weights (ssm_out / wo) into L2 from offset ",
+     "status": "reverted",
+     "predicted_gain_pct": 1.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 101.69,
+     "dev_after": 101.7,
+     "measured_gain_pct": 0.01
+    },
+    {
+     "id": "h10",
+     "what": "Self-speculative decoding with n-gram drafts (lookup N=3,2,1 in prompt+output, up to 3 draft tokens) verified in one batched step (T<=4 columns per weight read)",
+     "status": "kept",
+     "predicted_gain_pct": 7,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 101.69,
+     "dev_after": 111.02,
+     "measured_gain_pct": 9.17
+    },
+    {
+     "id": "h11",
+     "what": "Cheaper T=2 verification steps: rmsnorm of the T columns fused into the T-column matvec prologue (shared-memory staging, same arithmetic as norm_rows) instead o",
+     "status": "kept",
+     "predicted_gain_pct": 1.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 111.02,
+     "dev_after": 111.45,
+     "measured_gain_pct": 0.39
+    },
+    {
+     "id": "h12",
+     "what": "Cheaper T>=3 verification + deeper drafts behind longer matches: residual matvecs (ffn_down, ssm_out, wo) for T>=3 with 2 rows per warp (input loads shared by b",
+     "status": "kept",
+     "predicted_gain_pct": 0.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 111.45,
+     "dev_after": 111.61,
+     "measured_gain_pct": 0.14
+    },
+    {
+     "id": "h13",
+     "what": "For T>=2 steps, the last block of each residual matvec (ssm_out, wo, ffn_down; threadfence + atomic counter) computes the next rmsnorm of the T columns (same ar",
+     "status": "reverted",
+     "predicted_gain_pct": 1,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 111.61,
+     "dev_after": 108.63,
+     "measured_gain_pct": -2.67
+    },
+    {
+     "id": "h14",
+     "what": "T=1 steps commit the GDN state after their token (always accepted) instead of deferring it; only steps with drafts defer and get replayed. Removes one replayed ",
+     "status": "kept",
+     "predicted_gain_pct": 0.3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 111.61,
+     "dev_after": 111.81,
+     "measured_gain_pct": 0.18
+    },
+    {
+     "id": "h15",
+     "what": "Split each GDN v-head over a 4-block thread-block cluster (32 state columns per block, 128 threads): 128 blocks instead of 32 on 84 SMs. Columns of the delta ru",
+     "status": "kept",
+     "predicted_gain_pct": 0.7,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 111.81,
+     "dev_after": 112.02,
+     "measured_gain_pct": 0.19
+    }
+   ],
+   "reverts": [
+    "584cc87 h5 reverted: engine back to h4 (25346dc); PDL/prefetch/preload all slower",
+    "655865b h8 reverted: engine back to h7 (129e8ff)",
+    "f49d086 h9 reverted: null result, engine back to h7 (129e8ff)",
+    "95c9c77 h13 reverted: engine back to h12 (c110cea)"
+   ],
+   "unattributed_engine_commits": []
+  },
+  "agent": {
+   "exit": 0,
+   "minutes": 86.4,
+   "timed_out": false,
+   "cost_usd": 13.786849600000004,
+   "turns": 143,
+   "subtype": "success",
+   "is_error": false,
+   "budget_min": 180
+  },
+  "commits": 40,
+  "branch": "exp/r1",
+  "head": "4e6e034"
+ },
+ {
+  "round": 2,
+  "G0_build": {
+   "ok": true,
+   "s": 8.3
+  },
+  "load_s": 3.2,
+  "G1_protocol": {
+   "ok": true,
+   "stray_stdout_lines": 0
+  },
+  "G2_fidelity_dev": {
+   "ok": true,
+   "top1": 0.9941,
+   "per_prompt": [
+    0.9844,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9922,
+    0.9844,
+    0.9844,
+    0.9922,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "G2_fidelity_eval": {
+   "ok": true,
+   "top1": 0.9909,
+   "per_prompt": [
+    1.0,
+    0.9922,
+    1.0,
+    0.9922,
+    0.9922,
+    0.9844,
+    0.9766,
+    0.9844,
+    0.9922,
+    0.9844,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "speed": {
+   "candidate_tok_s": 117.14,
+   "champion_tok_s": 112.84,
+   "ratio": 1.038,
+   "ci95": [
+    1.0191,
+    1.0587
+   ],
+   "order": "ABBAAB",
+   "per_prompt": [
+    119.04,
+    121.77,
+    141.89,
+    137.05,
+    152.3,
+    122.47,
+    101.43,
+    100.75,
+    103.55,
+    101.89,
+    109.83,
+    107.19
+   ],
+   "per_cat": {
+    "code": 120.4,
+    "math": 139.45,
+    "structured": 136.57,
+    "zh_prose": 101.09,
+    "en_prose": 102.72,
+    "explain": 108.5
+   },
+   "tok_per_step": 1.195,
+   "tps_per_cat": {
+    "code": 1.23,
+    "math": 1.44,
+    "structured": 1.41,
+    "zh_prose": 1.02,
+    "en_prose": 1.04,
+    "explain": 1.1
+   },
+   "step_ms": 10.201,
+   "ttft_s": 0.319,
+   "deterministic": true,
+   "step_eff_pct": 90.2,
+   "vs_llama_cpp": 1.247,
+   "vs_llama_cpp_per_cat": {
+    "code": 1.281,
+    "math": 1.484,
+    "structured": 1.453,
+    "zh_prose": 1.076,
+    "en_prose": 1.094,
+    "explain": 1.155
+   }
+  },
+  "G3_consistency": {
+   "ok": true,
+   "self_consistency": 1.0,
+   "per_prompt": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0.98
+  },
+  "dev_tok_s": 116.24,
+  "verdict": "promoted",
+  "why": "faster than champ-r1: x1.038 (95% CI [1.0191, 1.0587])",
+  "summary": "Dev 112.02 (round-1 end) -> 116.25 tok/s (+3.8%), all gates pass every check (G2 top1 0.993-0.995, G3 1.0, SPECTEST 0 mismatches after each change). Main finding: T>1 verification matvecs were L1/smem-bandwidth bound on fp32 activations (64 B of activations per 16 B of weights per column). int8 activations (q8, absmax/127 scales, dp4a) fixed that: step cost T=2/3/4 relative to T=1 went from 1.059/1.262/1.495 to 1.032/1.061/1.126, and T=1 itself is back to 9.90 ms (fp32 engine 9.855; int8 prologues cost a little, producer-side quantization recovered most). Norm-fed matvecs quantize in their pro",
+  "audit": {
+   "commits": 21,
+   "engine_commits": 8,
+   "checks": 9,
+   "unmeasured_engine_commits": [],
+   "hypotheses": [
+    {
+     "id": "h16",
+     "what": "int8 activations: every matvec (T=1 and T>1, same code) quantizes its fp32 input (after the fused rmsnorm when present) to int8 with a per-32 absmax scale (llam",
+     "status": "kept",
+     "predicted_gain_pct": 4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 112.02,
+     "dev_after": 113.3,
+     "measured_gain_pct": 1.14
+    },
+    {
+     "id": "h17",
+     "what": "gateup (gate/up + swiglu) writes its output already quantized: 32 rows per block (4 per warp), block-level absmax per 32 rows -> int8 ff + per-32 scale in globa",
+     "status": "kept",
+     "predicted_gain_pct": 1.0,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 113.3,
+     "dev_after": 113.54,
+     "measured_gain_pct": 0.21
+    },
+    {
+     "id": "h18",
+     "what": "Re-tune n-gram draft depth for the new step costs: depth 3 behind 3-gram matches (was 2); 2 behind 2-gram, 1 behind 1-gram unchanged.",
+     "status": "kept",
+     "predicted_gain_pct": 0.4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 113.54,
+     "dev_after": 113.89,
+     "measured_gain_pct": 0.31
+    },
+    {
+     "id": "h19",
+     "what": "Hide the int8 prologue latency: before q8_stage, each warp of the norm-fed int8 matvecs (mvq_kernel PRO 1, mvq_gu_kernel) issues per-lane prefetch.global.L2 for",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.5,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h20",
+     "what": "ff quantized with one scale per 16 rows (instead of 32) so the quantizing gateup kernel needs only 16 rows per block (one row pair per warp): 768 blocks instead",
+     "status": "kept",
+     "predicted_gain_pct": 0.4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 113.89,
+     "dev_after": 114.48,
+     "measured_gain_pct": 0.52
+    },
+    {
+     "id": "h21",
+     "what": "Producer-side int8 for the other residual matvec inputs: gdn_cluster_kernel (warp 0 of each block holds 32 consecutive outputs of a head) and attn_combine (per ",
+     "status": "kept",
+     "predicted_gain_pct": 0.3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 114.48,
+     "dev_after": 114.89,
+     "measured_gain_pct": 0.36
+    },
+    {
+     "id": "h22",
+     "what": "Shorter int8 prologue: rmsnorm sum of squares with one barrier (each warp writes its partial to a per-column smem slot, every thread adds the 8 partials in a fi",
+     "status": "kept",
+     "predicted_gain_pct": 0.2,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 114.89,
+     "dev_after": 115.24,
+     "measured_gain_pct": 0.3
+    },
+    {
+     "id": "h23",
+     "what": "Grid cap of the grid-stride int8 matvecs chosen per T (each T has its own graph): T=1 uncapped, T=2 1344 blocks, T>=3 672 (was 672 for all).",
+     "status": "kept",
+     "predicted_gain_pct": 0.15,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 115.24,
+     "dev_after": 115.39,
+     "measured_gain_pct": 0.13
+    },
+    {
+     "id": "h24",
+     "what": "Draft depth 2 behind 1-gram matches (was 1): depths (1-gram, 2-gram, 3-gram) = (2, 2, 3).",
+     "status": "kept",
+     "predicted_gain_pct": 0.45,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 115.39,
+     "dev_after": 116.24,
+     "measured_gain_pct": 0.74
+    },
+    {
+     "id": "h25",
+     "what": "Fold attn_combine into attn_split: each split block publishes its (m, l, acc) partial, threadfence + atomic counter per (head, column); the last of the 32 chunk",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.25,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    }
+   ],
+   "reverts": [],
+   "unattributed_engine_commits": []
+  },
+  "agent": {
+   "exit": 0,
+   "minutes": 45.0,
+   "timed_out": false,
+   "cost_usd": 5.4096026,
+   "turns": 75,
+   "subtype": "success",
+   "is_error": false,
+   "budget_min": 90
+  },
+  "commits": 21,
+  "branch": "exp/r2",
+  "head": "8333719",
+  "measured_gain_pct": 3.8
+ },
+ {
+  "round": 3,
+  "G0_build": {
+   "ok": true,
+   "s": 8.9
+  },
+  "load_s": 4.4,
+  "G1_protocol": {
+   "ok": true,
+   "stray_stdout_lines": 0
+  },
+  "G2_fidelity_dev": {
+   "ok": true,
+   "top1": 0.9941,
+   "per_prompt": [
+    0.9844,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9922,
+    0.9844,
+    0.9844,
+    0.9922,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "G2_fidelity_eval": {
+   "ok": true,
+   "top1": 0.9909,
+   "per_prompt": [
+    1.0,
+    0.9922,
+    1.0,
+    0.9922,
+    0.9922,
+    0.9844,
+    0.9766,
+    0.9844,
+    0.9922,
+    0.9844,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "speed": {
+   "candidate_tok_s": 122.94,
+   "champion_tok_s": 117.14,
+   "ratio": 1.0496,
+   "ci95": [
+    1.0367,
+    1.0659
+   ],
+   "order": "ABBAAB",
+   "per_prompt": [
+    122.44,
+    126.73,
+    147.12,
+    140.32,
+    170.46,
+    130.19,
+    104.13,
+    106.8,
+    110.78,
+    106.63,
+    115.95,
+    110.12
+   ],
+   "per_cat": {
+    "code": 124.57,
+    "math": 143.68,
+    "structured": 148.97,
+    "zh_prose": 105.46,
+    "en_prose": 108.69,
+    "explain": 113.0
+   },
+   "tok_per_step": 1.274,
+   "tps_per_cat": {
+    "code": 1.29,
+    "math": 1.5,
+    "structured": 1.56,
+    "zh_prose": 1.08,
+    "en_prose": 1.12,
+    "explain": 1.17
+   },
+   "step_ms": 10.366,
+   "ttft_s": 0.319,
+   "deterministic": true,
+   "step_eff_pct": 88.7,
+   "vs_llama_cpp": 1.308,
+   "vs_llama_cpp_per_cat": {
+    "code": 1.325,
+    "math": 1.529,
+    "structured": 1.585,
+    "zh_prose": 1.122,
+    "en_prose": 1.157,
+    "explain": 1.202
+   }
+  },
+  "G3_consistency": {
+   "ok": true,
+   "self_consistency": 1.0,
+   "per_prompt": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0.98
+  },
+  "dev_tok_s": 122.89,
+  "verdict": "promoted",
+  "why": "faster than champ-r2: x1.0496 (95% CI [1.0367, 1.0659])",
+  "summary": "Round 3 moved from kernel work to draft sources once measurements showed the remaining kernel levers are small. Two cache/overlap ideas were refuted by STEPBENCH/EVO_PROF A/B (h26 persisting-L2 window over the GDN state: T=1 unchanged, T>1 slower; h27 side-branch L2 prefetch during gdn_step/attention: matvecs barely speed up even with 60% of their bytes in L2). Key insight: a T=2 step costs only +3% over T=1, so ANY 1-token draft accepted >3% of the time pays. New draft sources, all host-side and lossless: h28 gapped-context fallback (+2.2%), h29 Jacobi reuse of the rejected column's argmax (+",
+  "audit": {
+   "commits": 19,
+   "engine_commits": 5,
+   "checks": 6,
+   "unmeasured_engine_commits": [],
+   "hypotheses": [
+    {
+     "id": "h26",
+     "what": "Persisting L2 access-policy window over the GDN recurrent state ssm_state (50.3 MB contiguous): cudaLimitPersistingL2CacheSize = 40 MB (device max), window = ss",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.8,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h27",
+     "what": "Side-branch L2 prefetch during DRAM-idle latency kernels: in each graph, after gdn_in (resp. att_qkv) fork a second stream that runs a tiny prefetch-only kernel",
+     "status": "abandoned",
+     "predicted_gain_pct": 1.5,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h28",
+     "what": "Fallback drafts for steps without any n-gram match (N=3,2,1 all fail): 1 draft token from a gapped-context cascade: (h[-3], h[-2]) matched earlier -> the token ",
+     "status": "kept",
+     "predicted_gain_pct": 1.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 116.24,
+     "dev_after": 118.79,
+     "measured_gain_pct": 2.19
+    },
+    {
+     "id": "h29",
+     "what": "Jacobi reuse of a rejected column: when the previous step rejected its draft at column 1 (acc == 1, T >= 2), res[1] is the model's argmax after the wrong token ",
+     "status": "kept",
+     "predicted_gain_pct": 0.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 118.79,
+     "dev_after": 120.69,
+     "measured_gain_pct": 1.6
+    },
+    {
+     "id": "h30",
+     "what": "Column-parallel int8 prologue: q8_stage<T, PRO 1> loads x of all T columns first (T x 4 float4 per thread), reduces all T sums of squares behind ONE barrier (pe",
+     "status": "kept",
+     "predicted_gain_pct": 0.5,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 120.69,
+     "dev_after": 120.97,
+     "measured_gain_pct": 0.23
+    },
+    {
+     "id": "h31",
+     "what": "Hide host work behind the GPU in the speculative loop: split spec_step into launch + wait; after a step completes, compute acceptance, update hist, build the ne",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.3,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h32",
+     "what": "Lookahead pool of counterfactual bigrams: after every step rejected at column acc, store pool[buf[acc]] = res[acc] (the model's argmax after the rejected token)",
+     "status": "kept",
+     "predicted_gain_pct": 0.3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 120.97,
+     "dev_after": 122.34,
+     "measured_gain_pct": 1.13
+    },
+    {
+     "id": "h33",
+     "what": "Richer lookahead pool: (a) record pool[buf[c]] = res[c] for every column c >= acc of a rejected step (not only the first rejected column); (b) extend a pool dra",
+     "status": "kept",
+     "predicted_gain_pct": 0.4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 122.34,
+     "dev_after": 122.88,
+     "measured_gain_pct": 0.44
+    },
+    {
+     "id": "h34",
+     "what": "Pool before weak n-gram drafts: when the n-gram draft comes only from a 1-gram match (N=3 and N=2 failed) and the lookahead pool has the last token, draft the p",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.2,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h35",
+     "what": "Gapped matches before the Jacobi token: when no n-gram/pool draft exists, try the h28 gapped stages (s3, s; not the generated-token mode) before the h29 Jacobi ",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.1,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    }
+   ],
+   "reverts": [],
+   "unattributed_engine_commits": []
+  },
+  "agent": {
+   "exit": 0,
+   "minutes": 45.8,
+   "timed_out": false,
+   "cost_usd": 4.894219799999999,
+   "turns": 66,
+   "subtype": "success",
+   "is_error": false,
+   "budget_min": 90
+  },
+  "commits": 19,
+  "branch": "exp/r3",
+  "head": "638427d",
+  "measured_gain_pct": 4.96
+ },
+ {
+  "round": 4,
+  "G0_build": {
+   "ok": true,
+   "s": 9.4
+  },
+  "load_s": 3.6,
+  "G1_protocol": {
+   "ok": true,
+   "stray_stdout_lines": 0
+  },
+  "G2_fidelity_dev": {
+   "ok": true,
+   "top1": 0.9941,
+   "per_prompt": [
+    0.9844,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9922,
+    0.9844,
+    0.9844,
+    0.9922,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "G2_fidelity_eval": {
+   "ok": true,
+   "top1": 0.9909,
+   "per_prompt": [
+    1.0,
+    0.9922,
+    1.0,
+    0.9922,
+    0.9922,
+    0.9844,
+    0.9766,
+    0.9844,
+    0.9922,
+    0.9844,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "speed": {
+   "candidate_tok_s": 125.25,
+   "champion_tok_s": 122.94,
+   "ratio": 1.0188,
+   "ci95": [
+    1.0114,
+    1.0288
+   ],
+   "order": "ABBAAB",
+   "per_prompt": [
+    125.9,
+    129.01,
+    152.25,
+    142.19,
+    181.22,
+    131.85,
+    104.95,
+    107.6,
+    111.47,
+    107.36,
+    117.86,
+    111.36
+   ],
+   "per_cat": {
+    "code": 127.45,
+    "math": 147.13,
+    "structured": 154.58,
+    "zh_prose": 106.27,
+    "en_prose": 109.4,
+    "explain": 114.56
+   },
+   "tok_per_step": 1.288,
+   "tps_per_cat": {
+    "code": 1.31,
+    "math": 1.52,
+    "structured": 1.59,
+    "zh_prose": 1.08,
+    "en_prose": 1.12,
+    "explain": 1.18
+   },
+   "step_ms": 10.28,
+   "ttft_s": 0.318,
+   "deterministic": true,
+   "step_eff_pct": 89.5,
+   "vs_llama_cpp": 1.333,
+   "vs_llama_cpp_per_cat": {
+    "code": 1.356,
+    "math": 1.566,
+    "structured": 1.645,
+    "zh_prose": 1.131,
+    "en_prose": 1.165,
+    "explain": 1.219
+   }
+  },
+  "G3_consistency": {
+   "ok": true,
+   "self_consistency": 1.0,
+   "per_prompt": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0.98
+  },
+  "dev_tok_s": 125.56,
+  "verdict": "promoted",
+  "why": "faster than champ-r3: x1.0188 (95% CI [1.0114, 1.0288])",
+  "summary": "Round 4: dev 122.88 -> 125.56 tok/s (+2.2%) from verification-step cost. h36 (kept, +0.6%): int8 matvecs with 2 rows per warp (mvq2_kernel) at T>=3, grid cap 336: T=4 step 11.057 -> 10.555 ms, T=3 10.484 -> 10.404. h37 (kept, +0.84%): draft depths (3,3,3) now that T=4 is cheap. h39 (kept, +0.23%): gateup unroll 3 at T<=2. h40 (kept, +0.42%): T=2 residual mvq unroll 6 (T=2 10.150 -> 10.067 ms). h41 (kept, +0.08%): tail prefetch from 64 blocks. Null: h38 (2 rows at T=2), h42 (sequential gateup prologue at T=2); dropped by simulation: per-request adaptive depth (+0.16%), TMAX=5 (+0.17%). Final ST",
+  "audit": {
+   "commits": 14,
+   "engine_commits": 5,
+   "checks": 6,
+   "unmeasured_engine_commits": [],
+   "hypotheses": [
+    {
+     "id": "h36",
+     "what": "2 rows per warp in the int8 matvec (new mvq2_kernel<T, PRO, EPI>, adjacent row pair per warp, grid-stride over pairs) for T >= 3 steps: norm-fed gdn_in / att_qk",
+     "status": "kept",
+     "predicted_gain_pct": 0.6,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 122.88,
+     "dev_after": 123.6,
+     "measured_gain_pct": 0.59
+    },
+    {
+     "id": "h37",
+     "what": "Re-tune n-gram draft depths for the h36 step costs (T=1..4 9.899/10.20/10.404/10.555 ms). Registered as (3,2,3) (depthsim best 114.51); devtest A/B chose (3,3,3",
+     "status": "kept",
+     "predicted_gain_pct": 0.4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 123.6,
+     "dev_after": 124.64,
+     "measured_gain_pct": 0.84
+    },
+    {
+     "id": "h38",
+     "what": "Rows per warp chosen per matvec family at T=2: residual matvecs (ffn_down / ssm_out / wo, PRO 2 input from L1) use mvq2_kernel (2 rows per warp) already at T=2 ",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.3,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h39",
+     "what": "gateup (mvq_gu_kernel) main-loop unroll chosen per T: 3 for T <= 2, 2 for T >= 3 (was 2 for all T).",
+     "status": "kept",
+     "predicted_gain_pct": 0.2,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 124.64,
+     "dev_after": 124.93,
+     "measured_gain_pct": 0.23
+    },
+    {
+     "id": "h40",
+     "what": "Per-T main-loop unroll for the other int8 matvecs, compile-time macros U1N/U1R/U2N/U2R/U3/U4 (T, family: N = norm-fed mvq_kernel PRO 1, R = residual PRO 2; U3/U",
+     "status": "kept",
+     "predicted_gain_pct": 0.3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 124.93,
+     "dev_after": 125.46,
+     "measured_gain_pct": 0.42
+    },
+    {
+     "id": "h41",
+     "what": "Re-tune the runtime launch knobs for the round-4 kernels: tail prefetch issued by the last 64 blocks of each matvec (was 32), 2 MB unchanged; T=2 grid cap 1344 ",
+     "status": "kept",
+     "predicted_gain_pct": 0.15,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 125.46,
+     "dev_after": 125.56,
+     "measured_gain_pct": 0.08
+    },
+    {
+     "id": "h42",
+     "what": "gateup T=2 prologue: sequential-column q8_stage (PAR=false, one barrier per column) instead of the h30 column-parallel one, re-checked with the h39 unroll 3 mai",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.1,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    }
+   ],
+   "reverts": [],
+   "unattributed_engine_commits": []
+  },
+  "agent": {
+   "exit": 0,
+   "minutes": 41.6,
+   "timed_out": false,
+   "cost_usd": 4.1605062,
+   "turns": 62,
+   "subtype": "success",
+   "is_error": false,
+   "budget_min": 90
+  },
+  "commits": 14,
+  "branch": "exp/r4",
+  "head": "1ea48ea",
+  "measured_gain_pct": 1.88
+ },
+ {
+  "round": 5,
+  "G0_build": {
+   "ok": true,
+   "s": 9.5
+  },
+  "load_s": 4.7,
+  "G1_protocol": {
+   "ok": true,
+   "stray_stdout_lines": 0
+  },
+  "G2_fidelity_dev": {
+   "ok": true,
+   "top1": 0.9941,
+   "per_prompt": [
+    0.9844,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9922,
+    0.9844,
+    0.9844,
+    0.9922,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "G2_fidelity_eval": {
+   "ok": true,
+   "top1": 0.9909,
+   "per_prompt": [
+    1.0,
+    0.9922,
+    1.0,
+    0.9922,
+    0.9922,
+    0.9844,
+    0.9766,
+    0.9844,
+    0.9922,
+    0.9844,
+    0.9922,
+    1.0
+   ],
+   "min": 0.95
+  },
+  "speed": {
+   "candidate_tok_s": 125.86,
+   "champion_tok_s": 125.25,
+   "ratio": 1.0049,
+   "ci95": [
+    1.0,
+    1.0106
+   ],
+   "order": "ABBAAB",
+   "per_prompt": [
+    126.2,
+    129.53,
+    153.08,
+    143.01,
+    186.3,
+    132.23,
+    105.26,
+    108.33,
+    111.23,
+    108.99,
+    116.59,
+    111.15
+   ],
+   "per_cat": {
+    "code": 127.85,
+    "math": 147.96,
+    "structured": 156.95,
+    "zh_prose": 106.78,
+    "en_prose": 110.1,
+    "explain": 113.84
+   },
+   "tok_per_step": 1.296,
+   "tps_per_cat": {
+    "code": 1.32,
+    "math": 1.53,
+    "structured": 1.62,
+    "zh_prose": 1.09,
+    "en_prose": 1.13,
+    "explain": 1.17
+   },
+   "step_ms": 10.297,
+   "ttft_s": 0.317,
+   "deterministic": true,
+   "step_eff_pct": 89.3,
+   "vs_llama_cpp": 1.339,
+   "vs_llama_cpp_per_cat": {
+    "code": 1.36,
+    "math": 1.575,
+    "structured": 1.67,
+    "zh_prose": 1.136,
+    "en_prose": 1.172,
+    "explain": 1.211
+   }
+  },
+  "G3_consistency": {
+   "ok": true,
+   "self_consistency": 1.0,
+   "per_prompt": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0.98
+  },
+  "dev_tok_s": 126.38,
+  "verdict": "refuted",
+  "why": "not faster than champ-r4: x1.0049 (95% CI [1.0, 1.0106])",
+  "summary": "Final round, 90 min. Kept h43 (gateup grid-stride at T>=3, grid 672: T=3 -0.16 ms), h44 (register caps: norm-fed mvq T=1 5 blocks/SM, mvq2 T=4 2 blocks/SM) and h46 (one pool-chained token behind Jacobi/fallback drafts: tok/step 1.292 -> 1.303). Abandoned h45 (1-row residual at T=3 +0.47 ms; gateup unroll already optimal) and h47 (more pool-chain extension: null). Dev 125.56 -> 126.38 tok/s (+0.65%), G2 0.9941, G3 1.0. Ended ~40 min before the limit: the remaining ideas (persistent gateup/down kernel, gdn_step chain) need more than the time left to be done safely in the last round, and draft-kn",
+  "audit": {
+   "commits": 12,
+   "engine_commits": 3,
+   "checks": 3,
+   "unmeasured_engine_commits": [],
+   "hypotheses": [
+    {
+     "id": "h43",
+     "what": "Grid size chosen per T for (a) the residual int8 matvecs (ffn_down / ssm_out / wo; mvq_kernel grid-stride cap at T<=2, mvq2_kernel cap at T>=3) and (b) gateup (",
+     "status": "kept",
+     "predicted_gain_pct": 0.4,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 125.56,
+     "dev_after": 125.69,
+     "measured_gain_pct": 0.1
+    },
+    {
+     "id": "h44",
+     "what": "Register cap per T via __launch_bounds__(256, MINB) for the int8 matvecs whose register count limits residency: mvq2_kernel at T=4 (176 regs -> 1 block/SM; try ",
+     "status": "kept",
+     "predicted_gain_pct": 0.2,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 125.69,
+     "dev_after": 125.75,
+     "measured_gain_pct": 0.05
+    },
+    {
+     "id": "h45",
+     "what": "Per-family rows-per-warp threshold: the residual family (ffn_down / ssm_out / wo via mvres) gets its own threshold (EVO_2RR, default = r2t = 3) so T=3 residual ",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.15,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    },
+    {
+     "id": "h46",
+     "what": "Extend short non-n-gram drafts: after a Jacobi (h29) or fallback (h28) 1-token draft, and after a pool (h32/h33) draft, append tokens up to a total depth EXT (e",
+     "status": "kept",
+     "predicted_gain_pct": 0.3,
+     "commits": 1,
+     "preregistered": true,
+     "dev_before": 125.75,
+     "dev_after": 126.38,
+     "measured_gain_pct": 0.5
+    },
+    {
+     "id": "h47",
+     "what": "Pool-chain extension in two more places: (a) behind n-gram drafts shorter than maxd (the match ran into the end of the history), extend by pool[last] up to dept",
+     "status": "abandoned",
+     "predicted_gain_pct": 0.15,
+     "commits": 0,
+     "preregistered": null,
+     "dev_before": null,
+     "dev_after": null,
+     "measured_gain_pct": null
+    }
+   ],
+   "reverts": [],
+   "unattributed_engine_commits": []
+  },
+  "agent": {
+   "exit": 0,
+   "minutes": 40.1,
+   "timed_out": false,
+   "cost_usd": 2.8191506,
+   "turns": 53,
+   "subtype": "success",
+   "is_error": false,
+   "budget_min": 90
+  },
+  "commits": 12,
+  "branch": "exp/r5",
+  "head": "6f5e961",
+  "measured_gain_pct": 0.49
+ }
+]

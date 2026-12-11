@@ -1,0 +1,878 @@
+{"id": "Mbpp/2", "dataset": "mbpp+", "n_out": 229, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/3", "dataset": "mbpp+", "n_out": 339, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/4", "dataset": "mbpp+", "n_out": 401, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/6", "dataset": "mbpp+", "n_out": 490, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/7", "dataset": "mbpp+", "n_out": 289, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/8", "dataset": "mbpp+", "n_out": 231, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/9", "dataset": "mbpp+", "n_out": 345, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/11", "dataset": "mbpp+", "n_out": 386, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/12", "dataset": "mbpp+", "n_out": 264, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/14", "dataset": "mbpp+", "n_out": 227, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/16", "dataset": "mbpp+", "n_out": 403, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/17", "dataset": "mbpp+", "n_out": 176, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/18", "dataset": "mbpp+", "n_out": 407, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/19", "dataset": "mbpp+", "n_out": 211, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/20", "dataset": "mbpp+", "n_out": 551, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/56", "dataset": "mbpp+", "n_out": 543, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/57", "dataset": "mbpp+", "n_out": 269, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/58", "dataset": "mbpp+", "n_out": 367, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/59", "dataset": "mbpp+", "n_out": 184, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/61", "dataset": "mbpp+", "n_out": 369, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/62", "dataset": "mbpp+", "n_out": 178, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/63", "dataset": "mbpp+", "n_out": 237, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/64", "dataset": "mbpp+", "n_out": 355, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/65", "dataset": "mbpp+", "n_out": 205, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/66", "dataset": "mbpp+", "n_out": 173, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/67", "dataset": "mbpp+", "n_out": 403, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/68", "dataset": "mbpp+", "n_out": 609, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/69", "dataset": "mbpp+", "n_out": 321, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/70", "dataset": "mbpp+", "n_out": 300, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/71", "dataset": "mbpp+", "n_out": 303, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/72", "dataset": "mbpp+", "n_out": 641, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/74", "dataset": "mbpp+", "n_out": 478, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/75", "dataset": "mbpp+", "n_out": 256, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/77", "dataset": "mbpp+", "n_out": 231, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/79", "dataset": "mbpp+", "n_out": 311, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/80", "dataset": "mbpp+", "n_out": 279, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/82", "dataset": "mbpp+", "n_out": 201, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/84", "dataset": "mbpp+", "n_out": 323, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/85", "dataset": "mbpp+", "n_out": 185, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/86", "dataset": "mbpp+", "n_out": 272, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/87", "dataset": "mbpp+", "n_out": 228, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/88", "dataset": "mbpp+", "n_out": 150, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/89", "dataset": "mbpp+", "n_out": 176, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/90", "dataset": "mbpp+", "n_out": 235, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/91", "dataset": "mbpp+", "n_out": 384, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/92", "dataset": "mbpp+", "n_out": 367, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/93", "dataset": "mbpp+", "n_out": 399, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/94", "dataset": "mbpp+", "n_out": 478, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/95", "dataset": "mbpp+", "n_out": 393, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/96", "dataset": "mbpp+", "n_out": 385, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/97", "dataset": "mbpp+", "n_out": 323, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/98", "dataset": "mbpp+", "n_out": 239, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/99", "dataset": "mbpp+", "n_out": 291, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/100", "dataset": "mbpp+", "n_out": 650, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/101", "dataset": "mbpp+", "n_out": 234, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/102", "dataset": "mbpp+", "n_out": 222, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/103", "dataset": "mbpp+", "n_out": 338, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/104", "dataset": "mbpp+", "n_out": 247, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/105", "dataset": "mbpp+", "n_out": 258, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/106", "dataset": "mbpp+", "n_out": 184, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/108", "dataset": "mbpp+", "n_out": 335, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/109", "dataset": "mbpp+", "n_out": 272, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/111", "dataset": "mbpp+", "n_out": 513, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/113", "dataset": "mbpp+", "n_out": 185, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/116", "dataset": "mbpp+", "n_out": 259, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/118", "dataset": "mbpp+", "n_out": 179, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/119", "dataset": "mbpp+", "n_out": 718, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/120", "dataset": "mbpp+", "n_out": 320, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/123", "dataset": "mbpp+", "n_out": 784, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/124", "dataset": "mbpp+", "n_out": 319, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/125", "dataset": "mbpp+", "n_out": 402, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/126", "dataset": "mbpp+", "n_out": 237, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/127", "dataset": "mbpp+", "n_out": 168, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/128", "dataset": "mbpp+", "n_out": 341, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/129", "dataset": "mbpp+", "n_out": 572, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/130", "dataset": "mbpp+", "n_out": 256, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/131", "dataset": "mbpp+", "n_out": 563, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/132", "dataset": "mbpp+", "n_out": 141, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/133", "dataset": "mbpp+", "n_out": 408, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/135", "dataset": "mbpp+", "n_out": 320, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/137", "dataset": "mbpp+", "n_out": 250, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/138", "dataset": "mbpp+", "n_out": 392, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/139", "dataset": "mbpp+", "n_out": 170, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/140", "dataset": "mbpp+", "n_out": 451, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/141", "dataset": "mbpp+", "n_out": 581, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/142", "dataset": "mbpp+", "n_out": 386, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/145", "dataset": "mbpp+", "n_out": 198, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/160", "dataset": "mbpp+", "n_out": 894, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/161", "dataset": "mbpp+", "n_out": 253, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/162", "dataset": "mbpp+", "n_out": 290, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/165", "dataset": "mbpp+", "n_out": 366, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/166", "dataset": "mbpp+", "n_out": 305, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/167", "dataset": "mbpp+", "n_out": 287, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/168", "dataset": "mbpp+", "n_out": 224, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/170", "dataset": "mbpp+", "n_out": 179, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/171", "dataset": "mbpp+", "n_out": 203, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/172", "dataset": "mbpp+", "n_out": 131, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/222", "dataset": "mbpp+", "n_out": 220, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/223", "dataset": "mbpp+", "n_out": 608, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/224", "dataset": "mbpp+", "n_out": 337, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/226", "dataset": "mbpp+", "n_out": 185, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/227", "dataset": "mbpp+", "n_out": 205, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/230", "dataset": "mbpp+", "n_out": 301, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/232", "dataset": "mbpp+", "n_out": 209, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/233", "dataset": "mbpp+", "n_out": 336, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/234", "dataset": "mbpp+", "n_out": 226, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/235", "dataset": "mbpp+", "n_out": 505, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/237", "dataset": "mbpp+", "n_out": 379, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/238", "dataset": "mbpp+", "n_out": 329, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/239", "dataset": "mbpp+", "n_out": 1220, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/240", "dataset": "mbpp+", "n_out": 277, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/242", "dataset": "mbpp+", "n_out": 148, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/244", "dataset": "mbpp+", "n_out": 269, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/245", "dataset": "mbpp+", "n_out": 779, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/247", "dataset": "mbpp+", "n_out": 532, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/250", "dataset": "mbpp+", "n_out": 509, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/251", "dataset": "mbpp+", "n_out": 420, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/252", "dataset": "mbpp+", "n_out": 283, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/253", "dataset": "mbpp+", "n_out": 181, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/255", "dataset": "mbpp+", "n_out": 303, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/256", "dataset": "mbpp+", "n_out": 405, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/257", "dataset": "mbpp+", "n_out": 184, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/259", "dataset": "mbpp+", "n_out": 392, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/260", "dataset": "mbpp+", "n_out": 314, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/261", "dataset": "mbpp+", "n_out": 400, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/262", "dataset": "mbpp+", "n_out": 231, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/264", "dataset": "mbpp+", "n_out": 253, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/265", "dataset": "mbpp+", "n_out": 438, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/266", "dataset": "mbpp+", "n_out": 278, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/267", "dataset": "mbpp+", "n_out": 262, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/268", "dataset": "mbpp+", "n_out": 292, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/269", "dataset": "mbpp+", "n_out": 247, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/270", "dataset": "mbpp+", "n_out": 502, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/271", "dataset": "mbpp+", "n_out": 536, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/272", "dataset": "mbpp+", "n_out": 301, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/273", "dataset": "mbpp+", "n_out": 301, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/274", "dataset": "mbpp+", "n_out": 329, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/276", "dataset": "mbpp+", "n_out": 200, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/277", "dataset": "mbpp+", "n_out": 208, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/278", "dataset": "mbpp+", "n_out": 473, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/279", "dataset": "mbpp+", "n_out": 179, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/280", "dataset": "mbpp+", "n_out": 345, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/281", "dataset": "mbpp+", "n_out": 228, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/282", "dataset": "mbpp+", "n_out": 258, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/283", "dataset": "mbpp+", "n_out": 334, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/284", "dataset": "mbpp+", "n_out": 319, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/285", "dataset": "mbpp+", "n_out": 459, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/286", "dataset": "mbpp+", "n_out": 549, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/287", "dataset": "mbpp+", "n_out": 215, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/290", "dataset": "mbpp+", "n_out": 273, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/292", "dataset": "mbpp+", "n_out": 235, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/293", "dataset": "mbpp+", "n_out": 241, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/294", "dataset": "mbpp+", "n_out": 283, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/296", "dataset": "mbpp+", "n_out": 296, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/297", "dataset": "mbpp+", "n_out": 279, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/299", "dataset": "mbpp+", "n_out": 268, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/300", "dataset": "mbpp+", "n_out": 322, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/301", "dataset": "mbpp+", "n_out": 257, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/305", "dataset": "mbpp+", "n_out": 211, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/306", "dataset": "mbpp+", "n_out": 832, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/308", "dataset": "mbpp+", "n_out": 331, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/309", "dataset": "mbpp+", "n_out": 139, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/310", "dataset": "mbpp+", "n_out": 224, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/311", "dataset": "mbpp+", "n_out": 755, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/312", "dataset": "mbpp+", "n_out": 236, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/388", "dataset": "mbpp+", "n_out": 339, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/389", "dataset": "mbpp+", "n_out": 569, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/390", "dataset": "mbpp+", "n_out": 170, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/391", "dataset": "mbpp+", "n_out": 767, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/392", "dataset": "mbpp+", "n_out": 415, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/394", "dataset": "mbpp+", "n_out": 260, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/395", "dataset": "mbpp+", "n_out": 276, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/397", "dataset": "mbpp+", "n_out": 280, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/398", "dataset": "mbpp+", "n_out": 328, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/404", "dataset": "mbpp+", "n_out": 243, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/405", "dataset": "mbpp+", "n_out": 351, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/406", "dataset": "mbpp+", "n_out": 185, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/409", "dataset": "mbpp+", "n_out": 392, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/410", "dataset": "mbpp+", "n_out": 321, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/412", "dataset": "mbpp+", "n_out": 203, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/413", "dataset": "mbpp+", "n_out": 426, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/414", "dataset": "mbpp+", "n_out": 413, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/415", "dataset": "mbpp+", "n_out": 251, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/418", "dataset": "mbpp+", "n_out": 244, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/419", "dataset": "mbpp+", "n_out": 362, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/420", "dataset": "mbpp+", "n_out": 209, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/421", "dataset": "mbpp+", "n_out": 236, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/422", "dataset": "mbpp+", "n_out": 285, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/424", "dataset": "mbpp+", "n_out": 208, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/425", "dataset": "mbpp+", "n_out": 270, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/426", "dataset": "mbpp+", "n_out": 214, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/427", "dataset": "mbpp+", "n_out": 221, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/428", "dataset": "mbpp+", "n_out": 374, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/429", "dataset": "mbpp+", "n_out": 363, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/430", "dataset": "mbpp+", "n_out": 260, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/432", "dataset": "mbpp+", "n_out": 338, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/433", "dataset": "mbpp+", "n_out": 502, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/435", "dataset": "mbpp+", "n_out": 219, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/436", "dataset": "mbpp+", "n_out": 226, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/437", "dataset": "mbpp+", "n_out": 171, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/439", "dataset": "mbpp+", "n_out": 209, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/440", "dataset": "mbpp+", "n_out": 1931, "stopped": false, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/441", "dataset": "mbpp+", "n_out": 185, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/445", "dataset": "mbpp+", "n_out": 381, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/446", "dataset": "mbpp+", "n_out": 274, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/447", "dataset": "mbpp+", "n_out": 239, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/448", "dataset": "mbpp+", "n_out": 456, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/450", "dataset": "mbpp+", "n_out": 211, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/451", "dataset": "mbpp+", "n_out": 114, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/453", "dataset": "mbpp+", "n_out": 276, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/454", "dataset": "mbpp+", "n_out": 272, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/455", "dataset": "mbpp+", "n_out": 368, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/456", "dataset": "mbpp+", "n_out": 264, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/457", "dataset": "mbpp+", "n_out": 223, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/458", "dataset": "mbpp+", "n_out": 187, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/459", "dataset": "mbpp+", "n_out": 223, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/460", "dataset": "mbpp+", "n_out": 258, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/462", "dataset": "mbpp+", "n_out": 432, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/463", "dataset": "mbpp+", "n_out": 553, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/465", "dataset": "mbpp+", "n_out": 282, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/468", "dataset": "mbpp+", "n_out": 574, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/470", "dataset": "mbpp+", "n_out": 209, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/471", "dataset": "mbpp+", "n_out": 388, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/472", "dataset": "mbpp+", "n_out": 416, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/473", "dataset": "mbpp+", "n_out": 445, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/474", "dataset": "mbpp+", "n_out": 197, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/475", "dataset": "mbpp+", "n_out": 382, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/476", "dataset": "mbpp+", "n_out": 221, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/477", "dataset": "mbpp+", "n_out": 157, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/478", "dataset": "mbpp+", "n_out": 254, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/479", "dataset": "mbpp+", "n_out": 232, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/554", "dataset": "mbpp+", "n_out": 332, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/555", "dataset": "mbpp+", "n_out": 265, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/556", "dataset": "mbpp+", "n_out": 324, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/557", "dataset": "mbpp+", "n_out": 166, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/558", "dataset": "mbpp+", "n_out": 455, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/559", "dataset": "mbpp+", "n_out": 265, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/560", "dataset": "mbpp+", "n_out": 322, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/562", "dataset": "mbpp+", "n_out": 258, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/563", "dataset": "mbpp+", "n_out": 223, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/564", "dataset": "mbpp+", "n_out": 468, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/565", "dataset": "mbpp+", "n_out": 176, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/566", "dataset": "mbpp+", "n_out": 233, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/567", "dataset": "mbpp+", "n_out": 255, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/568", "dataset": "mbpp+", "n_out": 256, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/569", "dataset": "mbpp+", "n_out": 229, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/572", "dataset": "mbpp+", "n_out": 273, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/573", "dataset": "mbpp+", "n_out": 247, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/576", "dataset": "mbpp+", "n_out": 520, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/577", "dataset": "mbpp+", "n_out": 331, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/578", "dataset": "mbpp+", "n_out": 388, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/579", "dataset": "mbpp+", "n_out": 308, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/580", "dataset": "mbpp+", "n_out": 292, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/581", "dataset": "mbpp+", "n_out": 378, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/583", "dataset": "mbpp+", "n_out": 387, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/585", "dataset": "mbpp+", "n_out": 290, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/586", "dataset": "mbpp+", "n_out": 353, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/587", "dataset": "mbpp+", "n_out": 192, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/588", "dataset": "mbpp+", "n_out": 228, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/589", "dataset": "mbpp+", "n_out": 375, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/590", "dataset": "mbpp+", "n_out": 263, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/591", "dataset": "mbpp+", "n_out": 408, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/592", "dataset": "mbpp+", "n_out": 585, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/593", "dataset": "mbpp+", "n_out": 511, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/594", "dataset": "mbpp+", "n_out": 279, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/596", "dataset": "mbpp+", "n_out": 193, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/597", "dataset": "mbpp+", "n_out": 454, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/598", "dataset": "mbpp+", "n_out": 443, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/599", "dataset": "mbpp+", "n_out": 256, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/600", "dataset": "mbpp+", "n_out": 149, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/602", "dataset": "mbpp+", "n_out": 210, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/603", "dataset": "mbpp+", "n_out": 784, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/604", "dataset": "mbpp+", "n_out": 266, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/605", "dataset": "mbpp+", "n_out": 409, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/606", "dataset": "mbpp+", "n_out": 165, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/607", "dataset": "mbpp+", "n_out": 436, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/608", "dataset": "mbpp+", "n_out": 337, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/610", "dataset": "mbpp+", "n_out": 266, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/611", "dataset": "mbpp+", "n_out": 339, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/612", "dataset": "mbpp+", "n_out": 446, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/614", "dataset": "mbpp+", "n_out": 255, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/615", "dataset": "mbpp+", "n_out": 399, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/616", "dataset": "mbpp+", "n_out": 235, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/618", "dataset": "mbpp+", "n_out": 280, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/619", "dataset": "mbpp+", "n_out": 192, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/620", "dataset": "mbpp+", "n_out": 921, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/622", "dataset": "mbpp+", "n_out": 466, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/623", "dataset": "mbpp+", "n_out": 238, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/624", "dataset": "mbpp+", "n_out": 136, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/626", "dataset": "mbpp+", "n_out": 272, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/628", "dataset": "mbpp+", "n_out": 200, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/629", "dataset": "mbpp+", "n_out": 243, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/630", "dataset": "mbpp+", "n_out": 286, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/631", "dataset": "mbpp+", "n_out": 328, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/632", "dataset": "mbpp+", "n_out": 304, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/633", "dataset": "mbpp+", "n_out": 329, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/635", "dataset": "mbpp+", "n_out": 577, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/637", "dataset": "mbpp+", "n_out": 336, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/638", "dataset": "mbpp+", "n_out": 428, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/639", "dataset": "mbpp+", "n_out": 303, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/641", "dataset": "mbpp+", "n_out": 182, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/643", "dataset": "mbpp+", "n_out": 1578, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/644", "dataset": "mbpp+", "n_out": 453, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/720", "dataset": "mbpp+", "n_out": 325, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/721", "dataset": "mbpp+", "n_out": 786, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/722", "dataset": "mbpp+", "n_out": 312, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/723", "dataset": "mbpp+", "n_out": 261, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/724", "dataset": "mbpp+", "n_out": 244, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/725", "dataset": "mbpp+", "n_out": 448, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/726", "dataset": "mbpp+", "n_out": 626, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/728", "dataset": "mbpp+", "n_out": 313, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/730", "dataset": "mbpp+", "n_out": 265, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/731", "dataset": "mbpp+", "n_out": 324, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/732", "dataset": "mbpp+", "n_out": 321, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/733", "dataset": "mbpp+", "n_out": 565, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/734", "dataset": "mbpp+", "n_out": 481, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/735", "dataset": "mbpp+", "n_out": 372, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/736", "dataset": "mbpp+", "n_out": 481, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/737", "dataset": "mbpp+", "n_out": 304, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/739", "dataset": "mbpp+", "n_out": 454, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/740", "dataset": "mbpp+", "n_out": 251, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/741", "dataset": "mbpp+", "n_out": 348, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/742", "dataset": "mbpp+", "n_out": 267, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/743", "dataset": "mbpp+", "n_out": 274, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/744", "dataset": "mbpp+", "n_out": 180, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/745", "dataset": "mbpp+", "n_out": 419, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/748", "dataset": "mbpp+", "n_out": 354, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/749", "dataset": "mbpp+", "n_out": 371, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/750", "dataset": "mbpp+", "n_out": 246, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/751", "dataset": "mbpp+", "n_out": 650, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/752", "dataset": "mbpp+", "n_out": 657, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/753", "dataset": "mbpp+", "n_out": 244, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/754", "dataset": "mbpp+", "n_out": 418, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/755", "dataset": "mbpp+", "n_out": 350, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/757", "dataset": "mbpp+", "n_out": 361, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/758", "dataset": "mbpp+", "n_out": 331, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/759", "dataset": "mbpp+", "n_out": 415, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/760", "dataset": "mbpp+", "n_out": 283, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/762", "dataset": "mbpp+", "n_out": 307, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/763", "dataset": "mbpp+", "n_out": 458, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/764", "dataset": "mbpp+", "n_out": 199, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/765", "dataset": "mbpp+", "n_out": 234, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/766", "dataset": "mbpp+", "n_out": 243, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/767", "dataset": "mbpp+", "n_out": 410, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/769", "dataset": "mbpp+", "n_out": 379, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/770", "dataset": "mbpp+", "n_out": 208, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/771", "dataset": "mbpp+", "n_out": 562, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/772", "dataset": "mbpp+", "n_out": 241, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/773", "dataset": "mbpp+", "n_out": 303, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/775", "dataset": "mbpp+", "n_out": 294, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/777", "dataset": "mbpp+", "n_out": 287, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/778", "dataset": "mbpp+", "n_out": 337, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/780", "dataset": "mbpp+", "n_out": 406, "stopped": true, "base": false, "plus": false, "correct": false}
+{"id": "Mbpp/781", "dataset": "mbpp+", "n_out": 427, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/782", "dataset": "mbpp+", "n_out": 545, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/784", "dataset": "mbpp+", "n_out": 285, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/785", "dataset": "mbpp+", "n_out": 393, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/786", "dataset": "mbpp+", "n_out": 463, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/787", "dataset": "mbpp+", "n_out": 261, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/788", "dataset": "mbpp+", "n_out": 194, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/790", "dataset": "mbpp+", "n_out": 395, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/791", "dataset": "mbpp+", "n_out": 226, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/792", "dataset": "mbpp+", "n_out": 214, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/793", "dataset": "mbpp+", "n_out": 424, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/794", "dataset": "mbpp+", "n_out": 329, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/796", "dataset": "mbpp+", "n_out": 193, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/797", "dataset": "mbpp+", "n_out": 618, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/798", "dataset": "mbpp+", "n_out": 243, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/799", "dataset": "mbpp+", "n_out": 376, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/800", "dataset": "mbpp+", "n_out": 165, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/801", "dataset": "mbpp+", "n_out": 415, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/803", "dataset": "mbpp+", "n_out": 302, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/804", "dataset": "mbpp+", "n_out": 268, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/805", "dataset": "mbpp+", "n_out": 554, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/806", "dataset": "mbpp+", "n_out": 246, "stopped": true, "base": true, "plus": false, "correct": false}
+{"id": "Mbpp/807", "dataset": "mbpp+", "n_out": 200, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/808", "dataset": "mbpp+", "n_out": 266, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "Mbpp/809", "dataset": "mbpp+", "n_out": 407, "stopped": true, "base": true, "plus": true, "correct": true}
+{"id": "test/precalculus/807.json", "dataset": "math500", "n_out": 364, "stopped": true, "pred": "(3,\\frac{\\pi}{2})", "correct": true}
+{"id": "test/intermediate_algebra/1994.json", "dataset": "math500", "n_out": 538, "stopped": true, "pred": "p - q", "correct": true}
+{"id": "test/algebra/2584.json", "dataset": "math500", "n_out": 278, "stopped": true, "pred": "\\frac{14}{3}", "correct": true}
+{"id": "test/number_theory/572.json", "dataset": "math500", "n_out": 250, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/algebra/1349.json", "dataset": "math500", "n_out": 357, "stopped": true, "pred": "Evelyn", "correct": true}
+{"id": "test/prealgebra/1622.json", "dataset": "math500", "n_out": 199, "stopped": true, "pred": "42", "correct": true}
+{"id": "test/number_theory/515.json", "dataset": "math500", "n_out": 267, "stopped": true, "pred": "27", "correct": true}
+{"id": "test/precalculus/927.json", "dataset": "math500", "n_out": 684, "stopped": true, "pred": "90", "correct": true}
+{"id": "test/algebra/2036.json", "dataset": "math500", "n_out": 416, "stopped": true, "pred": "3\\sqrt{13}", "correct": true}
+{"id": "test/prealgebra/1139.json", "dataset": "math500", "n_out": 1066, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/number_theory/1032.json", "dataset": "math500", "n_out": 625, "stopped": true, "pred": "2220", "correct": true}
+{"id": "test/intermediate_algebra/1197.json", "dataset": "math500", "n_out": 1458, "stopped": true, "pred": "\\frac{11}{56}", "correct": false}
+{"id": "test/number_theory/737.json", "dataset": "math500", "n_out": 550, "stopped": true, "pred": "284", "correct": true}
+{"id": "test/geometry/248.json", "dataset": "math500", "n_out": 132, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/precalculus/1303.json", "dataset": "math500", "n_out": 321, "stopped": true, "pred": "\\sqrt{51}", "correct": true}
+{"id": "test/precalculus/990.json", "dataset": "math500", "n_out": 697, "stopped": true, "pred": "6 - 5i", "correct": true}
+{"id": "test/intermediate_algebra/134.json", "dataset": "math500", "n_out": 352, "stopped": true, "pred": "-50", "correct": true}
+{"id": "test/precalculus/1199.json", "dataset": "math500", "n_out": 687, "stopped": true, "pred": "\\pi", "correct": true}
+{"id": "test/geometry/434.json", "dataset": "math500", "n_out": 1848, "stopped": false, "pred": "124\u00b0", "correct": false}
+{"id": "test/intermediate_algebra/1000.json", "dataset": "math500", "n_out": 461, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/1098.json", "dataset": "math500", "n_out": 93, "stopped": true, "pred": "6 + 9i", "correct": true}
+{"id": "test/intermediate_algebra/607.json", "dataset": "math500", "n_out": 1128, "stopped": true, "pred": "13535", "correct": true}
+{"id": "test/algebra/1837.json", "dataset": "math500", "n_out": 517, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/algebra/2193.json", "dataset": "math500", "n_out": 393, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/algebra/2427.json", "dataset": "math500", "n_out": 519, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/intermediate_algebra/1388.json", "dataset": "math500", "n_out": 929, "stopped": true, "pred": "1", "correct": false}
+{"id": "test/counting_and_probability/525.json", "dataset": "math500", "n_out": 1699, "stopped": true, "pred": "144", "correct": true}
+{"id": "test/prealgebra/1840.json", "dataset": "math500", "n_out": 195, "stopped": true, "pred": "78", "correct": true}
+{"id": "test/precalculus/779.json", "dataset": "math500", "n_out": 334, "stopped": true, "pred": "-2 + 7i", "correct": true}
+{"id": "test/counting_and_probability/666.json", "dataset": "math500", "n_out": 597, "stopped": true, "pred": "225", "correct": true}
+{"id": "test/number_theory/864.json", "dataset": "math500", "n_out": 158, "stopped": true, "pred": "52_8", "correct": true}
+{"id": "test/prealgebra/1302.json", "dataset": "math500", "n_out": 128, "stopped": true, "pred": "11\\sqrt{2}", "correct": true}
+{"id": "test/counting_and_probability/134.json", "dataset": "math500", "n_out": 435, "stopped": true, "pred": "720", "correct": true}
+{"id": "test/algebra/1072.json", "dataset": "math500", "n_out": 704, "stopped": true, "pred": "\\frac{243}{625}", "correct": true}
+{"id": "test/counting_and_probability/119.json", "dataset": "math500", "n_out": 403, "stopped": true, "pred": "-125", "correct": true}
+{"id": "test/number_theory/627.json", "dataset": "math500", "n_out": 304, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/intermediate_algebra/428.json", "dataset": "math500", "n_out": 467, "stopped": true, "pred": "x = 3, x = 5, x = 7", "correct": true}
+{"id": "test/geometry/967.json", "dataset": "math500", "n_out": 159, "stopped": true, "pred": "72", "correct": true}
+{"id": "test/algebra/24.json", "dataset": "math500", "n_out": 368, "stopped": true, "pred": "2000", "correct": true}
+{"id": "test/number_theory/45.json", "dataset": "math500", "n_out": 550, "stopped": true, "pred": "23", "correct": true}
+{"id": "test/prealgebra/930.json", "dataset": "math500", "n_out": 154, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/geometry/627.json", "dataset": "math500", "n_out": 959, "stopped": true, "pred": "17", "correct": true}
+{"id": "test/algebra/2214.json", "dataset": "math500", "n_out": 213, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/1454.json", "dataset": "math500", "n_out": 1924, "stopped": false, "pred": "26.91+41.04+31", "correct": false}
+{"id": "test/prealgebra/1558.json", "dataset": "math500", "n_out": 193, "stopped": true, "pred": "1.25", "correct": true}
+{"id": "test/geometry/178.json", "dataset": "math500", "n_out": 261, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/precalculus/285.json", "dataset": "math500", "n_out": 930, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/algebra/305.json", "dataset": "math500", "n_out": 346, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/algebra/1265.json", "dataset": "math500", "n_out": 283, "stopped": true, "pred": "\\frac{3}{2}", "correct": true}
+{"id": "test/prealgebra/1388.json", "dataset": "math500", "n_out": 207, "stopped": true, "pred": "83", "correct": true}
+{"id": "test/number_theory/1055.json", "dataset": "math500", "n_out": 900, "stopped": true, "pred": "203", "correct": true}
+{"id": "test/intermediate_algebra/1217.json", "dataset": "math500", "n_out": 416, "stopped": true, "pred": "x^5 - x^4 + x^3 - x^2 + x - 1", "correct": true}
+{"id": "test/prealgebra/951.json", "dataset": "math500", "n_out": 523, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/precalculus/1105.json", "dataset": "math500", "n_out": 263, "stopped": true, "pred": "-\\frac{\\pi}{6}", "correct": true}
+{"id": "test/prealgebra/572.json", "dataset": "math500", "n_out": 528, "stopped": true, "pred": "0.15", "correct": true}
+{"id": "test/algebra/187.json", "dataset": "math500", "n_out": 91, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/769.json", "dataset": "math500", "n_out": 82, "stopped": true, "pred": "11", "correct": true}
+{"id": "test/intermediate_algebra/1168.json", "dataset": "math500", "n_out": 612, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/algebra/722.json", "dataset": "math500", "n_out": 454, "stopped": true, "pred": "9901", "correct": true}
+{"id": "test/prealgebra/1247.json", "dataset": "math500", "n_out": 392, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/intermediate_algebra/956.json", "dataset": "math500", "n_out": 1167, "stopped": true, "pred": "(6, 31, -1)", "correct": true}
+{"id": "test/intermediate_algebra/1247.json", "dataset": "math500", "n_out": 452, "stopped": true, "pred": "-256", "correct": true}
+{"id": "test/precalculus/675.json", "dataset": "math500", "n_out": 699, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/279.json", "dataset": "math500", "n_out": 722, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/precalculus/1146.json", "dataset": "math500", "n_out": 1473, "stopped": true, "pred": "\\frac{35}{64}", "correct": true}
+{"id": "test/prealgebra/1747.json", "dataset": "math500", "n_out": 323, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/algebra/2046.json", "dataset": "math500", "n_out": 353, "stopped": true, "pred": "x^3 + 3x - 6", "correct": true}
+{"id": "test/prealgebra/1233.json", "dataset": "math500", "n_out": 267, "stopped": true, "pred": "10\\%", "correct": true}
+{"id": "test/precalculus/1313.json", "dataset": "math500", "n_out": 397, "stopped": true, "pred": "46", "correct": true}
+{"id": "test/intermediate_algebra/207.json", "dataset": "math500", "n_out": 540, "stopped": true, "pred": "-1", "correct": true}
+{"id": "test/number_theory/46.json", "dataset": "math500", "n_out": 276, "stopped": true, "pred": "40_9", "correct": true}
+{"id": "test/number_theory/516.json", "dataset": "math500", "n_out": 1245, "stopped": true, "pred": "2516_8", "correct": true}
+{"id": "test/geometry/456.json", "dataset": "math500", "n_out": 244, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/2253.json", "dataset": "math500", "n_out": 278, "stopped": true, "pred": "\\frac{3\\sqrt{3}}{4}", "correct": true}
+{"id": "test/precalculus/24313.json", "dataset": "math500", "n_out": 276, "stopped": true, "pred": "\\cot x", "correct": true}
+{"id": "test/counting_and_probability/1114.json", "dataset": "math500", "n_out": 322, "stopped": true, "pred": "\\frac{11}{36}", "correct": true}
+{"id": "test/intermediate_algebra/623.json", "dataset": "math500", "n_out": 182, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/algebra/1004.json", "dataset": "math500", "n_out": 272, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/47.json", "dataset": "math500", "n_out": 669, "stopped": true, "pred": "(-2, 1)", "correct": true}
+{"id": "test/prealgebra/192.json", "dataset": "math500", "n_out": 154, "stopped": true, "pred": "x=2", "correct": true}
+{"id": "test/intermediate_algebra/1849.json", "dataset": "math500", "n_out": 949, "stopped": true, "pred": "499", "correct": false}
+{"id": "test/algebra/1035.json", "dataset": "math500", "n_out": 240, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/2700.json", "dataset": "math500", "n_out": 1062, "stopped": true, "pred": "\\frac{3}{2}", "correct": true}
+{"id": "test/intermediate_algebra/2046.json", "dataset": "math500", "n_out": 639, "stopped": true, "pred": "x = 2", "correct": true}
+{"id": "test/algebra/893.json", "dataset": "math500", "n_out": 520, "stopped": true, "pred": "-1", "correct": true}
+{"id": "test/geometry/353.json", "dataset": "math500", "n_out": 213, "stopped": true, "pred": "\\sqrt{5}", "correct": true}
+{"id": "test/prealgebra/307.json", "dataset": "math500", "n_out": 326, "stopped": true, "pred": "240", "correct": true}
+{"id": "test/algebra/567.json", "dataset": "math500", "n_out": 596, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/algebra/892.json", "dataset": "math500", "n_out": 738, "stopped": true, "pred": "3", "correct": false}
+{"id": "test/number_theory/357.json", "dataset": "math500", "n_out": 460, "stopped": true, "pred": "21", "correct": true}
+{"id": "test/prealgebra/1761.json", "dataset": "math500", "n_out": 415, "stopped": true, "pred": "\\frac{3}{2}", "correct": true}
+{"id": "test/algebra/2023.json", "dataset": "math500", "n_out": 266, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/counting_and_probability/377.json", "dataset": "math500", "n_out": 499, "stopped": true, "pred": "\\frac{448}{15625}", "correct": true}
+{"id": "test/algebra/873.json", "dataset": "math500", "n_out": 329, "stopped": true, "pred": "c = 33", "correct": true}
+{"id": "test/prealgebra/1646.json", "dataset": "math500", "n_out": 1123, "stopped": true, "pred": "40", "correct": false}
+{"id": "test/precalculus/34.json", "dataset": "math500", "n_out": 569, "stopped": true, "pred": "-4", "correct": true}
+{"id": "test/intermediate_algebra/662.json", "dataset": "math500", "n_out": 1252, "stopped": true, "pred": "1+\\sqrt{19}, 1-\\sqrt{19}", "correct": true}
+{"id": "test/prealgebra/105.json", "dataset": "math500", "n_out": 408, "stopped": true, "pred": "East", "correct": true}
+{"id": "test/prealgebra/1924.json", "dataset": "math500", "n_out": 231, "stopped": true, "pred": "2k + 2", "correct": true}
+{"id": "test/precalculus/1300.json", "dataset": "math500", "n_out": 1002, "stopped": true, "pred": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}", "correct": true}
+{"id": "test/geometry/183.json", "dataset": "math500", "n_out": 914, "stopped": true, "pred": "145", "correct": true}
+{"id": "test/intermediate_algebra/582.json", "dataset": "math500", "n_out": 1491, "stopped": true, "pred": "850", "correct": true}
+{"id": "test/intermediate_algebra/431.json", "dataset": "math500", "n_out": 188, "stopped": true, "pred": "(a+5)(b+2)", "correct": true}
+{"id": "test/intermediate_algebra/558.json", "dataset": "math500", "n_out": 1534, "stopped": true, "pred": "1 < \\lambda \\le 4", "correct": false}
+{"id": "test/intermediate_algebra/362.json", "dataset": "math500", "n_out": 1929, "stopped": false, "pred": "25.6", "correct": false}
+{"id": "test/prealgebra/1804.json", "dataset": "math500", "n_out": 400, "stopped": true, "pred": "29", "correct": true}
+{"id": "test/intermediate_algebra/515.json", "dataset": "math500", "n_out": 764, "stopped": true, "pred": "\\frac{4}{3}", "correct": true}
+{"id": "test/number_theory/914.json", "dataset": "math500", "n_out": 350, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/intermediate_algebra/894.json", "dataset": "math500", "n_out": 528, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/precalculus/44.json", "dataset": "math500", "n_out": 763, "stopped": true, "pred": "120", "correct": true}
+{"id": "test/intermediate_algebra/345.json", "dataset": "math500", "n_out": 1388, "stopped": true, "pred": "2", "correct": false}
+{"id": "test/counting_and_probability/23957.json", "dataset": "math500", "n_out": 295, "stopped": true, "pred": "210", "correct": true}
+{"id": "test/algebra/2058.json", "dataset": "math500", "n_out": 501, "stopped": true, "pred": "13", "correct": true}
+{"id": "test/algebra/2593.json", "dataset": "math500", "n_out": 163, "stopped": true, "pred": "8000", "correct": true}
+{"id": "test/intermediate_algebra/1898.json", "dataset": "math500", "n_out": 480, "stopped": true, "pred": "-5", "correct": true}
+{"id": "test/counting_and_probability/1060.json", "dataset": "math500", "n_out": 552, "stopped": true, "pred": "1260", "correct": true}
+{"id": "test/algebra/2157.json", "dataset": "math500", "n_out": 152, "stopped": true, "pred": "x = 2", "correct": true}
+{"id": "test/algebra/2251.json", "dataset": "math500", "n_out": 270, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/intermediate_algebra/232.json", "dataset": "math500", "n_out": 674, "stopped": true, "pred": "81", "correct": true}
+{"id": "test/prealgebra/1733.json", "dataset": "math500", "n_out": 831, "stopped": true, "pred": "-9", "correct": true}
+{"id": "test/intermediate_algebra/128.json", "dataset": "math500", "n_out": 564, "stopped": true, "pred": "\\text{even}", "correct": true}
+{"id": "test/prealgebra/505.json", "dataset": "math500", "n_out": 387, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/algebra/1332.json", "dataset": "math500", "n_out": 172, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/geometry/283.json", "dataset": "math500", "n_out": 811, "stopped": true, "pred": "2", "correct": false}
+{"id": "test/algebra/972.json", "dataset": "math500", "n_out": 270, "stopped": true, "pred": "\\frac{11}{2}", "correct": true}
+{"id": "test/algebra/2232.json", "dataset": "math500", "n_out": 194, "stopped": true, "pred": "-3", "correct": true}
+{"id": "test/intermediate_algebra/1063.json", "dataset": "math500", "n_out": 1936, "stopped": false, "pred": "\\frac{z_0+1}{z_0-1} = \\frac{138+137i}{-136+137i}", "correct": false}
+{"id": "test/number_theory/847.json", "dataset": "math500", "n_out": 430, "stopped": true, "pred": "4210_5", "correct": true}
+{"id": "test/algebra/661.json", "dataset": "math500", "n_out": 672, "stopped": true, "pred": "36", "correct": true}
+{"id": "test/geometry/1140.json", "dataset": "math500", "n_out": 795, "stopped": true, "pred": "\\frac{3840}{289}", "correct": true}
+{"id": "test/number_theory/753.json", "dataset": "math500", "n_out": 492, "stopped": true, "pred": "13", "correct": true}
+{"id": "test/algebra/246.json", "dataset": "math500", "n_out": 254, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/prealgebra/1686.json", "dataset": "math500", "n_out": 286, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/prealgebra/1807.json", "dataset": "math500", "n_out": 378, "stopped": true, "pred": "120\u00b0", "correct": true}
+{"id": "test/intermediate_algebra/1126.json", "dataset": "math500", "n_out": 459, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/prealgebra/1297.json", "dataset": "math500", "n_out": 542, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/intermediate_algebra/2022.json", "dataset": "math500", "n_out": 790, "stopped": true, "pred": "64", "correct": true}
+{"id": "test/number_theory/1257.json", "dataset": "math500", "n_out": 337, "stopped": true, "pred": "204_5", "correct": true}
+{"id": "test/counting_and_probability/430.json", "dataset": "math500", "n_out": 1928, "stopped": false, "pred": "5", "correct": false}
+{"id": "test/intermediate_algebra/1151.json", "dataset": "math500", "n_out": 462, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/number_theory/156.json", "dataset": "math500", "n_out": 403, "stopped": true, "pred": "13", "correct": true}
+{"id": "test/number_theory/612.json", "dataset": "math500", "n_out": 249, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/counting_and_probability/159.json", "dataset": "math500", "n_out": 668, "stopped": true, "pred": "28800", "correct": true}
+{"id": "test/precalculus/477.json", "dataset": "math500", "n_out": 388, "stopped": true, "pred": "3\\sqrt{5}", "correct": true}
+{"id": "test/precalculus/43.json", "dataset": "math500", "n_out": 335, "stopped": true, "pred": "(15, -29)", "correct": true}
+{"id": "test/intermediate_algebra/1408.json", "dataset": "math500", "n_out": 808, "stopped": true, "pred": "-2", "correct": true}
+{"id": "test/algebra/1519.json", "dataset": "math500", "n_out": 182, "stopped": true, "pred": "\\frac{\\sqrt{3}}{3}", "correct": true}
+{"id": "test/intermediate_algebra/966.json", "dataset": "math500", "n_out": 1286, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/algebra/988.json", "dataset": "math500", "n_out": 303, "stopped": true, "pred": "11", "correct": true}
+{"id": "test/number_theory/931.json", "dataset": "math500", "n_out": 572, "stopped": true, "pred": "49", "correct": true}
+{"id": "test/intermediate_algebra/964.json", "dataset": "math500", "n_out": 1461, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/precalculus/986.json", "dataset": "math500", "n_out": 475, "stopped": true, "pred": "144", "correct": true}
+{"id": "test/geometry/172.json", "dataset": "math500", "n_out": 1191, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/counting_and_probability/230.json", "dataset": "math500", "n_out": 474, "stopped": true, "pred": "\\frac{2}{21}", "correct": true}
+{"id": "test/geometry/880.json", "dataset": "math500", "n_out": 883, "stopped": true, "pred": "2\\sqrt{106}", "correct": false}
+{"id": "test/counting_and_probability/803.json", "dataset": "math500", "n_out": 457, "stopped": true, "pred": "\\frac{1}{4}", "correct": true}
+{"id": "test/precalculus/117.json", "dataset": "math500", "n_out": 1561, "stopped": true, "pred": "30", "correct": true}
+{"id": "test/intermediate_algebra/1410.json", "dataset": "math500", "n_out": 252, "stopped": true, "pred": "\\frac{6}{5}", "correct": true}
+{"id": "test/algebra/2570.json", "dataset": "math500", "n_out": 350, "stopped": true, "pred": "2107", "correct": true}
+{"id": "test/algebra/621.json", "dataset": "math500", "n_out": 264, "stopped": true, "pred": "3.21", "correct": true}
+{"id": "test/number_theory/521.json", "dataset": "math500", "n_out": 272, "stopped": true, "pred": "18", "correct": true}
+{"id": "test/algebra/1255.json", "dataset": "math500", "n_out": 189, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/prealgebra/1655.json", "dataset": "math500", "n_out": 279, "stopped": true, "pred": "\\frac{17}{50}", "correct": true}
+{"id": "test/algebra/2517.json", "dataset": "math500", "n_out": 683, "stopped": true, "pred": "-\\frac{35}{9}", "correct": true}
+{"id": "test/precalculus/697.json", "dataset": "math500", "n_out": 711, "stopped": true, "pred": "-\\sqrt{3}", "correct": true}
+{"id": "test/prealgebra/1356.json", "dataset": "math500", "n_out": 263, "stopped": true, "pred": "\\frac{4}{9}", "correct": true}
+{"id": "test/prealgebra/1003.json", "dataset": "math500", "n_out": 671, "stopped": true, "pred": "\\frac{270}{7}", "correct": true}
+{"id": "test/algebra/478.json", "dataset": "math500", "n_out": 239, "stopped": true, "pred": "65", "correct": true}
+{"id": "test/counting_and_probability/181.json", "dataset": "math500", "n_out": 722, "stopped": true, "pred": "19", "correct": true}
+{"id": "test/geometry/802.json", "dataset": "math500", "n_out": 734, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/algebra/297.json", "dataset": "math500", "n_out": 1500, "stopped": true, "pred": "1736", "correct": true}
+{"id": "test/prealgebra/1272.json", "dataset": "math500", "n_out": 148, "stopped": true, "pred": "\\frac{13}{15}", "correct": true}
+{"id": "test/algebra/841.json", "dataset": "math500", "n_out": 299, "stopped": true, "pred": "350", "correct": true}
+{"id": "test/algebra/686.json", "dataset": "math500", "n_out": 875, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/algebra/351.json", "dataset": "math500", "n_out": 595, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/intermediate_algebra/991.json", "dataset": "math500", "n_out": 592, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/number_theory/598.json", "dataset": "math500", "n_out": 359, "stopped": true, "pred": "0.0000672", "correct": true}
+{"id": "test/geometry/65.json", "dataset": "math500", "n_out": 662, "stopped": true, "pred": "45", "correct": false}
+{"id": "test/prealgebra/1113.json", "dataset": "math500", "n_out": 219, "stopped": true, "pred": "60", "correct": true}
+{"id": "test/precalculus/659.json", "dataset": "math500", "n_out": 699, "stopped": true, "pred": "5x - 7y + 11z + 4 = 0", "correct": true}
+{"id": "test/prealgebra/1908.json", "dataset": "math500", "n_out": 195, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/1275.json", "dataset": "math500", "n_out": 294, "stopped": true, "pred": "\\frac{\\sqrt{3}}{3}", "correct": true}
+{"id": "test/prealgebra/1922.json", "dataset": "math500", "n_out": 241, "stopped": true, "pred": "1251", "correct": true}
+{"id": "test/algebra/1082.json", "dataset": "math500", "n_out": 509, "stopped": true, "pred": "23", "correct": true}
+{"id": "test/intermediate_algebra/183.json", "dataset": "math500", "n_out": 1082, "stopped": true, "pred": "(2,\\infty)", "correct": true}
+{"id": "test/algebra/1214.json", "dataset": "math500", "n_out": 285, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/number_theory/978.json", "dataset": "math500", "n_out": 382, "stopped": true, "pred": "7", "correct": true}
+{"id": "test/algebra/2199.json", "dataset": "math500", "n_out": 213, "stopped": true, "pred": "7", "correct": true}
+{"id": "test/algebra/733.json", "dataset": "math500", "n_out": 1786, "stopped": false, "pred": "x^3 - 5x^2 + 8x - 12 = 0", "correct": false}
+{"id": "test/geometry/702.json", "dataset": "math500", "n_out": 1515, "stopped": false, "pred": "70", "correct": false}
+{"id": "test/counting_and_probability/51.json", "dataset": "math500", "n_out": 287, "stopped": true, "pred": "\\frac{13}{18}", "correct": true}
+{"id": "test/algebra/109.json", "dataset": "math500", "n_out": 162, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/geometry/221.json", "dataset": "math500", "n_out": 405, "stopped": true, "pred": "30", "correct": true}
+{"id": "test/intermediate_algebra/1422.json", "dataset": "math500", "n_out": 811, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/2196.json", "dataset": "math500", "n_out": 911, "stopped": true, "pred": "\\frac{1}{4}", "correct": true}
+{"id": "test/intermediate_algebra/591.json", "dataset": "math500", "n_out": 1126, "stopped": true, "pred": "24", "correct": true}
+{"id": "test/algebra/1937.json", "dataset": "math500", "n_out": 154, "stopped": true, "pred": "1600", "correct": true}
+{"id": "test/number_theory/838.json", "dataset": "math500", "n_out": 722, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/counting_and_probability/508.json", "dataset": "math500", "n_out": 412, "stopped": true, "pred": "10080", "correct": true}
+{"id": "test/prealgebra/1907.json", "dataset": "math500", "n_out": 408, "stopped": true, "pred": "17", "correct": true}
+{"id": "test/prealgebra/2086.json", "dataset": "math500", "n_out": 282, "stopped": true, "pred": "40", "correct": true}
+{"id": "test/number_theory/149.json", "dataset": "math500", "n_out": 463, "stopped": true, "pred": "66", "correct": true}
+{"id": "test/algebra/291.json", "dataset": "math500", "n_out": 982, "stopped": true, "pred": "\\frac{4}{7}", "correct": false}
+{"id": "test/intermediate_algebra/1555.json", "dataset": "math500", "n_out": 351, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/intermediate_algebra/1510.json", "dataset": "math500", "n_out": 1610, "stopped": true, "pred": "1", "correct": false}
+{"id": "test/precalculus/263.json", "dataset": "math500", "n_out": 519, "stopped": true, "pred": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}", "correct": true}
+{"id": "test/precalculus/541.json", "dataset": "math500", "n_out": 285, "stopped": true, "pred": "(\\frac{3}{2}, -13)", "correct": true}
+{"id": "test/counting_and_probability/389.json", "dataset": "math500", "n_out": 170, "stopped": true, "pred": "28", "correct": true}
+{"id": "test/number_theory/1201.json", "dataset": "math500", "n_out": 249, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/number_theory/234.json", "dataset": "math500", "n_out": 316, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/prealgebra/378.json", "dataset": "math500", "n_out": 566, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/prealgebra/1555.json", "dataset": "math500", "n_out": 180, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/algebra/2102.json", "dataset": "math500", "n_out": 263, "stopped": true, "pred": "56", "correct": true}
+{"id": "test/intermediate_algebra/102.json", "dataset": "math500", "n_out": 1207, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/counting_and_probability/765.json", "dataset": "math500", "n_out": 626, "stopped": true, "pred": "110", "correct": true}
+{"id": "test/algebra/907.json", "dataset": "math500", "n_out": 277, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/prealgebra/1436.json", "dataset": "math500", "n_out": 242, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/number_theory/417.json", "dataset": "math500", "n_out": 772, "stopped": true, "pred": "11111111100", "correct": true}
+{"id": "test/algebra/864.json", "dataset": "math500", "n_out": 253, "stopped": true, "pred": "(-1, 6)", "correct": true}
+{"id": "test/counting_and_probability/282.json", "dataset": "math500", "n_out": 933, "stopped": true, "pred": "\\frac{1}{2}", "correct": true}
+{"id": "test/prealgebra/1961.json", "dataset": "math500", "n_out": 329, "stopped": true, "pred": "\\frac{16}{27}", "correct": true}
+{"id": "test/number_theory/89.json", "dataset": "math500", "n_out": 320, "stopped": true, "pred": "900", "correct": true}
+{"id": "test/geometry/547.json", "dataset": "math500", "n_out": 475, "stopped": true, "pred": "54", "correct": true}
+{"id": "test/number_theory/183.json", "dataset": "math500", "n_out": 493, "stopped": true, "pred": "14", "correct": true}
+{"id": "test/precalculus/190.json", "dataset": "math500", "n_out": 649, "stopped": true, "pred": "\\frac{9}{256}", "correct": true}
+{"id": "test/algebra/2159.json", "dataset": "math500", "n_out": 197, "stopped": true, "pred": "11", "correct": true}
+{"id": "test/counting_and_probability/71.json", "dataset": "math500", "n_out": 436, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/precalculus/819.json", "dataset": "math500", "n_out": 137, "stopped": true, "pred": "C", "correct": true}
+{"id": "test/precalculus/1056.json", "dataset": "math500", "n_out": 914, "stopped": true, "pred": "288\\pi", "correct": true}
+{"id": "test/prealgebra/2057.json", "dataset": "math500", "n_out": 72, "stopped": true, "pred": "90", "correct": true}
+{"id": "test/intermediate_algebra/986.json", "dataset": "math500", "n_out": 576, "stopped": true, "pred": "\\frac{16}{5}", "correct": true}
+{"id": "test/algebra/1578.json", "dataset": "math500", "n_out": 546, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/intermediate_algebra/1354.json", "dataset": "math500", "n_out": 1007, "stopped": true, "pred": "\\frac{1997}{2}", "correct": true}
+{"id": "test/precalculus/441.json", "dataset": "math500", "n_out": 467, "stopped": true, "pred": "30", "correct": true}
+{"id": "test/intermediate_algebra/1837.json", "dataset": "math500", "n_out": 371, "stopped": true, "pred": "34", "correct": true}
+{"id": "test/prealgebra/153.json", "dataset": "math500", "n_out": 247, "stopped": true, "pred": "\\frac{5}{9}", "correct": true}
+{"id": "test/precalculus/989.json", "dataset": "math500", "n_out": 1183, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/intermediate_algebra/337.json", "dataset": "math500", "n_out": 440, "stopped": true, "pred": "22", "correct": true}
+{"id": "test/algebra/975.json", "dataset": "math500", "n_out": 429, "stopped": true, "pred": "-4", "correct": true}
+{"id": "test/geometry/229.json", "dataset": "math500", "n_out": 1320, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/prealgebra/874.json", "dataset": "math500", "n_out": 1022, "stopped": true, "pred": "154", "correct": false}
+{"id": "test/algebra/1143.json", "dataset": "math500", "n_out": 477, "stopped": true, "pred": "17", "correct": true}
+{"id": "test/algebra/2626.json", "dataset": "math500", "n_out": 531, "stopped": true, "pred": "32348", "correct": true}
+{"id": "test/geometry/254.json", "dataset": "math500", "n_out": 296, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/prealgebra/1251.json", "dataset": "math500", "n_out": 481, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/intermediate_algebra/1210.json", "dataset": "math500", "n_out": 834, "stopped": true, "pred": "-13x + 3", "correct": true}
+{"id": "test/algebra/1787.json", "dataset": "math500", "n_out": 232, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/intermediate_algebra/1123.json", "dataset": "math500", "n_out": 302, "stopped": true, "pred": "\\frac{10}{11}", "correct": true}
+{"id": "test/precalculus/920.json", "dataset": "math500", "n_out": 1292, "stopped": true, "pred": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}", "correct": true}
+{"id": "test/number_theory/1065.json", "dataset": "math500", "n_out": 534, "stopped": true, "pred": "17", "correct": true}
+{"id": "test/algebra/1934.json", "dataset": "math500", "n_out": 301, "stopped": true, "pred": "13", "correct": true}
+{"id": "test/counting_and_probability/894.json", "dataset": "math500", "n_out": 1154, "stopped": true, "pred": "540", "correct": true}
+{"id": "test/algebra/2064.json", "dataset": "math500", "n_out": 503, "stopped": true, "pred": "81", "correct": true}
+{"id": "test/prealgebra/1458.json", "dataset": "math500", "n_out": 277, "stopped": true, "pred": "\\frac{1}{8}", "correct": true}
+{"id": "test/counting_and_probability/1009.json", "dataset": "math500", "n_out": 560, "stopped": true, "pred": "28", "correct": true}
+{"id": "test/precalculus/452.json", "dataset": "math500", "n_out": 308, "stopped": true, "pred": "E", "correct": true}
+{"id": "test/prealgebra/1995.json", "dataset": "math500", "n_out": 326, "stopped": true, "pred": "\\frac{8}{21}", "correct": true}
+{"id": "test/geometry/473.json", "dataset": "math500", "n_out": 162, "stopped": true, "pred": "864", "correct": true}
+{"id": "test/algebra/694.json", "dataset": "math500", "n_out": 738, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/intermediate_algebra/149.json", "dataset": "math500", "n_out": 77, "stopped": true, "pred": "22", "correct": true}
+{"id": "test/precalculus/580.json", "dataset": "math500", "n_out": 398, "stopped": true, "pred": "120", "correct": true}
+{"id": "test/geometry/347.json", "dataset": "math500", "n_out": 234, "stopped": true, "pred": "76", "correct": true}
+{"id": "test/prealgebra/1317.json", "dataset": "math500", "n_out": 129, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/geometry/483.json", "dataset": "math500", "n_out": 488, "stopped": true, "pred": "15", "correct": true}
+{"id": "test/geometry/826.json", "dataset": "math500", "n_out": 1160, "stopped": true, "pred": "3\\frac{3}{4}", "correct": false}
+{"id": "test/algebra/524.json", "dataset": "math500", "n_out": 379, "stopped": true, "pred": "4005", "correct": true}
+{"id": "test/prealgebra/1742.json", "dataset": "math500", "n_out": 187, "stopped": true, "pred": "\\frac{33}{100}", "correct": true}
+{"id": "test/geometry/226.json", "dataset": "math500", "n_out": 333, "stopped": true, "pred": "180", "correct": true}
+{"id": "test/number_theory/466.json", "dataset": "math500", "n_out": 193, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/counting_and_probability/913.json", "dataset": "math500", "n_out": 560, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/algebra/2551.json", "dataset": "math500", "n_out": 102, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/number_theory/634.json", "dataset": "math500", "n_out": 381, "stopped": true, "pred": "333", "correct": true}
+{"id": "test/number_theory/533.json", "dataset": "math500", "n_out": 582, "stopped": true, "pred": "1030", "correct": true}
+{"id": "test/prealgebra/993.json", "dataset": "math500", "n_out": 494, "stopped": true, "pred": "1250", "correct": true}
+{"id": "test/geometry/686.json", "dataset": "math500", "n_out": 792, "stopped": true, "pred": "18 + 2\\pi", "correct": true}
+{"id": "test/algebra/346.json", "dataset": "math500", "n_out": 163, "stopped": true, "pred": "7", "correct": true}
+{"id": "test/algebra/1282.json", "dataset": "math500", "n_out": 646, "stopped": true, "pred": "11", "correct": true}
+{"id": "test/prealgebra/1834.json", "dataset": "math500", "n_out": 430, "stopped": true, "pred": "\\sqrt{53}", "correct": true}
+{"id": "test/number_theory/691.json", "dataset": "math500", "n_out": 559, "stopped": true, "pred": "255", "correct": true}
+{"id": "test/prealgebra/1512.json", "dataset": "math500", "n_out": 294, "stopped": true, "pred": "7\\pi", "correct": true}
+{"id": "test/number_theory/1287.json", "dataset": "math500", "n_out": 257, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/prealgebra/260.json", "dataset": "math500", "n_out": 472, "stopped": true, "pred": "36", "correct": true}
+{"id": "test/algebra/1184.json", "dataset": "math500", "n_out": 406, "stopped": true, "pred": "129", "correct": true}
+{"id": "test/prealgebra/1787.json", "dataset": "math500", "n_out": 481, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/precalculus/768.json", "dataset": "math500", "n_out": 1173, "stopped": true, "pred": "3+2\\sqrt{2}, 3-2\\sqrt{2}, -3+2\\sqrt{2}, -3-2\\sqrt{2}", "correct": false}
+{"id": "test/intermediate_algebra/1411.json", "dataset": "math500", "n_out": 1200, "stopped": true, "pred": "440", "correct": true}
+{"id": "test/intermediate_algebra/960.json", "dataset": "math500", "n_out": 1023, "stopped": true, "pred": "\\frac{13}{12}", "correct": false}
+{"id": "test/number_theory/631.json", "dataset": "math500", "n_out": 628, "stopped": true, "pred": "36", "correct": true}
+{"id": "test/precalculus/1172.json", "dataset": "math500", "n_out": 729, "stopped": true, "pred": "7", "correct": true}
+{"id": "test/intermediate_algebra/1300.json", "dataset": "math500", "n_out": 610, "stopped": true, "pred": "16", "correct": true}
+{"id": "test/algebra/634.json", "dataset": "math500", "n_out": 549, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/counting_and_probability/25149.json", "dataset": "math500", "n_out": 303, "stopped": true, "pred": "63", "correct": true}
+{"id": "test/intermediate_algebra/90.json", "dataset": "math500", "n_out": 1503, "stopped": true, "pred": "898", "correct": true}
+{"id": "test/algebra/2486.json", "dataset": "math500", "n_out": 317, "stopped": true, "pred": "(\\frac{3}{5},\\, \\frac{8}{3}]", "correct": true}
+{"id": "test/number_theory/488.json", "dataset": "math500", "n_out": 579, "stopped": true, "pred": "58", "correct": true}
+{"id": "test/precalculus/1201.json", "dataset": "math500", "n_out": 531, "stopped": true, "pred": "4", "correct": false}
+{"id": "test/intermediate_algebra/754.json", "dataset": "math500", "n_out": 1100, "stopped": true, "pred": "B", "correct": true}
+{"id": "test/number_theory/1172.json", "dataset": "math500", "n_out": 524, "stopped": true, "pred": "103", "correct": true}
+{"id": "test/precalculus/881.json", "dataset": "math500", "n_out": 701, "stopped": true, "pred": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}", "correct": true}
+{"id": "test/geometry/1097.json", "dataset": "math500", "n_out": 296, "stopped": true, "pred": "63", "correct": true}
+{"id": "test/counting_and_probability/339.json", "dataset": "math500", "n_out": 463, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/prealgebra/1044.json", "dataset": "math500", "n_out": 313, "stopped": true, "pred": "5.4", "correct": true}
+{"id": "test/prealgebra/465.json", "dataset": "math500", "n_out": 1066, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/geometry/965.json", "dataset": "math500", "n_out": 1932, "stopped": false, "pred": "a = h\\tan\\alpha + \\frac{h}{\\tan\\alpha} = h \\cdot \\frac{\\sin^2\\alpha + \\cos^2\\alpha}{\\sin\\alpha\\cos\\alpha} = \\frac{h}{\\sin\\alpha\\cos\\alpha}", "correct": false}
+{"id": "test/intermediate_algebra/446.json", "dataset": "math500", "n_out": 570, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/algebra/2257.json", "dataset": "math500", "n_out": 283, "stopped": true, "pred": "\\frac{9}{19}", "correct": true}
+{"id": "test/intermediate_algebra/1544.json", "dataset": "math500", "n_out": 1503, "stopped": true, "pred": "4", "correct": false}
+{"id": "test/precalculus/695.json", "dataset": "math500", "n_out": 429, "stopped": true, "pred": "(-\\infty, 0]", "correct": true}
+{"id": "test/geometry/711.json", "dataset": "math500", "n_out": 1685, "stopped": true, "pred": "2\\sqrt{3}+1", "correct": true}
+{"id": "test/number_theory/203.json", "dataset": "math500", "n_out": 1090, "stopped": true, "pred": "14", "correct": true}
+{"id": "test/algebra/1842.json", "dataset": "math500", "n_out": 352, "stopped": true, "pred": "49", "correct": true}
+{"id": "test/number_theory/911.json", "dataset": "math500", "n_out": 392, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/intermediate_algebra/1714.json", "dataset": "math500", "n_out": 258, "stopped": true, "pred": "(5, \\infty)", "correct": true}
+{"id": "test/prealgebra/1423.json", "dataset": "math500", "n_out": 317, "stopped": true, "pred": "12\\pi", "correct": true}
+{"id": "test/geometry/1108.json", "dataset": "math500", "n_out": 250, "stopped": true, "pred": "(2, 4)", "correct": true}
+{"id": "test/algebra/791.json", "dataset": "math500", "n_out": 469, "stopped": true, "pred": "41", "correct": true}
+{"id": "test/algebra/276.json", "dataset": "math500", "n_out": 479, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/intermediate_algebra/2152.json", "dataset": "math500", "n_out": 1249, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/algebra/2735.json", "dataset": "math500", "n_out": 244, "stopped": true, "pred": "\\frac{11+9a}{20}", "correct": true}
+{"id": "test/algebra/425.json", "dataset": "math500", "n_out": 140, "stopped": true, "pred": "-128", "correct": true}
+{"id": "test/geometry/947.json", "dataset": "math500", "n_out": 406, "stopped": true, "pred": "-\\frac{24}{25}", "correct": true}
+{"id": "test/prealgebra/954.json", "dataset": "math500", "n_out": 391, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/algebra/1936.json", "dataset": "math500", "n_out": 166, "stopped": true, "pred": "-1", "correct": true}
+{"id": "test/counting_and_probability/870.json", "dataset": "math500", "n_out": 1966, "stopped": false, "pred": "C and D", "correct": false}
+{"id": "test/geometry/465.json", "dataset": "math500", "n_out": 1720, "stopped": false, "pred": "120", "correct": true}
+{"id": "test/geometry/73.json", "dataset": "math500", "n_out": 202, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/precalculus/742.json", "dataset": "math500", "n_out": 729, "stopped": true, "pred": "0.09", "correct": true}
+{"id": "test/intermediate_algebra/117.json", "dataset": "math500", "n_out": 1172, "stopped": true, "pred": "\\frac{20}{3}", "correct": false}
+{"id": "test/algebra/2176.json", "dataset": "math500", "n_out": 1325, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/prealgebra/1973.json", "dataset": "math500", "n_out": 143, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/counting_and_probability/216.json", "dataset": "math500", "n_out": 518, "stopped": true, "pred": "1940", "correct": true}
+{"id": "test/algebra/509.json", "dataset": "math500", "n_out": 607, "stopped": true, "pred": "\\frac{13}{6}", "correct": true}
+{"id": "test/intermediate_algebra/190.json", "dataset": "math500", "n_out": 533, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/intermediate_algebra/776.json", "dataset": "math500", "n_out": 783, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/1457.json", "dataset": "math500", "n_out": 330, "stopped": true, "pred": "-120", "correct": true}
+{"id": "test/number_theory/483.json", "dataset": "math500", "n_out": 409, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/algebra/2592.json", "dataset": "math500", "n_out": 170, "stopped": true, "pred": "26000", "correct": true}
+{"id": "test/prealgebra/1730.json", "dataset": "math500", "n_out": 378, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/number_theory/368.json", "dataset": "math500", "n_out": 434, "stopped": true, "pred": "4343_6", "correct": true}
+{"id": "test/intermediate_algebra/1566.json", "dataset": "math500", "n_out": 550, "stopped": true, "pred": "2k", "correct": true}
+{"id": "test/precalculus/801.json", "dataset": "math500", "n_out": 1673, "stopped": true, "pred": "55^\\circ", "correct": true}
+{"id": "test/algebra/858.json", "dataset": "math500", "n_out": 269, "stopped": true, "pred": "-2", "correct": true}
+{"id": "test/prealgebra/1238.json", "dataset": "math500", "n_out": 304, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/counting_and_probability/737.json", "dataset": "math500", "n_out": 252, "stopped": true, "pred": "58500", "correct": true}
+{"id": "test/intermediate_algebra/1572.json", "dataset": "math500", "n_out": 656, "stopped": true, "pred": "5", "correct": true}
+{"id": "test/algebra/1529.json", "dataset": "math500", "n_out": 162, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/algebra/1338.json", "dataset": "math500", "n_out": 241, "stopped": true, "pred": "66", "correct": true}
+{"id": "test/algebra/1547.json", "dataset": "math500", "n_out": 320, "stopped": true, "pred": "6r^2 - 4r - 24", "correct": true}
+{"id": "test/counting_and_probability/116.json", "dataset": "math500", "n_out": 610, "stopped": true, "pred": "4495", "correct": true}
+{"id": "test/counting_and_probability/238.json", "dataset": "math500", "n_out": 502, "stopped": true, "pred": "5040", "correct": false}
+{"id": "test/number_theory/686.json", "dataset": "math500", "n_out": 465, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/precalculus/826.json", "dataset": "math500", "n_out": 881, "stopped": true, "pred": "\\frac{1}{16}", "correct": true}
+{"id": "test/precalculus/1281.json", "dataset": "math500", "n_out": 912, "stopped": true, "pred": "22\\sqrt{11}", "correct": false}
+{"id": "test/counting_and_probability/1014.json", "dataset": "math500", "n_out": 652, "stopped": true, "pred": "480", "correct": true}
+{"id": "test/algebra/529.json", "dataset": "math500", "n_out": 312, "stopped": true, "pred": "81", "correct": true}
+{"id": "test/intermediate_algebra/1166.json", "dataset": "math500", "n_out": 1953, "stopped": false, "pred": "abc = (\\sqrt{2}c)(\\sqrt{2}c)(c) = 2c^3", "correct": false}
+{"id": "test/algebra/1078.json", "dataset": "math500", "n_out": 371, "stopped": true, "pred": "(-\\sqrt{3},\\sqrt{3})", "correct": true}
+{"id": "test/prealgebra/1353.json", "dataset": "math500", "n_out": 844, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/860.json", "dataset": "math500", "n_out": 576, "stopped": true, "pred": "ellipse", "correct": true}
+{"id": "test/intermediate_algebra/1407.json", "dataset": "math500", "n_out": 905, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/precalculus/96.json", "dataset": "math500", "n_out": 317, "stopped": true, "pred": "\\frac{7}{4}", "correct": true}
+{"id": "test/intermediate_algebra/1405.json", "dataset": "math500", "n_out": 583, "stopped": true, "pred": "16\\sqrt{3}", "correct": true}
+{"id": "test/counting_and_probability/14.json", "dataset": "math500", "n_out": 353, "stopped": true, "pred": "\\frac{1}{4}", "correct": true}
+{"id": "test/algebra/251.json", "dataset": "math500", "n_out": 190, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/intermediate_algebra/690.json", "dataset": "math500", "n_out": 414, "stopped": true, "pred": "(1, -16, -4, 43)", "correct": true}
+{"id": "test/number_theory/820.json", "dataset": "math500", "n_out": 749, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/number_theory/109.json", "dataset": "math500", "n_out": 445, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/algebra/1199.json", "dataset": "math500", "n_out": 129, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/geometry/106.json", "dataset": "math500", "n_out": 202, "stopped": true, "pred": "31", "correct": true}
+{"id": "test/prealgebra/1187.json", "dataset": "math500", "n_out": 635, "stopped": true, "pred": "21", "correct": true}
+{"id": "test/precalculus/1289.json", "dataset": "math500", "n_out": 280, "stopped": true, "pred": "-41", "correct": true}
+{"id": "test/intermediate_algebra/955.json", "dataset": "math500", "n_out": 1121, "stopped": true, "pred": "17", "correct": true}
+{"id": "test/geometry/846.json", "dataset": "math500", "n_out": 511, "stopped": true, "pred": "90", "correct": true}
+{"id": "test/algebra/2264.json", "dataset": "math500", "n_out": 709, "stopped": true, "pred": "1+2i", "correct": true}
+{"id": "test/algebra/1303.json", "dataset": "math500", "n_out": 276, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/number_theory/427.json", "dataset": "math500", "n_out": 261, "stopped": true, "pred": "25", "correct": true}
+{"id": "test/geometry/538.json", "dataset": "math500", "n_out": 404, "stopped": true, "pred": "(8, -2)", "correct": true}
+{"id": "test/number_theory/1185.json", "dataset": "math500", "n_out": 810, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/prealgebra/1743.json", "dataset": "math500", "n_out": 349, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/prealgebra/1865.json", "dataset": "math500", "n_out": 529, "stopped": true, "pred": "12^{", "correct": true}
+{"id": "test/intermediate_algebra/1992.json", "dataset": "math500", "n_out": 369, "stopped": true, "pred": "(0, 9) \\cup (9, 36)", "correct": true}
+{"id": "test/counting_and_probability/188.json", "dataset": "math500", "n_out": 962, "stopped": true, "pred": "\\frac{1}{2}", "correct": true}
+{"id": "test/intermediate_algebra/1111.json", "dataset": "math500", "n_out": 632, "stopped": true, "pred": "\\frac{20000}{\\pi}", "correct": true}
+{"id": "test/algebra/101.json", "dataset": "math500", "n_out": 383, "stopped": true, "pred": "[-2, 7]", "correct": true}
+{"id": "test/prealgebra/1298.json", "dataset": "math500", "n_out": 242, "stopped": true, "pred": "15x - 80", "correct": true}
+{"id": "test/prealgebra/2066.json", "dataset": "math500", "n_out": 245, "stopped": true, "pred": "22", "correct": true}
+{"id": "test/algebra/170.json", "dataset": "math500", "n_out": 227, "stopped": true, "pred": "11", "correct": true}
+{"id": "test/algebra/849.json", "dataset": "math500", "n_out": 203, "stopped": true, "pred": "18", "correct": true}
+{"id": "test/algebra/1031.json", "dataset": "math500", "n_out": 291, "stopped": true, "pred": "\\frac{11}{2}", "correct": true}
+{"id": "test/geometry/795.json", "dataset": "math500", "n_out": 232, "stopped": true, "pred": "\\frac{\\sqrt{21}}{5}", "correct": true}
+{"id": "test/algebra/853.json", "dataset": "math500", "n_out": 542, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/algebra/2277.json", "dataset": "math500", "n_out": 591, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/precalculus/902.json", "dataset": "math500", "n_out": 1413, "stopped": true, "pred": "\\sqrt{66}", "correct": true}
+{"id": "test/algebra/518.json", "dataset": "math500", "n_out": 205, "stopped": true, "pred": "\\frac{3}{4}", "correct": true}
+{"id": "test/intermediate_algebra/1791.json", "dataset": "math500", "n_out": 755, "stopped": true, "pred": "-\\frac{3}{8}", "correct": true}
+{"id": "test/algebra/114.json", "dataset": "math500", "n_out": 203, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/prealgebra/631.json", "dataset": "math500", "n_out": 541, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/prealgebra/977.json", "dataset": "math500", "n_out": 153, "stopped": true, "pred": "23", "correct": true}
+{"id": "test/prealgebra/1991.json", "dataset": "math500", "n_out": 516, "stopped": true, "pred": "Navin", "correct": true}
+{"id": "test/prealgebra/1784.json", "dataset": "math500", "n_out": 199, "stopped": true, "pred": "326.5", "correct": true}
+{"id": "test/geometry/817.json", "dataset": "math500", "n_out": 1938, "stopped": false, "pred": "0", "correct": false}
+{"id": "test/intermediate_algebra/1806.json", "dataset": "math500", "n_out": 1029, "stopped": true, "pred": "\\frac{13}{4}", "correct": true}
+{"id": "test/precalculus/1291.json", "dataset": "math500", "n_out": 682, "stopped": true, "pred": "1 - 12i", "correct": true}
+{"id": "test/number_theory/928.json", "dataset": "math500", "n_out": 425, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/counting_and_probability/761.json", "dataset": "math500", "n_out": 405, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/prealgebra/1572.json", "dataset": "math500", "n_out": 234, "stopped": true, "pred": "60", "correct": true}
+{"id": "test/number_theory/132.json", "dataset": "math500", "n_out": 221, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/algebra/1960.json", "dataset": "math500", "n_out": 173, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/precalculus/398.json", "dataset": "math500", "n_out": 868, "stopped": true, "pred": "\\begin{pmatrix} \\frac{1}{5} \\\\ -\\frac{18}{5} \\end{pmatrix}", "correct": true}
+{"id": "test/intermediate_algebra/1797.json", "dataset": "math500", "n_out": 669, "stopped": true, "pred": "\\frac{13\\sqrt{5}}{2}", "correct": false}
+{"id": "test/prealgebra/65.json", "dataset": "math500", "n_out": 448, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/prealgebra/1227.json", "dataset": "math500", "n_out": 240, "stopped": true, "pred": "60", "correct": true}
+{"id": "test/intermediate_algebra/2146.json", "dataset": "math500", "n_out": 1089, "stopped": true, "pred": "406", "correct": true}
+{"id": "test/algebra/2680.json", "dataset": "math500", "n_out": 323, "stopped": true, "pred": "5r^5", "correct": true}
+{"id": "test/algebra/2391.json", "dataset": "math500", "n_out": 358, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/number_theory/769.json", "dataset": "math500", "n_out": 638, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/precalculus/681.json", "dataset": "math500", "n_out": 481, "stopped": true, "pred": "\\frac{1}{8}", "correct": true}
+{"id": "test/algebra/776.json", "dataset": "math500", "n_out": 154, "stopped": true, "pred": "-2", "correct": true}
+{"id": "test/algebra/1796.json", "dataset": "math500", "n_out": 359, "stopped": true, "pred": "2\\sqrt{5}", "correct": true}
+{"id": "test/precalculus/145.json", "dataset": "math500", "n_out": 1161, "stopped": true, "pred": "\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}", "correct": true}
+{"id": "test/precalculus/625.json", "dataset": "math500", "n_out": 323, "stopped": true, "pred": "\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}", "correct": true}
+{"id": "test/precalculus/1202.json", "dataset": "math500", "n_out": 1119, "stopped": true, "pred": "27", "correct": true}
+{"id": "test/intermediate_algebra/2015.json", "dataset": "math500", "n_out": 1331, "stopped": true, "pred": "\\{-\\frac{17}{4},\\; \\frac{3}{4},\\; -\\frac{5}{4}\\}", "correct": false}
+{"id": "test/number_theory/1002.json", "dataset": "math500", "n_out": 663, "stopped": true, "pred": "1440", "correct": true}
+{"id": "test/algebra/1339.json", "dataset": "math500", "n_out": 321, "stopped": true, "pred": "600", "correct": true}
+{"id": "test/precalculus/1133.json", "dataset": "math500", "n_out": 987, "stopped": true, "pred": "3R^2", "correct": true}
+{"id": "test/geometry/843.json", "dataset": "math500", "n_out": 317, "stopped": true, "pred": "6\\sqrt{2}", "correct": true}
+{"id": "test/algebra/2743.json", "dataset": "math500", "n_out": 269, "stopped": true, "pred": "29", "correct": true}
+{"id": "test/intermediate_algebra/121.json", "dataset": "math500", "n_out": 528, "stopped": true, "pred": "64", "correct": true}
+{"id": "test/intermediate_algebra/1014.json", "dataset": "math500", "n_out": 533, "stopped": true, "pred": "50", "correct": true}
+{"id": "test/prealgebra/2019.json", "dataset": "math500", "n_out": 293, "stopped": true, "pred": "4.5", "correct": true}
+{"id": "test/precalculus/499.json", "dataset": "math500", "n_out": 1239, "stopped": true, "pred": "[\\frac{\\pi^2}{8}, \\frac{5\\pi^2}{4}]", "correct": true}
+{"id": "test/intermediate_algebra/1462.json", "dataset": "math500", "n_out": 1471, "stopped": true, "pred": "331", "correct": true}
+{"id": "test/number_theory/410.json", "dataset": "math500", "n_out": 1215, "stopped": true, "pred": "0.35625", "correct": true}
+{"id": "test/prealgebra/1640.json", "dataset": "math500", "n_out": 314, "stopped": true, "pred": "32", "correct": true}
+{"id": "test/algebra/2043.json", "dataset": "math500", "n_out": 662, "stopped": true, "pred": "(-\\infty, 2) \\cup (3, \\infty)", "correct": true}
+{"id": "test/counting_and_probability/10.json", "dataset": "math500", "n_out": 654, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/algebra/1553.json", "dataset": "math500", "n_out": 408, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/number_theory/255.json", "dataset": "math500", "n_out": 352, "stopped": true, "pred": "4", "correct": true}
+{"id": "test/intermediate_algebra/199.json", "dataset": "math500", "n_out": 709, "stopped": true, "pred": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1", "correct": true}
+{"id": "test/algebra/2080.json", "dataset": "math500", "n_out": 239, "stopped": true, "pred": "14", "correct": true}
+{"id": "test/prealgebra/2037.json", "dataset": "math500", "n_out": 180, "stopped": true, "pred": "550", "correct": true}
+{"id": "test/algebra/1343.json", "dataset": "math500", "n_out": 149, "stopped": true, "pred": "256", "correct": true}
+{"id": "test/algebra/668.json", "dataset": "math500", "n_out": 269, "stopped": true, "pred": "45", "correct": true}
+{"id": "test/counting_and_probability/731.json", "dataset": "math500", "n_out": 1824, "stopped": false, "pred": "(\\frac{a^2-b^2}{2a}, b)", "correct": false}
+{"id": "test/intermediate_algebra/1779.json", "dataset": "math500", "n_out": 857, "stopped": true, "pred": "15", "correct": true}
+{"id": "test/algebra/2430.json", "dataset": "math500", "n_out": 511, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/prealgebra/996.json", "dataset": "math500", "n_out": 495, "stopped": true, "pred": "9", "correct": true}
+{"id": "test/number_theory/1000.json", "dataset": "math500", "n_out": 434, "stopped": true, "pred": "44", "correct": true}
+{"id": "test/algebra/2789.json", "dataset": "math500", "n_out": 353, "stopped": true, "pred": "47", "correct": true}
+{"id": "test/number_theory/13.json", "dataset": "math500", "n_out": 512, "stopped": true, "pred": "64", "correct": true}
+{"id": "test/number_theory/459.json", "dataset": "math500", "n_out": 355, "stopped": true, "pred": "\\frac{639}{40}", "correct": true}
+{"id": "test/algebra/1814.json", "dataset": "math500", "n_out": 324, "stopped": true, "pred": "143", "correct": true}
+{"id": "test/algebra/2476.json", "dataset": "math500", "n_out": 395, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/precalculus/323.json", "dataset": "math500", "n_out": 635, "stopped": true, "pred": "y = 2x + 3", "correct": true}
+{"id": "test/counting_and_probability/190.json", "dataset": "math500", "n_out": 559, "stopped": true, "pred": "6", "correct": true}
+{"id": "test/intermediate_algebra/1102.json", "dataset": "math500", "n_out": 896, "stopped": true, "pred": "1, -2", "correct": true}
+{"id": "test/number_theory/342.json", "dataset": "math500", "n_out": 231, "stopped": true, "pred": "0", "correct": true}
+{"id": "test/prealgebra/805.json", "dataset": "math500", "n_out": 771, "stopped": true, "pred": "41", "correct": true}
+{"id": "test/algebra/2780.json", "dataset": "math500", "n_out": 449, "stopped": true, "pred": "18.90", "correct": true}
+{"id": "test/prealgebra/914.json", "dataset": "math500", "n_out": 987, "stopped": true, "pred": "75", "correct": true}
+{"id": "test/algebra/824.json", "dataset": "math500", "n_out": 302, "stopped": true, "pred": "12", "correct": true}
+{"id": "test/number_theory/679.json", "dataset": "math500", "n_out": 635, "stopped": true, "pred": "59", "correct": true}
+{"id": "test/algebra/1425.json", "dataset": "math500", "n_out": 312, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/intermediate_algebra/834.json", "dataset": "math500", "n_out": 558, "stopped": true, "pred": "x = 9", "correct": true}
+{"id": "test/number_theory/72.json", "dataset": "math500", "n_out": 311, "stopped": true, "pred": "121", "correct": true}
+{"id": "test/precalculus/703.json", "dataset": "math500", "n_out": 699, "stopped": true, "pred": "8\\pi", "correct": true}
+{"id": "test/prealgebra/1114.json", "dataset": "math500", "n_out": 395, "stopped": true, "pred": "15", "correct": true}
+{"id": "test/algebra/224.json", "dataset": "math500", "n_out": 252, "stopped": true, "pred": "8", "correct": true}
+{"id": "test/algebra/435.json", "dataset": "math500", "n_out": 160, "stopped": true, "pred": "25", "correct": true}
+{"id": "test/intermediate_algebra/158.json", "dataset": "math500", "n_out": 900, "stopped": true, "pred": "27648", "correct": true}
+{"id": "test/prealgebra/846.json", "dataset": "math500", "n_out": 316, "stopped": true, "pred": "84", "correct": true}
+{"id": "test/algebra/2470.json", "dataset": "math500", "n_out": 458, "stopped": true, "pred": "137\\frac{1}{2}", "correct": true}
+{"id": "test/prealgebra/1930.json", "dataset": "math500", "n_out": 1092, "stopped": true, "pred": "7", "correct": true}
+{"id": "test/intermediate_algebra/752.json", "dataset": "math500", "n_out": 388, "stopped": true, "pred": "3", "correct": true}
+{"id": "test/counting_and_probability/1003.json", "dataset": "math500", "n_out": 1102, "stopped": true, "pred": "29", "correct": true}
+{"id": "test/prealgebra/1252.json", "dataset": "math500", "n_out": 431, "stopped": true, "pred": "200", "correct": true}
+{"id": "test/number_theory/22.json", "dataset": "math500", "n_out": 436, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/intermediate_algebra/1279.json", "dataset": "math500", "n_out": 1319, "stopped": true, "pred": "\\frac{2}{1005}", "correct": true}
+{"id": "test/number_theory/1128.json", "dataset": "math500", "n_out": 715, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/precalculus/1252.json", "dataset": "math500", "n_out": 849, "stopped": true, "pred": "1", "correct": true}
+{"id": "test/intermediate_algebra/1467.json", "dataset": "math500", "n_out": 727, "stopped": true, "pred": "8n^2 + 4n + 1", "correct": true}
+{"id": "test/number_theory/1090.json", "dataset": "math500", "n_out": 478, "stopped": true, "pred": "1006", "correct": false}
+{"id": "test/precalculus/1082.json", "dataset": "math500", "n_out": 655, "stopped": true, "pred": "\\frac{8}{15}", "correct": true}
+{"id": "test/intermediate_algebra/101.json", "dataset": "math500", "n_out": 1022, "stopped": true, "pred": "10", "correct": true}
+{"id": "test/counting_and_probability/199.json", "dataset": "math500", "n_out": 702, "stopped": true, "pred": "13", "correct": true}
+{"id": "test/geometry/477.json", "dataset": "math500", "n_out": 457, "stopped": true, "pred": "216", "correct": true}
+{"id": "test/number_theory/239.json", "dataset": "math500", "n_out": 547, "stopped": true, "pred": "2", "correct": true}
+{"id": "test/prealgebra/1203.json", "dataset": "math500", "n_out": 83, "stopped": true, "pred": "36", "correct": true}
+{"id": "test/intermediate_algebra/1365.json", "dataset": "math500", "n_out": 522, "stopped": true, "pred": "15", "correct": true}
+{"id": "test/intermediate_algebra/1350.json", "dataset": "math500", "n_out": 1391, "stopped": true, "pred": "14", "correct": true}
+{"id": "test/prealgebra/1128.json", "dataset": "math500", "n_out": 444, "stopped": true, "pred": "64", "correct": true}
+{"id": "test/precalculus/356.json", "dataset": "math500", "n_out": 605, "stopped": true, "pred": "y = -2x", "correct": true}
+{"id": "test/algebra/2779.json", "dataset": "math500", "n_out": 432, "stopped": true, "pred": "20", "correct": true}
+{"id": "test/intermediate_algebra/1930.json", "dataset": "math500", "n_out": 1265, "stopped": true, "pred": "\\frac{1}{4}", "correct": true}
+{"id": "test/intermediate_algebra/1981.json", "dataset": "math500", "n_out": 346, "stopped": true, "pred": "(2,12)\\cup(12,102)", "correct": true}
+{"id": "test/intermediate_algebra/1232.json", "dataset": "math500", "n_out": 662, "stopped": true, "pred": "\\frac{5}{13}", "correct": true}
+{"id": "test/geometry/561.json", "dataset": "math500", "n_out": 1395, "stopped": true, "pred": "\\frac{7}{2}", "correct": true}
+{"id": "test/intermediate_algebra/1508.json", "dataset": "math500", "n_out": 547, "stopped": true, "pred": "-1", "correct": true}
+{"id": "test/geometry/615.json", "dataset": "math500", "n_out": 393, "stopped": true, "pred": "106", "correct": true}

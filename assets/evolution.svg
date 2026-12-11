@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="t">
+  <title id="t">Dev decode speed after each of the 36 measured changes over 258.9 agent minutes in 5 rounds: from a correct from-scratch engine at 93.17 tok/s, level with llama.cpp (93.95), to 125.56 tok/s at the end of round 4, above the 108.7 tok/s one-token-per-step roofline. Round 5 reached 126.38 on dev but was not significantly faster on the hidden prompts, so it was not promoted. Four changes measured slower or no faster were reverted. The biggest steps were n-gram self-speculation (+9.2%), fused, concatenated projections (+5.0%) and round 3's new draft sources (+5.7% over the round).</title>
+  <!-- Generated from the archived run (results/qwen3.5-9b-rtx5080-opus). -->
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; }
+    .card { fill: #f5f5f7; }
+    .t { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .s { font-size: 13px; fill: #6e6e73; }
+    .ax { font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace; font-size: 11.5px; fill: #6e6e73; }
+    .lab { font-size: 12.5px; fill: #1d1d1f; }
+    .lab2 { font-size: 12px; fill: #6e6e73; }
+    .grid { stroke: #e3e3e8; stroke-width: 1; }
+    .ref { stroke: #86868b; stroke-width: 1; }
+  </style>
+  <style>
+    .draw { animation: draw 2.4s cubic-bezier(.3,.6,.3,1) .3s both; }
+    .pt { animation: pop .35s ease-out both; }
+    @keyframes draw { from { stroke-dasharray: 797 797; stroke-dashoffset: 797; }
+                      to { stroke-dasharray: 797 797; stroke-dashoffset: 0; } }
+    @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+    .late { animation: pop .6s ease-out 2.7s both; }
+    @media (prefers-reduced-motion: reduce) { .draw, .pt, .late { animation: none; } }
+  </style>
+  <rect class="card" width="880" height="380" rx="20"/>
+  <text class="t" x="28" y="40">Decode speed after every change the agent made</text>
+  <text class="s" x="28" y="61">Dev set, one evo check per hypothesis. Qwen3.5-9B Q8_0 on an RTX 5080; x = minutes into the agent sessions.</text>
+  <line class="grid" x1="64" x2="836" y1="307.4" y2="307.4"/><text class="ax" x="54" y="311.4" text-anchor="end">90</text>
+  <line class="grid" x1="64" x2="836" y1="254.6" y2="254.6"/><text class="ax" x="54" y="258.6" text-anchor="end">100</text>
+  <line class="grid" x1="64" x2="836" y1="201.7" y2="201.7"/><text class="ax" x="54" y="205.7" text-anchor="end">110</text>
+  <line class="grid" x1="64" x2="836" y1="148.9" y2="148.9"/><text class="ax" x="54" y="152.9" text-anchor="end">120</text>
+  <line class="grid" x1="64" x2="836" y1="96.0" y2="96.0"/><text class="ax" x="54" y="100.0" text-anchor="end">130</text>
+  <text class="ax" x="64.0" y="340" text-anchor="middle">0</text>
+  <text class="ax" x="242.9" y="340" text-anchor="middle">60</text>
+  <text class="ax" x="421.8" y="340" text-anchor="middle">120</text>
+  <text class="ax" x="600.7" y="340" text-anchor="middle">180</text>
+  <text class="ax" x="779.6" y="340" text-anchor="middle">240</text>
+  <text class="ax" x="836" y="340" text-anchor="end">min</text><text class="ax" x="54" y="74" text-anchor="end">tok/s</text>
+  <line class="ref" x1="64" x2="836" y1="286.5" y2="286.5"/><text class="lab2" x="832" y="302.5" text-anchor="end">llama.cpp 94.0</text>
+  <line class="ref" x1="64" x2="836" y1="208.6" y2="208.6"/><text class="lab2" x="832" y="224.6" text-anchor="end">one-token-per-step roofline 108.7</text>
+  <text class="lab2" x="192.8" y="84" text-anchor="middle">Round 1 · 86 min</text>
+  <line class="grid" x1="321.6" x2="321.6" y1="70" y2="318"/>
+  <text class="lab2" x="388.7" y="84" text-anchor="middle">Round 2 · 45 min</text>
+  <line class="grid" x1="455.8" x2="455.8" y1="70" y2="318"/>
+  <text class="lab2" x="524.1" y="84" text-anchor="middle">Round 3 · 46 min</text>
+  <line class="grid" x1="592.4" x2="592.4" y1="70" y2="318"/>
+  <text class="lab2" x="654.4" y="84" text-anchor="middle">Round 4 · 42 min</text>
+  <line class="grid" x1="716.4" x2="716.4" y1="70" y2="318"/>
+  <text class="lab2" x="776.2" y="84" text-anchor="middle">Round 5 · 40 min</text>
+  <path class="draw" d="M90.7 290.7 L104.0 290.7 L104.0 286.4 L116.8 286.4 L116.8 261.4 L125.4 261.4 L125.4 257.1 L161.2 257.1 L161.2 253.6 L174.5 253.6 L174.5 245.6 L233.5 245.6 L233.5 196.3 L247.3 196.3 L247.3 194.1 L266.9 194.1 L266.9 193.2 L289.8 193.2 L289.8 192.1 L314.4 192.1 L314.4 191.0 L352.1 191.0 L352.1 184.3 L366.6 184.3 L366.6 183.0 L373.7 183.0 L373.7 181.2 L391.0 181.2 L391.0 178.0 L406.3 178.0 L406.3 175.9 L419.7 175.9 L419.7 174.0 L432.9 174.0 L432.9 173.2 L439.1 173.2 L439.1 168.7 L485.5 168.7 L485.5 155.3 L499.1 155.3 L499.1 145.2 L517.8 145.2 L517.8 143.7 L554.7 143.7 L554.7 136.5 L569.2 136.5 L569.2 133.6 L628.0 133.6 L628.0 129.8 L641.7 129.8 L641.7 124.3 L661.8 124.3 L661.8 122.8 L689.4 122.8 L689.4 120.0 L702.9 120.0 L702.9 119.5 L716.4 119.5" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="late" d="M716.4 119.5 L744.8 119.5 L744.8 118.8 L770.4 118.8 L770.4 118.5 L817.0 118.5 L817.0 115.1 L836.0 115.1" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+  <circle class="pt" style="animation-delay:0.38s" cx="90.7" cy="290.7" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.42s" cx="104.0" cy="286.4" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.46s" cx="116.8" cy="261.4" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.49s" cx="125.4" cy="257.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.55s" cx="143.3" cy="263.5" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.60s" cx="161.2" cy="253.6" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.64s" cx="174.5" cy="245.6" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.68s" cx="185.5" cy="258.0" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.71s" cx="196.5" cy="245.6" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.83s" cx="233.5" cy="196.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.87s" cx="247.3" cy="194.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.93s" cx="266.9" cy="193.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:0.96s" cx="277.6" cy="209.0" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.00s" cx="289.8" cy="192.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.08s" cx="314.4" cy="191.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.20s" cx="352.1" cy="184.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.24s" cx="366.6" cy="183.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.26s" cx="373.7" cy="181.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.32s" cx="391.0" cy="178.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.36s" cx="406.3" cy="175.9" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.41s" cx="419.7" cy="174.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.45s" cx="432.9" cy="173.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.47s" cx="439.1" cy="168.7" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.61s" cx="485.5" cy="155.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.65s" cx="499.1" cy="145.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.71s" cx="517.8" cy="143.7" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.83s" cx="554.7" cy="136.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:1.87s" cx="569.2" cy="133.6" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.05s" cx="628.0" cy="129.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.10s" cx="641.7" cy="124.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.16s" cx="661.8" cy="122.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.24s" cx="689.4" cy="120.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.29s" cx="702.9" cy="119.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.42s" cx="744.8" cy="118.8" r="4.5" fill="#f5f5f7" stroke="#2a78d6" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.50s" cx="770.4" cy="118.5" r="4.5" fill="#f5f5f7" stroke="#2a78d6" stroke-width="2"/>
+  <circle class="pt" style="animation-delay:2.64s" cx="817.0" cy="115.1" r="4.5" fill="#f5f5f7" stroke="#2a78d6" stroke-width="2"/>
+  <text class="lab" x="94.7" y="312.7" text-anchor="start">v0, written from scratch in 9 min</text>
+  <text class="lab" x="223.5" y="184.3" text-anchor="end">n-gram self-speculation +9.2%</text>
+  <text class="lab" x="352.1" y="170.3" text-anchor="middle">int8 activations</text>
+  <text class="lab" x="477.5" y="143.3" text-anchor="end">new draft sources</text>
+  <text class="lab" x="712.4" y="109.5" text-anchor="end" font-weight="600">125.6</text>
+  <line x1="28" x2="46" y1="354" y2="354" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="354" r="4" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/><text class="lab2" x="54" y="358">kept: the engine after the change</text>
+<circle cx="270" cy="354" r="4" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/><text class="lab2" x="281" y="358">measured slower or no faster, then reverted</text>
+<circle cx="560" cy="354" r="4" fill="#f5f5f7" stroke="#2a78d6" stroke-width="2"/><text class="lab2" x="571" y="358">round 5: faster on dev, not promoted</text>
+</svg>

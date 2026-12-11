@@ -1,0 +1,14 @@
+[
+ {"id": "code_py", "cat": "code", "text": "Write a Python implementation of an LRU cache class with get and put in O(1) time, using a dict and a doubly linked list. Include docstrings, a usage example and unit tests."},
+ {"id": "code_js", "cat": "code", "text": "用 JavaScript 实现一个事件发布/订阅（EventEmitter）类，支持 on、off、once 和 emit，给出详细注释和使用示例。"},
+ {"id": "math_seq", "cat": "math", "text": "一个等比数列的前三项之和为 14，前三项之积为 64。求这个数列的通项公式，写出完整过程，并验证结果。"},
+ {"id": "math_linsys", "cat": "math", "text": "Solve the system x + y + z = 6, 2x - y + 3z = 14, -x + 4y - z = -2 step by step with Gaussian elimination, showing every row operation, then verify the solution."},
+ {"id": "struct_json", "cat": "structured", "text": "Generate a JSON object describing a small online store with eight products. Each product has id, name, category, price, stock and a tags array. Then summarize the inventory in one paragraph."},
+ {"id": "struct_table", "cat": "structured", "text": "用 Markdown 表格列出中国十个主要城市的人口、面积、所在省份和一处著名景点，然后分析表格中的规律。"},
+ {"id": "zh_essay", "cat": "zh_prose", "text": "以《秋夜读书》为题，写一篇八百字左右的散文。"},
+ {"id": "zh_city", "cat": "zh_prose", "text": "写一篇关于城市夜晚的随笔，描写街道、灯光和行人，不少于六百字。"},
+ {"id": "en_story", "cat": "en_prose", "text": "Write a short story of about 600 words about a lighthouse keeper who finds a message in a bottle."},
+ {"id": "en_essay", "cat": "en_prose", "text": "Write a reflective essay of about 500 words on why people enjoy walking in nature."},
+ {"id": "qa_hash", "cat": "explain", "text": "Explain how a hash table handles collisions, comparing separate chaining with open addressing, with examples and the performance trade-offs of each."},
+ {"id": "qa_memory", "cat": "explain", "text": "List five practical ways to reduce the memory usage of a Python program and explain why each one works, with a code snippet for each."}
+]

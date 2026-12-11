@@ -1,0 +1,41 @@
+# Framework self-test: the real model and llama.cpp baseline, a stub agent (tests/stub_agent.sh) and a fake engine
+# (tests/fake_engine.py, a proxy to llama-server). Two 15-minute rounds, no model API calls.
+name: selftest
+
+model:
+  source: Qwen/Qwen3.5-9B              # the original model
+  repo: unsloth/Qwen3.5-9B-GGUF        # GGUF build used by both engines
+  file: Qwen3.5-9B-Q8_0.gguf           # v0.1: Q8_0 = one weight format (plus F32 norms), 9.5 GB
+  dir: ~/models/Qwen3.5-9B-GGUF
+
+gpu:
+  expect: RTX 5080
+  cuda_home: ~/envs/cuda-13.0-build/nvidia/cu13
+  host_compiler: g++-15
+
+baseline:                              # every config is measured; the fastest one is the baseline
+  llama_server: ~/opt/llama.cpp/build/bin/llama-server
+  configs:
+    plain: [-ngl, "99", -fa, "on", -c, "4096", -np, "1"]
+    ngram: [-ngl, "99", -fa, "on", -c, "4096", -np, "1", --spec-type, ngram-simple]
+
+objective:                             # single stream, greedy, decode tok/s on the hidden eval prompts
+  gen_tokens: 256
+  reps: 2
+
+fidelity:                              # weights frozen; outputs checked against llama.cpp and against itself
+  top1_min: 0.95
+  self_consistency_min: 0.98
+  ref_tokens: 128
+
+evolution:
+  rounds: 2
+  round_minutes: [15]
+
+agent:
+  model: claude-opus-5-5
+  effort: high
+  max_budget_usd: 100                  # per round
+
+limits:
+  memory_max: 26G                      # host RAM cap for the agent session and every engine process

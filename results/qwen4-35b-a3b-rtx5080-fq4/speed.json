@@ -1,0 +1,110 @@
+[
+ {
+  "id": "code",
+  "domain": "代码",
+  "domain_en": "Code",
+  "llama": {
+   "decode": 194.48,
+   "ttft": 0.23384,
+   "tokens": 512,
+   "cold": 164.48
+  },
+  "fq4": {
+   "decode": 472.91,
+   "ttft": 0.10364,
+   "tokens": 512,
+   "cold": 454.81,
+   "draft_accept": 0.828978622327791
+  }
+ },
+ {
+  "id": "math",
+  "domain": "数学",
+  "domain_en": "Math",
+  "llama": {
+   "decode": 218.32,
+   "ttft": 0.24742,
+   "tokens": 512,
+   "cold": 187.4
+  },
+  "fq4": {
+   "decode": 553.64,
+   "ttft": 0.12408,
+   "tokens": 512,
+   "cold": 537.58,
+   "draft_accept": 0.9543147208121827
+  }
+ },
+ {
+  "id": "zh_write",
+  "domain": "中文写作",
+  "domain_en": "Chinese writing",
+  "llama": {
+   "decode": 144.68,
+   "ttft": 0.18127,
+   "tokens": 361,
+   "cold": 125.61
+  },
+  "fq4": {
+   "decode": 317.67,
+   "ttft": 0.05565,
+   "tokens": 402,
+   "cold": 311.8,
+   "draft_accept": 0.43842364532019706
+  }
+ },
+ {
+  "id": "en_write",
+  "domain": "英文写作",
+  "domain_en": "English writing",
+  "llama": {
+   "decode": 154.66,
+   "ttft": 0.21723,
+   "tokens": 373,
+   "cold": 135.65
+  },
+  "fq4": {
+   "decode": 312.1,
+   "ttft": 0.07701,
+   "tokens": 343,
+   "cold": 304.45,
+   "draft_accept": 0.4396551724137931
+  }
+ },
+ {
+  "id": "science",
+  "domain": "科学解释",
+  "domain_en": "Science",
+  "llama": {
+   "decode": 168.41,
+   "ttft": 0.23299,
+   "tokens": 512,
+   "cold": 145.55
+  },
+  "fq4": {
+   "decode": 379.82,
+   "ttft": 0.08279,
+   "tokens": 512,
+   "cold": 372.57,
+   "draft_accept": 0.6147368421052631
+  }
+ },
+ {
+  "id": "translate",
+  "domain": "翻译",
+  "domain_en": "Translation",
+  "llama": {
+   "decode": 189.99,
+   "ttft": 0.2637,
+   "tokens": 142,
+   "cold": 151.73
+  },
+  "fq4": {
+   "decode": 503.0,
+   "ttft": 0.14151,
+   "tokens": 141,
+   "cold": 479.78,
+   "draft_accept": 0.8403361344537815
+  }
+ }
+]

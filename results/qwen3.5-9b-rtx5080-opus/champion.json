@@ -1,0 +1,10 @@
+{
+ "tag": "champ-r4",
+ "round": 4,
+ "tok_s": 125.25,
+ "dev_tok_s": 125.56,
+ "vs_llama_cpp": 1.333,
+ "tok_per_step": 1.288,
+ "step_eff_pct": 89.5,
+ "ttft_s": 0.318
+}

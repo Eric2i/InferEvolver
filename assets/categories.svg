@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-labelledby="t">
+  <title id="t">InferEvolver decode speed by answer category, against llama.cpp at about 94 tok/s in every category: Code 127.45 tok/s (×1.36), Math 147.13 tok/s (×1.57), Structured output 154.57 tok/s (×1.65), Chinese prose 106.27 tok/s (×1.13), English prose 109.4 tok/s (×1.16), Explanations 114.57 tok/s (×1.22). Speculation drafts from text already in the prompt or answer, so code, math and structured output gain most.</title>
+  <!-- Generated from the archived run (results/qwen3.5-9b-rtx5080-opus). -->
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; }
+    .card { fill: #f5f5f7; }
+    .t { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .s { font-size: 13px; fill: #6e6e73; }
+    .ax { font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace; font-size: 11.5px; fill: #6e6e73; }
+    .lab { font-size: 12.5px; fill: #1d1d1f; }
+    .lab2 { font-size: 12px; fill: #6e6e73; }
+    .grid { stroke: #e3e3e8; stroke-width: 1; }
+    .ref { stroke: #86868b; stroke-width: 1; }
+  </style>
+  <rect class="card" width="880" height="300" rx="20"/>
+  <text class="t" x="28" y="40">Speedup by kind of answer</text>
+  <text class="s" x="28" y="61">InferEvolver decode tok/s per category (bars) against llama.cpp (line); labels are the speedup. Drafts come from text already seen.</text>
+  <line class="grid" x1="190.0" x2="190.0" y1="84" y2="262"/><text class="ax" x="190.0" y="282" text-anchor="middle">0</text>
+  <line class="grid" x1="364.3" x2="364.3" y1="84" y2="262"/><text class="ax" x="364.3" y="282" text-anchor="middle">50</text>
+  <line class="grid" x1="538.6" x2="538.6" y1="84" y2="262"/><text class="ax" x="538.6" y="282" text-anchor="middle">100</text>
+  <line class="grid" x1="712.9" x2="712.9" y1="84" y2="262"/><text class="ax" x="712.9" y="282" text-anchor="middle">150</text>
+  <text class="lab" x="176" y="106" text-anchor="end">Code</text>
+  <path fill="#2a78d6" d="M190 94 h440.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-440.3 z"/>
+  <text class="ax" x="642.3" y="106" style="fill:#1d1d1f">×1.36</text>
+  <text class="lab" x="176" y="134" text-anchor="end">Math</text>
+  <path fill="#2a78d6" d="M190 122 h508.9 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-508.9 z"/>
+  <text class="ax" x="710.9" y="134" style="fill:#1d1d1f">×1.57</text>
+  <text class="lab" x="176" y="162" text-anchor="end">Structured output</text>
+  <path fill="#2a78d6" d="M190 150 h534.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-534.8 z"/>
+  <text class="ax" x="736.8" y="162" style="fill:#1d1d1f">×1.65</text>
+  <text class="lab" x="176" y="190" text-anchor="end">Chinese prose</text>
+  <path fill="#2a78d6" d="M190 178 h366.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-366.4 z"/>
+  <text class="ax" x="568.4" y="190" style="fill:#1d1d1f">×1.13</text>
+  <text class="lab" x="176" y="218" text-anchor="end">English prose</text>
+  <path fill="#2a78d6" d="M190 206 h377.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-377.3 z"/>
+  <text class="ax" x="579.3" y="218" style="fill:#1d1d1f">×1.16</text>
+  <text class="lab" x="176" y="246" text-anchor="end">Explanations</text>
+  <path fill="#2a78d6" d="M190 234 h395.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-395.4 z"/>
+  <text class="ax" x="597.4" y="246" style="fill:#1d1d1f">×1.22</text>
+  <line x1="517.6" x2="517.6" y1="84" y2="262" stroke="#d55181" stroke-width="2"/>
+  <text class="lab2" x="511.6" y="80" text-anchor="end">llama.cpp 94.0</text>
+  <text class="ax" x="826" y="282">tok/s</text>
+</svg>

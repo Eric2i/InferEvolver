@@ -1,0 +1,84 @@
+{
+ "best": "plain",
+ "llama_cpp_commit": "9b2d800",
+ "configs": {
+  "plain": {
+   "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-c",
+    "4096",
+    "-np",
+    "1"
+   ],
+   "eval_tok_s": 93.97,
+   "dev_tok_s": 93.95,
+   "dev_per_prompt": [
+    93.95,
+    93.97,
+    93.97,
+    93.99,
+    93.98,
+    93.97,
+    93.94,
+    93.93,
+    93.98,
+    93.9,
+    93.89,
+    93.95
+   ],
+   "dev_per_cat": {
+    "code": 93.96,
+    "math": 93.98,
+    "structured": 93.97,
+    "zh_prose": 93.93,
+    "en_prose": 93.94,
+    "explain": 93.92
+   },
+   "dev_tok_per_step": 1.002,
+   "eval_ttft_s": 0.047
+  },
+  "ngram": {
+   "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--spec-type",
+    "ngram-simple"
+   ],
+   "eval_tok_s": 92.26,
+   "dev_tok_s": 92.23,
+   "dev_per_prompt": [
+    92.17,
+    92.28,
+    92.29,
+    91.17,
+    93.02,
+    92.23,
+    92.22,
+    92.16,
+    92.22,
+    92.36,
+    92.4,
+    92.23
+   ],
+   "dev_per_cat": {
+    "code": 92.22,
+    "math": 91.73,
+    "structured": 92.62,
+    "zh_prose": 92.19,
+    "en_prose": 92.29,
+    "explain": 92.31
+   },
+   "dev_tok_per_step": 1.002,
+   "eval_ttft_s": 0.046
+  }
+ }
+}

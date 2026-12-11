@@ -1,0 +1,73 @@
+{
+ "round": 5,
+ "primary": "h43",
+ "hypotheses": [
+  {
+   "id": "h43",
+   "what": "Grid size chosen per T for (a) the residual int8 matvecs (ffn_down / ssm_out / wo; mvq_kernel grid-stride cap at T<=2, mvq2_kernel cap at T>=3) and (b) gateup (mvq_gu_kernel made grid-stride over 16-row groups so one block's q8 prologue serves several groups; per-group arithmetic unchanged, lossless across T). Env knobs EVO_RG1..4 / EVO_GG1..4 for the sweep, best values baked in as defaults.",
+   "bottleneck": "Wave quantization / per-call tails: residual T<=2 grid 512 vs 336 resident blocks (1.52 waves), residual T=4 mvq2 256 vs 84 resident (3.05 waves), gateup 768 blocks vs 336 (T<=2) / 168 (T>=3) resident (2.29 / 4.57 waves) with the prologue recomputed per block; gateup ~6 us and ffn_down ~2.7 us per call over bytes/BW",
+   "category": "kernel launch geometry",
+   "predicted_gain_pct": 0.4,
+   "status": "kept",
+   "commits": [
+    "0308812"
+   ],
+   "dev_tok_s_after": 125.69,
+   "note": "SPECTEST 0 mismatches T=1..4. Residual grid sweep (EVO_RG, T1..T4 ms): 512,512,256,256 9.916/10.140/10.456/10.545 (current, best); 336,336,168,84 10.015/10.236/10.611/10.653; 256,256,128,84 9.942/10.170/10.492/10.653; 672,672,256,168 10.051/10.275/10.467/10.584 -> wave quantization is NOT a cost for the residual matvecs, unchanged. Gateup grid-stride loop at all T cost +0.05-0.09 ms at T<=2 even at grid 768 (codegen), so it is used only at T>=3. Gateup T3/T4: 768 10.455/10.544, 672 10.297/10.512, 640 10.317/10.500, 504 10.312/10.539, 336 10.315/10.559 -> 672. Final STEPBENCH 9.868/10.074/10.300/10.517. evo check 125.69 dev (125.56 before, +0.1%), 1.292 tok/step, 10.282 ms/step; G2 0.9941, G3 1.0."
+  },
+  {
+   "id": "h44",
+   "what": "Register cap per T via __launch_bounds__(256, MINB) for the int8 matvecs whose register count limits residency: mvq2_kernel at T=4 (176 regs -> 1 block/SM; try 2), mvq_gu_kernel at T>=3 (90-99 regs -> 2/SM; try 3), mvq_kernel norm-fed T=2 (80 regs -> 3/SM; try 4). Compile-time macros, sweep with STEPBENCH, keep only caps that help (no spills in the hot loop).",
+   "bottleneck": "occupancy: tools/occ shows mvq2<4,2,1> 1 block/SM (8 warps) and gateup T>=3 2/SM; fewer warps in flight -> latency-bound tails (T=4 still +0.44 ms over T=2)",
+   "category": "kernel occupancy",
+   "predicted_gain_pct": 0.2,
+   "status": "kept",
+   "commits": [
+    "def8a61"
+   ],
+   "dev_tok_s_after": 125.75,
+   "note": "An explicit __launch_bounds__ min-blocks of 1 changes codegen (mvq<1,1,0> 58 -> 84 regs), so 0 = unset is the default. Sweep (STEPBENCH T1..T4 ms, baseline 9.866/10.070/10.295/10.510): MB24R=2 10.500 at T=4; +MB24N=2 10.498; MBG3=MBG4=3 10.429/10.752 (worse); MB23R=3 10.969 (spills); MBQ2N=4 T=2 10.097 (worse); MBQ1N=5 T=1 9.855; MBQ1R=5 10.044 and MBG1=5 10.056 (worse); MB23N=4 10.495 (worse). Interleaved A/B of MBQ1N=5 + MB24R=MB24N=2: 9.859-9.864 / 10.071 / 10.294 / 10.498-10.501 vs 9.866 / 10.072 / 10.298 / 10.510. SPECTEST 0 mismatches. evo check 125.75 dev (+0.05%), G2 0.9941, G3 1.0."
+  },
+  {
+   "id": "h45",
+   "what": "Per-family rows-per-warp threshold: the residual family (ffn_down / ssm_out / wo via mvres) gets its own threshold (EVO_2RR, default = r2t = 3) so T=3 residual can use the 1-row mvq_kernel while norm-fed stays 2-row; plus re-sweep of the gateup main-loop unroll at T>=3 (now grid-stride after h43; macro GU34, was 2) and at T<=2 (GU12, was 3).",
+   "bottleneck": "T=3 steps (10.298 ms, +0.23 over T=2): h36 switched both families together at T>=3; mvq2<3,2,1> runs 2 blocks/SM (102 regs) vs 4/SM for the 1-row kernel. Gateup is the largest kernel (4.08 ms/step at T=2).",
+   "category": "kernel tuning",
+   "predicted_gain_pct": 0.15,
+   "status": "abandoned",
+   "commits": [],
+   "dev_tok_s_after": null,
+   "note": "Null: current settings are already the best. STEPBENCH T1..T4 ms, baseline 9.857-9.865/10.073/10.298/10.503. Residual threshold EVO_2RR=4 (1-row residual at T=3): T=3 10.765 (+0.47); 5: T=3 10.767, T=4 10.769. Gateup unroll T>=3 (GU34, was 2): 1 10.402/10.508, 3 10.389/10.500, 4 10.327/10.501; T<=2 (GU12, was 3): 4 9.852/10.140, 2 9.892/10.107. Knob code not kept (engine restored to def8a61, no engine commit)."
+  },
+  {
+   "id": "h46",
+   "what": "Extend short non-n-gram drafts: after a Jacobi (h29) or fallback (h28) 1-token draft, and after a pool (h32/h33) draft, append tokens up to a total depth EXT (env EVO_EXT; candidates 2, 3) by chaining pool[last draft token] else a 1-token n-gram lookup on hist + draft. Decided by devtest A/B (12 x 256) against EXT off, then evo check.",
+   "bottleneck": "tokens per step (1.292): non-n-gram drafts are 1 token (pool 2); deep steps are now cheap (T=3 +2.2%, T=4 +4.3% over T=2 vs +2.7%/+8% when round 3 simulated '2nd token behind Jacobi/cascade' as a loss)",
+   "category": "draft policy",
+   "predicted_gain_pct": 0.3,
+   "status": "kept",
+   "commits": [
+    "8c5d7e1"
+   ],
+   "dev_tok_s_after": 126.38,
+   "note": "devtest 12x256 geomean (deterministic tokens, repeats within 0.01): off 125.77/125.76, EXT=2 pool+n-gram 126.23/126.22, EXT=2 pool chain only 126.38/126.38, EXT=3 pool only 125.96, EXT=3 pool+n-gram 125.35. A 1-token n-gram lookup is a worse extension source than the pool chain (more junk T=3 steps); a 3rd token does not pay. Default EXT=2 pool only (EVO_EXTNG enables n-gram). evo check 126.38 dev (+0.5% over 125.75), 1.303 tok/step (was 1.292), 10.308 ms/step; G2 0.9941, G3 1.0. Prediction +0.3%, measured +0.5%."
+  },
+  {
+   "id": "h47",
+   "what": "Pool-chain extension in two more places: (a) behind n-gram drafts shorter than maxd (the match ran into the end of the history), extend by pool[last] up to depth EXT; (b) the h33b second token behind a pool draft from the pool chain only (drop its 1-token n-gram fallback), as h46 found the n-gram source worse. Env knobs, devtest A/B, keep only what helps.",
+   "bottleneck": "tokens per step (1.303); h46 showed pool-chained tokens pay at the current T=3 cost (+2.2%) while n-gram 1-token lookups do not",
+   "category": "draft policy",
+   "predicted_gain_pct": 0.15,
+   "status": "abandoned",
+   "commits": [],
+   "dev_tok_s_after": null,
+   "note": "Null in devtest 12x256 (h46 baseline 126.38): (a) pool-chain extension behind n-gram drafts EVO_EXTNGD=3 126.36, =2 126.37 (short n-gram drafts rarely have a pool entry for their last token); (b) h33b second token from the pool chain only 126.40 (+0.02, noise). Knob code not kept (engine restored to 8c5d7e1)."
+  }
+ ],
+ "summary": "Final round, 90 min. Kept h43 (gateup grid-stride at T>=3, grid 672: T=3 -0.16 ms), h44 (register caps: norm-fed mvq T=1 5 blocks/SM, mvq2 T=4 2 blocks/SM) and h46 (one pool-chained token behind Jacobi/fallback drafts: tok/step 1.292 -> 1.303). Abandoned h45 (1-row residual at T=3 +0.47 ms; gateup unroll already optimal) and h47 (more pool-chain extension: null). Dev 125.56 -> 126.38 tok/s (+0.65%), G2 0.9941, G3 1.0. Ended ~40 min before the limit: the remaining ideas (persistent gateup/down kernel, gdn_step chain) need more than the time left to be done safely in the last round, and draft-knob re-checks (depths, pool ext) found nothing better.",
+ "next": [
+  "Amortize the per-block q8 prologue of gateup / gdn_in at T<=2 without the grid-stride codegen penalty (gateup ~6 us/call over bytes/BW)",
+  "gdn_step chain at T>=2 (+0.10 ms at T=4 over T=2)",
+  "Model-derived drafts for prose (tok/step 1.08-1.12): pool coverage"
+ ]
+}

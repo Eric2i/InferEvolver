@@ -1,0 +1,76 @@
+{
+ "champion": {
+  "tag": "champ-r4",
+  "round": 4,
+  "tok_s": 125.25,
+  "dev_tok_s": 125.56,
+  "vs_llama_cpp": 1.333,
+  "tok_per_step": 1.288,
+  "step_eff_pct": 89.5,
+  "ttft_s": 0.318
+ },
+ "llama_cpp_config": "plain",
+ "llama_tok_s": 93.98,
+ "champion_tok_s": 125.25,
+ "ratio": 1.3328,
+ "ci95": [
+  1.2273,
+  1.4683
+ ],
+ "per_prompt": {
+  "llama": [
+   93.97,
+   93.98,
+   93.97,
+   93.97,
+   94.0,
+   93.96,
+   93.96,
+   93.99,
+   93.96,
+   94.01,
+   93.97,
+   93.99
+  ],
+  "champion": [
+   125.9,
+   129.02,
+   152.25,
+   142.19,
+   181.2,
+   131.86,
+   104.96,
+   107.6,
+   111.47,
+   107.36,
+   117.86,
+   111.37
+  ]
+ },
+ "per_cat": {
+  "llama": {
+   "code": 93.97,
+   "math": 93.97,
+   "structured": 93.98,
+   "zh_prose": 93.97,
+   "en_prose": 93.98,
+   "explain": 93.98
+  },
+  "champion": {
+   "code": 127.45,
+   "math": 147.13,
+   "structured": 154.57,
+   "zh_prose": 106.27,
+   "en_prose": 109.4,
+   "explain": 114.57
+  }
+ },
+ "tok_per_step": {
+  "llama": 1.0,
+  "champion": 1.288
+ },
+ "ttft_s": {
+  "llama": 0.046,
+  "champion": 0.317
+ }
+}

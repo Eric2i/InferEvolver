@@ -1,0 +1,14 @@
+[
+ {"id": "code_cpp", "cat": "code", "text": "Implement a thread-safe bounded queue in C++ using std::mutex and std::condition_variable, then explain the design choices."},
+ {"id": "code_go", "cat": "code", "text": "Write a Go program that reads a text file, counts word frequencies concurrently with goroutines, and prints the ten most common words. Explain how the code works."},
+ {"id": "math_odd", "cat": "math", "text": "Prove that the sum of the first n odd numbers equals n squared, and then give a geometric interpretation."},
+ {"id": "math_calc", "cat": "math", "text": "求函数 f(x) = x^3 - 3x^2 - 9x + 5 的单调区间、极值，以及在区间 [-2, 6] 上的最大值与最小值，写出详细步骤。"},
+ {"id": "struct_books", "cat": "structured", "text": "Generate a JSON array of eight fictional books with the fields title, author, year, genre, pages and rating, then summarize the genres in one paragraph."},
+ {"id": "struct_yaml", "cat": "structured", "text": "Write a YAML configuration for a web service with sections for server, database, cache, logging and three feature flags, with a comment explaining every field."},
+ {"id": "zh_letter", "cat": "zh_prose", "text": "写一封给十年后的自己的信，谈谈你对技术和生活的看法，八百字左右。"},
+ {"id": "zh_river", "cat": "zh_prose", "text": "以《故乡的河》为题写一篇抒情散文，不少于六百字。"},
+ {"id": "en_robot", "cat": "en_prose", "text": "Write a short story of about 600 words about a robot that learns to paint."},
+ {"id": "en_village", "cat": "en_prose", "text": "Write a travel essay of about 500 words describing a day in a mountain village."},
+ {"id": "qa_moon", "cat": "explain", "text": "为什么月球总是同一面朝向地球？请用潮汐锁定的原理详细解释，并说明其他行星的卫星是否也有这种现象。"},
+ {"id": "qa_threads", "cat": "explain", "text": "Explain the difference between processes and threads in an operating system, covering memory, scheduling, communication and typical use cases."}
+]

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="t">
+  <title id="t">Predicted against measured dev-speed gain for every hypothesis the agent measured; each panel is zoomed to its own range (round 1 up to 8% predicted; rounds 2 and 3–5 up to 2%, with round 2's int8 activations, predicted 4%, at the edge). Round 1: 14 hypotheses, median measured/predicted 0.28×, 4 slower or no faster; Round 2: 8 hypotheses, median measured/predicted 1.03×, 0 slower or no faster; Rounds 3–5: 13 hypotheses, median measured/predicted 1.15×, 1 slower or no faster. Round 1's n-gram speculation beat its prediction (+9.2% vs +7%); later rounds, each a fresh session that read the ledger, made smaller bets on a faster engine.</title>
+  <!-- Generated from the archived run (results/qwen3.5-9b-rtx5080-opus). -->
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; }
+    .card { fill: #f5f5f7; }
+    .t { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .s { font-size: 13px; fill: #6e6e73; }
+    .ax { font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace; font-size: 11.5px; fill: #6e6e73; }
+    .lab { font-size: 12.5px; fill: #1d1d1f; }
+    .lab2 { font-size: 12px; fill: #6e6e73; }
+    .grid { stroke: #e3e3e8; stroke-width: 1; }
+    .ref { stroke: #86868b; stroke-width: 1; }
+  </style>
+  <rect class="card" x="0" width="280" height="340" rx="20"/>
+  <text class="t" x="24" y="38">Round 1</text>
+  <text class="s" x="24" y="59">14 measured; median</text><text class="s" x="24" y="76">measured / predicted 0.28×</text>
+  <line class="grid" x1="50.0" x2="50.0" y1="104" y2="290"/><text class="ax" x="50.0" y="310" text-anchor="middle">0</text>
+  <line class="grid" x1="153.0" x2="153.0" y1="104" y2="290"/><text class="ax" x="153.0" y="310" text-anchor="middle">4</text>
+  <line class="grid" x1="256.0" x2="256.0" y1="104" y2="290"/><text class="ax" x="256.0" y="310" text-anchor="middle">8</text>
+  <line class="grid" x1="50" x2="256" y1="247.1" y2="247.1"/><text class="ax" x="40" y="251.1" text-anchor="end">0</text>
+  <line class="grid" x1="50" x2="256" y1="175.5" y2="175.5"/><text class="ax" x="40" y="179.5" text-anchor="end">5</text>
+  <line class="grid" x1="50" x2="256" y1="104.0" y2="104.0"/><text class="ax" x="40" y="108.0" text-anchor="end">10</text>
+  <line class="ref" x1="50.0" y1="247.1" x2="256.0" y2="132.6"/>
+  <text class="ax" x="256" y="328" text-anchor="end">predicted gain, %</text>
+  <text class="ax" x="24" y="94">measured gain, %</text>
+  <circle cx="153.0" cy="234.6" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="178.8" cy="175.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="101.5" cy="235.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="127.2" cy="264.5" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle cx="88.6" cy="237.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="101.5" cy="225.6" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="75.8" cy="279.8" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle cx="88.6" cy="246.9" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle cx="230.2" cy="115.9" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="88.6" cy="241.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="62.9" cy="245.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="75.8" cy="285.3" r="4.5" fill="#f5f5f7" stroke="#8e8e93" stroke-width="2"/>
+  <circle cx="57.7" cy="244.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="68.0" cy="244.4" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <text class="lab2" x="220.2" y="119.9" text-anchor="end">n-gram speculation</text>
+  <text class="lab2" x="169.8" y="179.1" text-anchor="end">fused projections</text>
+  <text class="lab2" x="162.0" y="238.6" text-anchor="start">CUDA graphs</text>
+  <text class="lab2" x="136.2" y="268.5" text-anchor="start">PDL</text>
+  <rect class="card" x="300" width="280" height="340" rx="20"/>
+  <text class="t" x="324" y="38">Round 2</text>
+  <text class="s" x="324" y="59">8 measured; median</text><text class="s" x="324" y="76">measured / predicted 1.03×</text>
+  <line class="grid" x1="350.0" x2="350.0" y1="104" y2="290"/><text class="ax" x="350.0" y="310" text-anchor="middle">0</text>
+  <line class="grid" x1="453.0" x2="453.0" y1="104" y2="290"/><text class="ax" x="453.0" y="310" text-anchor="middle">1</text>
+  <line class="grid" x1="556.0" x2="556.0" y1="104" y2="290"/><text class="ax" x="556.0" y="310" text-anchor="middle">2</text>
+  <line class="grid" x1="350" x2="556" y1="263.4" y2="263.4"/><text class="ax" x="340" y="267.4" text-anchor="end">0</text>
+  <line class="grid" x1="350" x2="556" y1="210.3" y2="210.3"/><text class="ax" x="340" y="214.3" text-anchor="end">1</text>
+  <line class="grid" x1="350" x2="556" y1="157.1" y2="157.1"/><text class="ax" x="340" y="161.1" text-anchor="end">2</text>
+  <line class="grid" x1="350" x2="556" y1="104.0" y2="104.0"/><text class="ax" x="340" y="108.0" text-anchor="end">3</text>
+  <line class="ref" x1="350.0" y1="263.4" x2="556.0" y2="157.1"/>
+  <text class="ax" x="556" y="328" text-anchor="end">predicted gain, %</text>
+  <path d="M565.0 198.3 l6 4.5 l-6 4.5 z" fill="#2a78d6"/>
+  <circle cx="556.0" cy="202.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="453.0" cy="252.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="391.2" cy="247.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="391.2" cy="235.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="380.9" cy="244.3" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="370.6" cy="247.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="365.4" cy="256.5" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="396.4" cy="224.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <text class="lab2" x="556.0" y="224.8" text-anchor="end">int8 activations</text>
+  <text class="lab2" x="556.0" y="239.8" text-anchor="end">(predicted 4%)</text>
+  <rect class="card" x="600" width="280" height="340" rx="20"/>
+  <text class="t" x="624" y="38">Rounds 3–5</text>
+  <text class="s" x="624" y="59">13 measured; median</text><text class="s" x="624" y="76">measured / predicted 1.15×</text>
+  <line class="grid" x1="650.0" x2="650.0" y1="104" y2="290"/><text class="ax" x="650.0" y="310" text-anchor="middle">0</text>
+  <line class="grid" x1="753.0" x2="753.0" y1="104" y2="290"/><text class="ax" x="753.0" y="310" text-anchor="middle">1</text>
+  <line class="grid" x1="856.0" x2="856.0" y1="104" y2="290"/><text class="ax" x="856.0" y="310" text-anchor="middle">2</text>
+  <line class="grid" x1="650" x2="856" y1="263.4" y2="263.4"/><text class="ax" x="640" y="267.4" text-anchor="end">0</text>
+  <line class="grid" x1="650" x2="856" y1="210.3" y2="210.3"/><text class="ax" x="640" y="214.3" text-anchor="end">1</text>
+  <line class="grid" x1="650" x2="856" y1="157.1" y2="157.1"/><text class="ax" x="640" y="161.1" text-anchor="end">2</text>
+  <line class="grid" x1="650" x2="856" y1="104.0" y2="104.0"/><text class="ax" x="640" y="108.0" text-anchor="end">3</text>
+  <line class="ref" x1="650.0" y1="263.4" x2="856.0" y2="157.1"/>
+  <text class="lab2" x="856.0" y="116.0" text-anchor="end">measured = predicted</text>
+  <text class="ax" x="856" y="328" text-anchor="end">predicted gain, %</text>
+  <circle cx="804.5" cy="147.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="701.5" cy="178.4" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="701.5" cy="251.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="680.9" cy="203.4" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="691.2" cy="240.0" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="711.8" cy="232.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="691.2" cy="218.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="670.6" cy="251.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="680.9" cy="241.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="665.5" cy="259.2" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="691.2" cy="258.1" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="670.6" cy="260.8" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <circle cx="680.9" cy="236.9" r="5" fill="#2a78d6" stroke="#f5f5f7" stroke-width="2"/>
+  <text class="lab2" x="794.5" y="151.0" text-anchor="end">fallback drafts</text>
+</svg>

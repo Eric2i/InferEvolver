@@ -1,0 +1,68 @@
+{
+ "model_file": "~/models/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q8_0.gguf",
+ "model_bytes": 9527502048,
+ "hardware": {
+  "name": "NVIDIA GeForce RTX 5080",
+  "cc": "12.0",
+  "sm_count": 84,
+  "l2_bytes": 67108864,
+  "mem_bytes": 16674324480,
+  "read_gbps": 916.7,
+  "launch_us": 1.29,
+  "graph_node_us": 0.41,
+  "nvidia_smi": "620.73.04, 15001 MHz, 3090 MHz, 360.00 W"
+ },
+ "roofline": {
+  "weight_bytes_per_token": 8435849472,
+  "by_category": {
+   "output head": 1080705024,
+   "embedding (1 row/token)": 4352,
+   "linear attention (GDN)": 1721124864,
+   "attention": 500187136,
+   "ffn": 5133828096
+  },
+  "by_type": {
+   "Q8_0": 8431603968,
+   "F32": 4245504
+  },
+  "read_gbps": 916.7,
+  "ceiling_tok_s": 108.7,
+  "note": "weights only; recurrent/KV state traffic and launch overhead come on top",
+  "model_meta": {
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5-9B",
+   "qwen35.block_count": 32,
+   "qwen35.context_length": 262144,
+   "qwen35.embedding_length": 4096,
+   "qwen35.feed_forward_length": 12288,
+   "qwen35.attention.head_count": 16,
+   "qwen35.attention.head_count_kv": 4,
+   "qwen35.rope.dimension_sections": [
+    11,
+    11,
+    10,
+    0
+   ],
+   "qwen35.rope.freq_base": 10000000.0,
+   "qwen35.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+   "qwen35.attention.key_length": 256,
+   "qwen35.attention.value_length": 256,
+   "qwen35.ssm.conv_kernel": 4,
+   "qwen35.ssm.state_size": 128,
+   "qwen35.ssm.group_count": 16,
+   "qwen35.ssm.time_step_rank": 32,
+   "qwen35.ssm.inner_size": 4096,
+   "qwen35.full_attention_interval": 4,
+   "qwen35.rope.dimension_count": 64,
+   "general.file_type": 7
+  },
+  "n_tensors": 427
+ },
+ "vocab": 248320,
+ "llama_cpp_src": "~/opt/llama.cpp",
+ "cuda_home": "~/envs/cuda-13.0-build/nvidia/cu13",
+ "host_cxx": "g++-15",
+ "gen_tokens": 256,
+ "top1_min": 0.95,
+ "self_consistency_min": 0.98
+}

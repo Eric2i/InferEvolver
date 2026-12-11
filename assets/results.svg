@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" role="img" aria-labelledby="t">
+  <title id="t">InferEvolver vs llama.cpp, paired on the hidden eval prompts: 1.33× (95% CI 1.23–1.47), 125.25 vs 93.98 tok/s. Fidelity: 99.1% teacher-forced top-1 agreement with llama.cpp on the hidden eval set (99.4% dev), 100% self-consistency. Agent cost: $31.07, 258.9 minutes over 5 sessions (86 of 180, 45 of 90, 46 of 90, 42 of 90, 40 of 90).</title>
+  <!-- Generated from the archived run (results/qwen3.5-9b-rtx5080-opus). -->
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; }
+    .card { fill: #f5f5f7; }
+    .t { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .s { font-size: 13px; fill: #6e6e73; }
+    .ax { font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace; font-size: 11.5px; fill: #6e6e73; }
+    .lab { font-size: 12.5px; fill: #1d1d1f; }
+    .lab2 { font-size: 12px; fill: #6e6e73; }
+    .grid { stroke: #e3e3e8; stroke-width: 1; }
+    .ref { stroke: #86868b; stroke-width: 1; }
+  </style>
+  <g transform="translate(0 0)">
+    <rect class="card" width="280" height="270" rx="20"/>
+    <text class="t" x="24" y="38">InferEvolver vs llama.cpp</text><text class="s" x="24" y="59">paired, hidden eval prompts</text>
+    <text x="22" y="122" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-2">1.33×</text>
+    <text class="s" x="24" y="145" font-size="12" fill="#86868b">95% CI 1.23–1.47</text>
+    <text class="ax" x="24" y="172">InferEvolver</text><path fill="#e3e3e8" d="M122 164 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 164 h76.5 a4 4 0 0 1 0 8 h-76.5 z"/><text class="ax" x="256" y="172" text-anchor="end">125.2</text>
+    <text class="ax" x="24" y="196">llama.cpp</text><path fill="#e3e3e8" d="M122 188 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 188 h56.4 a4 4 0 0 1 0 8 h-56.4 z"/><text class="ax" x="256" y="196" text-anchor="end">94.0</text>
+  </g>
+  <g transform="translate(300 0)">
+    <rect class="card" width="280" height="270" rx="20"/>
+    <text class="t" x="24" y="38">Fidelity</text><text class="s" x="24" y="59">teacher-forced top-1 vs llama.cpp</text>
+    <text x="22" y="122" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-2">99.1%</text>
+    <text class="s" x="24" y="145" font-size="12" fill="#86868b">of positions agree (hidden eval)</text>
+    <text class="ax" x="24" y="172">G2 dev</text><path fill="#e3e3e8" d="M122 164 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 164 h85.5 a4 4 0 0 1 0 8 h-85.5 z"/><text class="ax" x="256" y="172" text-anchor="end">99.4%</text>
+    <text class="ax" x="24" y="196">G2 eval</text><path fill="#e3e3e8" d="M122 188 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 188 h85.2 a4 4 0 0 1 0 8 h-85.2 z"/><text class="ax" x="256" y="196" text-anchor="end">99.1%</text>
+    <text class="ax" x="24" y="220">G3 self</text><path fill="#e3e3e8" d="M122 212 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 212 h86.0 a4 4 0 0 1 0 8 h-86.0 z"/><text class="ax" x="256" y="220" text-anchor="end">100%</text>
+  </g>
+  <g transform="translate(600 0)">
+    <rect class="card" width="280" height="270" rx="20"/>
+    <text class="t" x="24" y="38">Agent cost</text><text class="s" x="24" y="59">5 fresh Claude sessions</text>
+    <text x="22" y="122" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-2">$31.07</text>
+    <text class="s" x="24" y="145" font-size="12" fill="#86868b">259 of 540 budgeted minutes</text>
+    <text class="ax" x="24" y="172">Round 1</text><path fill="#e3e3e8" d="M122 164 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 164 h39.2 a4 4 0 0 1 0 8 h-39.2 z"/><text class="ax" x="256" y="172" text-anchor="end">86/180</text>
+    <text class="ax" x="24" y="191">Round 2</text><path fill="#e3e3e8" d="M122 183 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 183 h41.0 a4 4 0 0 1 0 8 h-41.0 z"/><text class="ax" x="256" y="191" text-anchor="end">45/90</text>
+    <text class="ax" x="24" y="210">Round 3</text><path fill="#e3e3e8" d="M122 202 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 202 h41.8 a4 4 0 0 1 0 8 h-41.8 z"/><text class="ax" x="256" y="210" text-anchor="end">46/90</text>
+    <text class="ax" x="24" y="229">Round 4</text><path fill="#e3e3e8" d="M122 221 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 221 h37.6 a4 4 0 0 1 0 8 h-37.6 z"/><text class="ax" x="256" y="229" text-anchor="end">42/90</text>
+    <text class="ax" x="24" y="248">Round 5</text><path fill="#e3e3e8" d="M122 240 h86 a4 4 0 0 1 0 8 h-86 z"/><path fill="#2a78d6" d="M122 240 h36.1 a4 4 0 0 1 0 8 h-36.1 z"/><text class="ax" x="256" y="248" text-anchor="end">40/90</text>
+  </g>
+</svg>
