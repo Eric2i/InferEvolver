@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InferEvolver: Pushing Inference Engines to the Limit</title>
+<meta name="description" content="InferEvolver uses AI to write a CUDA inference engine from scratch and keep optimizing it toward the roofline. On one RTX 5080, the engine it wrote for Qwen4-35B-A3B decodes at 2.0–2.65× llama.cpp.">
+<meta property="og:title" content="InferEvolver: Pushing Inference Engines to the Limit">
+<meta property="og:description" content="Your RTX GPU can be more efficient than you think. InferEvolver uses AI to write a CUDA inference engine for your model on your GPU: 2.0–2.65× llama.cpp on Qwen4-35B-A3B.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' fill='none' stroke='%232a78d6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css?v=f5a29675">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>InferEvolver</a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#how">Recipe</a>
+    <a href="#why">Why dedicated</a>
+    <a href="#results">Results</a>
+    <a href="#run">Run it</a>
+  </nav>
+  <a class="gh" href="https://github.com/Eric2i/InferEvolver">GitHub</a>
+</header>
+
+<main id="top">
+
+<!-- Hero: the claim, then an example run replayed in real time. -->
+<section class="hero">
+  <h1>Pushing <span class="nw">Inference Engines</span><br> <span class="hl">to the Limit</span></h1>
+  <p class="subtitle">Your <img class="gpu" src="assets/gpu.webp?v=fd034075" width="451" height="240" alt="NVIDIA RTX GPU"> <span class="blow">can be <span class="nw">more efficient</span> than you think.</span></p>
+  <p class="lede">InferEvolver uses AI to write a <span class="cuda">CUDA</span> inference engine from scratch and keep optimizing it toward the roofline.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Eric2i/InferEvolver">Get the code on GitHub</a>
+    <a class="btn" href="https://eric2i.com/blog/inferevolver/">Read the blog post</a>
+  </div>
+</section>
+
+<!-- Example run, replayed. site.js paints both engines' streams into the canvas from the recorded chunk times; the
+     two stat pills are liquid glass (WebGL, assets/vendor/liquidglass.js) over that canvas, or frosted CSS glass
+     without WebGL. -->
+<figure class="race" id="race">
+  <div class="race-tabs" id="race-tabs" role="tablist" aria-label="Domain"></div>
+  <p class="race-prompt" id="race-prompt"></p>
+  <div class="race-stage" id="race-stage">
+    <canvas class="race-canvas" id="race-canvas" aria-label="Both engines' answers, streamed at their recorded speed"></canvas>
+    <div class="glass pill pill-l" id="pill-l" data-config='{"blurAmount":0.32,"cornerRadius":26,"zRadius":22,"refraction":0.55,"chromAberration":0.04,"edgeHighlight":0.12,"specular":0.25,"shadowOpacity":0.18,"brightness":0.08}'>
+      <span class="pill-who"><i class="dot pink"></i>llama.cpp</span>
+      <span class="pill-val"><b id="v-llama">0</b> tok/s</span>
+      <span class="pill-sub" id="s-llama">waiting for the first token</span>
+    </div>
+    <div class="glass pill pill-r" id="pill-r" data-config='{"blurAmount":0.32,"cornerRadius":26,"zRadius":22,"refraction":0.55,"chromAberration":0.04,"edgeHighlight":0.12,"specular":0.25,"shadowOpacity":0.18,"brightness":0.08}'>
+      <span class="pill-who"><i class="dot blue"></i><span>InferEvolver<span class="wide"> engine</span></span></span>
+      <span class="pill-val"><b id="v-fq4">0</b> tok/s</span>
+      <span class="pill-sub" id="s-fq4">waiting for the first token</span>
+    </div>
+  </div>
+  <figcaption class="race-cap">
+    <span>Qwen4-35B-A3B on one RTX 5080, recorded and replayed at real speed: same GGUF, same message, greedy, median of 3 runs.</span>
+    <button type="button" class="replay" id="replay">Replay</button>
+  </figcaption>
+</figure>
+
+<!-- Recipe: a model and a GPU go in, a CUDA engine comes out. assets/recipe.js runs the loop: the ingredients feed
+     the chamber, the counter replays the Qwen4-35B-A3B run's versions, the engine powers up, and the GPU's fans spin. -->
+<section class="sec" id="how">
+  <h2>Recipe</h2>
+  <p class="sec-lede">InferEvolver is a loop around a coding agent. You describe the target; the framework runs the agent in sandboxed rounds, checks every change it makes and keeps only what measures faster.</p>
+  <figure class="recipe" id="recipe">
+    <div class="rc-stage" id="rc-stage">
+      <svg class="rc-wires" id="rc-wires" aria-hidden="true"></svg>
+      <div class="rc-inputs">
+        <div class="rc-item rc-model">
+          <div class="rc-img"><img src="assets/recipe-model.webp?v=7f7e05fe" width="380" height="400" alt=""></div>
+          <p class="rc-label"><b>Language Model</b><span>the model you choose</span></p>
+        </div>
+        <div class="rc-item rc-gpu">
+          <div class="rc-img"><img class="gpu" src="assets/gpu.webp?v=fd034075" width="451" height="240" alt=""></div>
+          <p class="rc-label"><b>Your GPU</b><span>the card it will run on</span></p>
+        </div>
+      </div>
+      <div class="rc-item rc-evo">
+        <div class="rc-img"><img src="assets/recipe-evo.webp?v=394e1cf3" width="203" height="400" alt=""></div>
+        <p class="rc-label"><b>InferEvolver</b><span>AI writes the engine, measures every change, keeps what is faster</span></p>
+      </div>
+      <div class="rc-item rc-engine">
+        <div class="rc-img"><img src="assets/recipe-engine.webp?v=00e586c7" width="403" height="400" alt=""><span class="rc-badge" aria-hidden="true"><b id="rc-x">2.34×</b>llama.cpp</span></div>
+        <p class="rc-label"><b><span class="cuda">CUDA</span> inference engine</b><span>for exactly that model on that GPU</span></p>
+      </div>
+    </div>
+    <figcaption>2.34× llama.cpp: the engine InferEvolver wrote for Qwen4-35B-A3B on one RTX 5080, geometric mean of decode speed over six domains.</figcaption>
+  </figure>
+</section>
+
+<!-- General-purpose engines are not optimal: llama.cpp against the engine written for Qwen4-35B-A3B on this card -->
+<section class="sec" id="why">
+  <h2>General-purpose engines are not optimal</h2>
+  <p class="sec-lede">General engines serve every model on every GPU, so their kernels fit no single pair perfectly. An engine written for one model on one card can spend every byte of bandwidth on that model. Qwen4-35B-A3B is a 35B mixture of experts whose experts do not fit in the card's 16 GB.</p>
+  <div class="table-wrap adapt-wrap">
+    <table class="adapt">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">llama.cpp<small>general engine, this machine's fastest config</small></th><th scope="col">InferEvolver engine<small>written for Qwen4-35B-A3B on this RTX 5080</small></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Memory</th><td data-m="llama.cpp">Every layer's experts in host RAM (<code>--n-cpu-moe 40</code>), with an 8 GiB cache of recently used experts in VRAM</td><td data-m="InferEvolver engine">Experts placed in VRAM by how often they are used, a per-layer cache for the rest; misses copied in from host RAM by a background thread</td></tr>
+        <tr><th scope="row">Kernels</th><td data-m="llama.cpp">General CUDA kernels, shared by every model and GPU it supports</td><td data-m="InferEvolver engine">Int8 dot-product kernels for every quantization in the file, fused, run as CUDA graphs</td></tr>
+        <tr><th scope="row">Drafting</th><td data-m="llama.cpp">The model's own MTP head, 2 drafts per step</td><td data-m="InferEvolver engine">The same MTP head, up to 3 drafts gated by its confidence, ranked through a 2-bit copy of the output head</td></tr>
+        <tr><th scope="row">Output</th><td data-m="llama.cpp">Drafts verified in one batched step</td><td data-m="InferEvolver engine">Drafts verified in one batched step with the same arithmetic as a single step, so the output is identical to plain greedy decoding</td></tr>
+        <tr><th scope="row">Speed</th><td data-m="llama.cpp">145–218 tok/s by domain, below the ≈310 tok/s that one token per pass allows</td><td data-m="InferEvolver engine">312–554 tok/s by domain: up to 4 tokens per pass over the weights</td></tr>
+        <tr class="res"><th scope="row">vs llama.cpp</th><td data-m="llama.cpp"><b>1×</b></td><td data-m="InferEvolver engine"><b>2.34×</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine why-note">One token per pass: decoding reads the weights once per step, so one token per step cannot beat the weight bytes per token divided by the card's measured read bandwidth: 2.95 GB at 916.7 GB/s, ≈310 tok/s. KV-cache traffic and launch overhead come on top. Drafts let one pass verify several tokens, which is how the engine reaches 312–554 tok/s.</p>
+</section>
+
+<!-- Results: the engine InferEvolver wrote for Qwen4-35B-A3B -->
+<section class="sec" id="results">
+  <h2>Results</h2>
+  <p class="sec-lede">Qwen4-35B-A3B: a 35B mixture of experts (256 experts, 8 active) with Gated DeltaNet layers and an MTP head. Its 15 GB of expert weights do not fit on a 16 GB card beside everything else. Every line of the engine was written by the agent; both engines run on the same machine.</p>
+  <div class="tiles">
+    <div class="tile"><p class="tile-label">InferEvolver vs llama.cpp</p><p class="tile-value">2.34×</p><p class="tile-cap">413.0 vs 176.7 tok/s, geometric mean over six domains, median of 3 runs each</p></div>
+    <div class="tile"><p class="tile-label">Peak decode speed</p><p class="tile-value">554<small>tok/s</small></p><p class="tile-cap">on the math prompt, median of 3 runs; llama.cpp: 218. One token per pass caps at ≈310.</p></div>
+    <div class="tile"><p class="tile-label">Fidelity</p><p class="tile-value">96.5%</p><p class="tile-cap">teacher-forced top-1 agreement with llama.cpp over 734 positions; MBPP+ and MATH-500 scores level with llama.cpp's</p></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <h3>Decode speed by domain</h3>
+      <p class="chart-sub">tok/s, one prompt per domain, median of 3 runs, up to 512 tokens. Hover a row for time to first token and draft acceptance.</p>
+    </div>
+    <p class="legend"><span><i class="sw blue"></i>InferEvolver engine (v8.1)</span><span><i class="sw pink"></i>llama.cpp, fastest config on this machine (MTP, 2 drafts)</span></p>
+    <div class="hbars" id="q4-bars"></div>
+    <p class="fine">The speedup follows how predictable the text is: 83–95% of drafts are accepted in math, translation and code, 44% in open-ended writing.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <h3>From the first correct engine to the final one</h3>
+      <p class="chart-sub">Decode speed of each tagged version on the run's own benchmark: 256 tokens after a short prompt, five prompts. x = hours after v0. Hover a point.</p>
+    </div>
+    <p class="legend"><span><i class="sw blue"></i>the engine at each version; a bar spans the five prompts</span><span><i class="sw pink"></i>llama.cpp (MTP), measured at the start of the run</span></p>
+    <div class="plot" id="q4-ladder"></div>
+  </div>
+
+  <h3 class="sub">Optimizations the agent found on its own</h3>
+  <ul class="notes">
+    <li><b>A correct engine first</b><code>v0: 43 tok/s with naive kernels, checked against llama.cpp</code></li>
+    <li><b>Int8 kernels on repacked weights</b><code>43 → 121 tok/s</code></li>
+    <li><b>Hot experts cached in VRAM</b><code>4.4 misses per token: 98.8% of the all-hit bound</code></li>
+    <li><b>CUDA graphs</b><code>no gain: the GPU, not launch overhead, was the bottleneck</code></li>
+    <li><b>Weights into L2 ahead of time</b><code>185 → 196 tok/s</code></li>
+    <li><b>MTP self-speculation</b><code>first cut 201 tok/s, no gain; 261–292 once the verify step was fixed</code></li>
+    <li><b>A 2-bit copy of the output head for drafts</b><code>draft 0.64 → 0.36 ms, acceptance unchanged</code></li>
+    <li><b>MoE gate/up fused with down</b><code>slower: 379 → 354 tok/s on code, reverted</code></li>
+    <li><b>Up to 4 verified tokens per step</b><code>held-out prompts: 405.5 → 428.1 tok/s</code></li>
+  </ul>
+  <p class="aside">Most of the bytes read per token are not experts: the 8 routed experts are 0.52 GB of the 2.95 GB, the dense layers 1.88 GB. Caching experts could only remove the PCIe stalls; past ≈310 tok/s the engine needed more than one token per pass over the weights.</p>
+
+  <details class="numbers">
+    <summary>All numbers, and how they were measured</summary>
+    <div class="table-wrap"><table class="rtable" id="q4-table"></table></div>
+    <div class="table-wrap"><table class="rtable" id="q4-qtable"></table></div>
+    <p class="fine">Each engine runs behind its own OpenAI-compatible streaming endpoint; one client sends the same message, greedy, thinking off, up to 512 tokens, no prompt cache, one warm-up request, then 3 runs per prompt. Decode tok/s = (tokens − 1) ÷ (last chunk − first chunk). llama.cpp <code>9b2d800</code> runs this machine's production config: <code>--spec-type draft-mtp --spec-draft-n-max 2</code>, q8_0 KV cache, <code>--n-cpu-moe 40 --moe-cache-mib 8192</code>, <code>-fa on</code>, context cut from 131,072 to 4,096 to leave more VRAM for its expert cache. The engines are not bitwise equal (top-1 agreement 96.5%, mean KL 0.0266 against llama.cpp's CPU backend; llama.cpp's own CUDA backend: 0.022), so greedy text can part ways at a near-tie; speed is computed over each engine's own output. MBPP+ and MATH-500: greedy, thinking off, up to 2,048 tokens, the same token ids for both engines.</p>
+    <p class="fine">This run came before the framework automated rounds and paired timing. It followed the same order in interactive Claude Code sessions: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line; a person set the goals and reviewed each version. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source will be released separately.</p>
+  </details>
+</section>
+
+<!-- Run it -->
+<section class="sec" id="run">
+  <h2>Run it on your model and GPU</h2>
+  <p class="sec-lede">Write a spec for your model and card, then start the loop. It needs a CUDA toolkit, llama.cpp's <code>llama-server</code> as the reference, <code>bwrap</code> and <code>systemd-run</code> for the sandbox, and the Claude Code CLI.</p>
+  <div class="run">
+    <div class="code">
+      <p class="code-cap">spec.yaml <small>abridged; full examples in examples/</small></p>
+<pre><span class="k">model</span>:
+  <span class="k">repo</span>: your-org/your-model-GGUF    <span class="c"># the GGUF both engines read</span>
+  <span class="k">file</span>: your-model-Q8_0.gguf
+<span class="k">gpu</span>:
+  <span class="k">expect</span>: RTX 5080                  <span class="c"># the card it will run on</span>
+<span class="k">baseline</span>:
+  <span class="k">llama_server</span>: ~/opt/llama.cpp/build/bin/llama-server
+<span class="k">evolution</span>:
+  <span class="k">rounds</span>: 5
+  <span class="k">round_minutes</span>: [180, 90]          <span class="c"># v0 from scratch, then 90 min each</span>
+<span class="k">agent</span>:
+  <span class="k">model</span>: claude-opus-5-5
+  <span class="k">max_budget_usd</span>: 100               <span class="c"># per round</span></pre>
+    </div>
+    <div class="code">
+      <p class="code-cap">shell</p>
+<pre>pip install pyyaml
+
+<span class="c"># prepare, baseline, every round, paired final (resumable)</span>
+python3 evo.py all --spec spec.yaml
+
+<span class="c"># the ledger: every hypothesis, prediction, measurement</span>
+python3 evo.py status --spec spec.yaml</pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cite">
+  <h2>Citation</h2>
+  <div class="bib">
+    <button type="button" class="copy" id="copy-bib">Copy</button>
+<pre id="bib">@misc{xiong2026inferevolver,
+  author       = {Zhen Xiong},
+  title        = {{InferEvolver}: Pushing Inference Engines to the Limit},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Eric2i/InferEvolver}},
+  note         = {GitHub repository}
+}</pre>
+  </div>
+</section>
+
+<section class="next">
+  <p>Give it a model and a GPU. It writes the engine and measures every change.</p>
+  <a class="btn" href="https://github.com/Eric2i/InferEvolver">Get the code on GitHub</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><b>InferEvolver</b> · <a href="https://github.com/Eric2i/InferEvolver">github.com/Eric2i/InferEvolver</a> · <a href="https://eric2i.com/blog/inferevolver/">Blog post</a></p>
+  <p class="fine">Related work: <a href="https://arxiv.org/abs/2502.10517">KernelBench</a> measures whether LLMs write efficient GPU kernels one at a time; <a href="https://arxiv.org/abs/2506.13131">AlphaEvolve</a> evolves programs with LLM-proposed changes scored by automatic evaluators. Baselines and reference outputs come from <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. Glass by <a href="https://github.com/ybouane/liquidglass">liquidglass</a> (MIT). NVIDIA, RTX and the NVIDIA logo are trademarks of NVIDIA Corporation; the graphics card in the header is an illustration.</p>
+</footer>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script src="assets/data.js?v=abec19d5"></script>
+<script src="assets/site.js?v=28fcc218"></script>
+<script src="assets/gpu.js?v=5d2346c1" defer></script>
+<script src="assets/recipe.js?v=a120b700" defer></script>
+<script type="module" src="assets/glass.js?v=8c05d387"></script>
+</body>
+</html>
