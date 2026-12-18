@@ -9,7 +9,7 @@
    "tokens": 512,
    "cold": 164.48
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 472.91,
    "ttft": 0.10364,
    "tokens": 512,
@@ -27,7 +27,7 @@
    "tokens": 512,
    "cold": 187.4
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 553.64,
    "ttft": 0.12408,
    "tokens": 512,
@@ -45,7 +45,7 @@
    "tokens": 361,
    "cold": 125.61
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 317.67,
    "ttft": 0.05565,
    "tokens": 402,
@@ -63,7 +63,7 @@
    "tokens": 373,
    "cold": 135.65
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 312.1,
    "ttft": 0.07701,
    "tokens": 343,
@@ -81,7 +81,7 @@
    "tokens": 512,
    "cold": 145.55
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 379.82,
    "ttft": 0.08279,
    "tokens": 512,
@@ -99,7 +99,7 @@
    "tokens": 142,
    "cold": 151.73
   },
-  "fq4": {
+  "inferevolver": {
    "decode": 503.0,
    "ttft": 0.14151,
    "tokens": 141,

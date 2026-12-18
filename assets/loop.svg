@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" role="img" aria-labelledby="t">
-  <title id="t">A round: 1 Brief: roofline, byte budget, baseline, champion, and every past prediction next to its measurement. 2 Register: rank hypotheses, commit one with its predicted gain before writing code. 3 Check: evo check after each commit runs gates G0-G3 and dev speed, keyed to the engine tree. 4 Evaluate: hidden eval prompts, fresh processes, interleaved A B B A A B; promoted only if the 95% interval of the speed ratio lies above 1.0.</title>
+  <title id="t">A round: 1 Brief: roofline, byte budget, baseline, champion, and every past prediction next to its measurement. 2 Propose: rank hypotheses, commit one with its predicted gain before writing code. 3 Check: evo check after each commit runs gates G0-G3 and dev speed, keyed to the engine tree. 4 Measure: hidden eval prompts, fresh processes, interleaved A B B A A B; promoted only if the 95% interval of the speed ratio lies above 1.0.</title>
   <!-- Generated from the archived run (results/qwen3.5-9b-rtx5080-opus). -->
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; }
@@ -24,7 +24,7 @@
   <rect class="card" x="225" width="205" height="200" rx="20"/>
   <g fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(247 24)"><path d="M6 6h20v20H6zM11 16l4 4 7-8"/></g>
   <text class="ax" x="397" y="44" text-anchor="end">2</text>
-  <text x="249" y="96" font-size="22" font-weight="700" fill="#1d1d1f" letter-spacing="-.5">Register</text>
+  <text x="249" y="96" font-size="22" font-weight="700" fill="#1d1d1f" letter-spacing="-.5">Propose</text>
   <text class="s" x="249" y="124">Rank hypotheses by</text>
   <text class="s" x="249" y="142">gain x probability / cost,</text>
   <text class="s" x="249" y="160">commit one with its</text>
@@ -42,7 +42,7 @@
   <rect class="card" x="675" width="205" height="200" rx="20"/>
   <g fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(697 24)"><path d="M16 4v24M6 10l10-6 10 6M6 22l10 6 10-6"/></g>
   <text class="ax" x="847" y="44" text-anchor="end">4</text>
-  <text x="699" y="96" font-size="22" font-weight="700" fill="#1d1d1f" letter-spacing="-.5">Evaluate</text>
+  <text x="699" y="96" font-size="22" font-weight="700" fill="#1d1d1f" letter-spacing="-.5">Measure</text>
   <text class="s" x="699" y="124">Hidden eval prompts,</text>
   <text class="s" x="699" y="142">fresh processes, A B B A A B,</text>
   <text class="s" x="699" y="160">95% CI above 1.0</text>
