@@ -44,8 +44,8 @@
   const race = (() => {
     const stage = $("race-stage"), cv = $("race-canvas"), ctx = cv.getContext("2d");
     const tabs = $("race-tabs"), promptEl = $("race-prompt");
-    const pv = { llama: $("v-llama"), fq4: $("v-fq4") }, ps = { llama: $("s-llama"), fq4: $("s-fq4") };
-    const ENG = [{ k: "llama", name: "llama.cpp", short: "llama.cpp", c: S2 }, { k: "fq4", name: "InferEvolver engine", short: "InferEvolver", c: S1 }];
+    const pv = { llama: $("v-llama"), evo: $("v-evo") }, ps = { llama: $("s-llama"), evo: $("s-evo") };
+    const ENG = [{ k: "llama", name: "llama.cpp", short: "llama.cpp", c: S2 }, { k: "evo", name: "InferEvolver engine", short: "InferEvolver", c: S1 }];
     let MONO = '13px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans Mono CJK SC", monospace';
     let LH = 19.5, PAD = 16, IN = 18;
     const HOLD = 2600;
@@ -247,12 +247,12 @@
 
   const Q = E.q4;
   hbars($("q4-bars"), Q.domains.map((d) => ({
-    label: d.domain, a: d.fq4, b: d.llama,
-    aria: `${d.domain}: fq4 ${fx(d.fq4)} tok/s, llama.cpp ${fx(d.llama)} tok/s, ${fx(d.ratio, 2)}×`,
+    label: d.domain, a: d.evo, b: d.llama,
+    aria: `${d.domain}: InferEvolver ${fx(d.evo)} tok/s, llama.cpp ${fx(d.llama)} tok/s, ${fx(d.ratio, 2)}×`,
     tip: `<b>${esc(d.domain)}</b> · ${fx(d.ratio, 2)}×<br>
-      <span class="k">${sw(S1)} fq4 ${fx(d.fq4)} tok/s</span> · <span class="k">${sw(S2)} llama.cpp ${fx(d.llama)}</span>
-      <small>Drafts accepted ${Math.round(d.accept * 100)}% · first token ${fx(d.ttft_fq4, 2)} s vs ${fx(d.ttft_llama, 2)} s</small>
-      <small>Output tokens ${d.tokens_fq4} vs ${d.tokens_llama} · first run ${fx(d.cold_fq4)} vs ${fx(d.cold_llama)} tok/s</small>`,
+      <span class="k">${sw(S1)} InferEvolver ${fx(d.evo)} tok/s</span> · <span class="k">${sw(S2)} llama.cpp ${fx(d.llama)}</span>
+      <small>Drafts accepted ${Math.round(d.accept * 100)}% · first token ${fx(d.ttft_evo, 2)} s vs ${fx(d.ttft_llama, 2)} s</small>
+      <small>Output tokens ${d.tokens_evo} vs ${d.tokens_llama} · first run ${fx(d.cold_evo)} vs ${fx(d.cold_llama)} tok/s</small>`,
   })), 600);
 
   /* Qwen4 quality benchmarks */
@@ -260,7 +260,7 @@
     const t = $("q4-qtable");
     const sc = (v, n) => `${v} <small>${fx(v / n * 100)}%</small>`;
     t.innerHTML = `<thead><tr><th>Benchmark</th><th>Problems</th><th>llama.cpp solved</th><th>InferEvolver solved</th><th>McNemar p</th></tr></thead><tbody>${
-      Q.quality.map((q) => `<tr><th>${esc(q.set)}</th><td>${q.n}</td><td>${sc(q.llama[0], q.n)}</td><td>${sc(q.fq4[0], q.n)}</td><td>${fx(q.p, 3)}</td></tr>`).join("")
+      Q.quality.map((q) => `<tr><th>${esc(q.set)}</th><td>${q.n}</td><td>${sc(q.llama[0], q.n)}</td><td>${sc(q.evo[0], q.n)}</td><td>${fx(q.p, 3)}</td></tr>`).join("")
     }</tbody>`;
   })();
 
@@ -326,29 +326,100 @@
     const pts = o.points.map((p) => ({ d: p, x: X(p.x), y: Y(p.y), r: 4.5 }));
     for (const q of pts) {
       if (q.d.hi !== undefined) el("rect", { x: q.x - 5, y: Y(q.d.hi), width: 10, height: Math.max(4, Y(q.d.lo) - Y(q.d.hi)), rx: 4, fill: S1, opacity: 0.3 }, s);
-      q.dot = el("circle", { cx: q.x, cy: q.y, r: q.r, fill: S1, stroke: "#f5f5f7", "stroke-width": 2, class: "pt" }, s);
+      // with o.href every point is a link: a halo marks the one under the pointer
+      const g = o.href ? el("a", { href: o.href(q.d), target: "_blank", rel: "noopener", "aria-label": o.linkLabel(q.d) }, s) : s;
+      if (o.href) q.a = g;
+      q.dot = el("circle", { cx: q.x, cy: q.y, r: q.r, fill: S1, stroke: "#f5f5f7", "stroke-width": 2, class: "pt" }, g);
     }
     for (const l of o.labels || []) el("text", { x: X(l.x) + (l.dx || 0), y: Y(l.y) + (l.dy || 0), "text-anchor": l.anchor || "start", class: l.bold ? "lab-b" : "" }, s, l.text);
-    nearestTip(s, pts, (q) => o.tip(q.d));
+    if (!o.href) { nearestTip(s, pts, (q) => o.tip(q.d)); return null; }
+
+    // the marked point is redrawn on top (v7 and v8 sit 7 minutes apart), with a soft halo
+    const hl = el("g", { class: "hl", "pointer-events": "none" }, s);
+    const hlHalo = el("circle", { r: 13.5, class: "halo" }, hl), hlDot = el("circle", { r: 6.5, fill: S1, stroke: "#f5f5f7", "stroke-width": 2 }, hl);
+
+    // linked points: hover shows the tip and a "click" line, a click opens o.href; touch needs a second tap
+    let cur = null, armed = null, kind = "mouse";
+    const mark = (q) => {
+      if (cur === q) return;
+      cur = q;
+      hl.classList.toggle("on", !!q);
+      if (q) for (const c of [hlHalo, hlDot]) { c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); }
+      s.style.cursor = q ? "pointer" : "";
+      o.onMark && o.onMark(q ? pts.indexOf(q) : -1);
+    };
+    const tipAt = (q, foot) => {
+      const r = q.dot.getBoundingClientRect();
+      showTip(o.tip(q.d) + (foot ? `<span class="go">${foot}</span>` : ""), r.left + r.width / 2, r.top + r.height / 2);
+    };
+    const nearest = (e) => {
+      const r = s.getBoundingClientRect(), vb = s.viewBox.baseVal;
+      const x = (e.clientX - r.left) / r.width * vb.width, y = (e.clientY - r.top) / r.height * vb.height;
+      let best = null, bd = 1e9;
+      for (const p of pts) { const d = Math.hypot(p.x - x, (p.y - y) * 0.6); if (d < bd) { bd = d; best = p; } }
+      return bd < 40 ? best : null;
+    };
+    const foot = (q) => `${kind === "mouse" ? "Click" : "Tap again"} to open the ${esc(q.d.v.tag)} commit on GitHub ↗`;
+    s.addEventListener("pointerdown", (e) => { kind = e.pointerType || "mouse"; });
+    s.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      kind = "mouse";
+      const q = nearest(e); mark(q);
+      if (q) showTip(o.tip(q.d) + `<span class="go">${foot(q)}</span>`, e.clientX, e.clientY); else hideTip();
+    });
+    s.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { mark(null); hideTip(); } });
+    s.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a");
+      const q = a ? pts.find((p) => p.a === a) : e.detail === 0 ? null : nearest(e);
+      if (a) e.preventDefault();
+      if (!q) { if (kind !== "mouse") { mark(null); hideTip(); armed = null; } return; }
+      if (kind !== "mouse" && e.detail !== 0 && armed !== q) { armed = q; mark(q); tipAt(q, foot(q)); return; }
+      armed = null;
+      window.open(o.href(q.d), "_blank", "noopener");
+    });
+    for (const q of pts) {
+      q.a.addEventListener("focus", () => { mark(q); tipAt(q, `Press Enter to open the ${esc(q.d.v.tag)} commit on GitHub ↗`); });
+      q.a.addEventListener("blur", () => { mark(null); hideTip(); });
+    }
+    return { pts, mark, tipAt };
   }
 
-  /* Qwen4: one point per tagged version (plain decoding until v4, then MTP drafts: a bar over the five prompts) */
+  /* Qwen4: one point per tagged version (plain decoding until v4, then MTP drafts: a bar over the five prompts).
+     Every point, and every tag under the chart, opens that version's commit in the engine repository. */
   (() => {
     const hrs = E.q4_hours, R4 = E.q4_refs;
+    const REPO = "https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080";
+    const commit = (v) => `${REPO}/commit/${v.tag}`;
     const pts = Q.ladder.map((v) => ({ v, x: hrs[v.tag], y: v.mtp ? (v.mtp[0] + v.mtp[1]) / 2 : v.plain, lo: v.mtp ? v.mtp[0] : undefined, hi: v.mtp ? v.mtp[1] : undefined }));
     const f0 = pts[0], fl = pts[pts.length - 1], m4 = pts.find((p) => p.v.mtp);
-    progress($("q4-ladder"), {
+    const rail = $("q4-tags");
+    const chips = [];
+    const plot = progress($("q4-ladder"), {
       xmax: 24, xticks: [0, 6, 12, 18, 24], ymin: 0, ymax: 600, yticks: [0, 200, 400, 600],
-      aria: `Decode speed of each tagged version of the Qwen4-35B-A3B engine: ${f0.v.plain} tok/s at v0, ${fl.v.mtp[0]}–${fl.v.mtp[1]} tok/s with MTP drafts at v8.1, against llama.cpp at ${R4.llama_bench[0]}–${R4.llama_bench[1]} tok/s and a one-token-per-step roofline of about ${R4.roofline_tok_s}.`,
+      aria: `Decode speed of each tagged version of the Qwen4-35B-A3B engine: ${f0.v.plain} tok/s at v0, ${fl.v.mtp[0]}–${fl.v.mtp[1]} tok/s with MTP drafts at v10, against llama.cpp at ${R4.llama_bench[0]}–${R4.llama_bench[1]} tok/s and a one-token-per-step roofline of ${R4.roofline_tok_s} tok/s. Each point links to that version's commit.`,
       refs: [{ lo: R4.llama_bench[0], hi: R4.llama_bench[1], color: S2, label: `llama.cpp ${R4.llama_bench[0]}–${R4.llama_bench[1]}` },
              { lo: R4.roofline_tok_s, color: INK3, dash: true, label: `one-token-per-step roofline ≈${R4.roofline_tok_s}` }],
       points: pts,
       labels: [{ x: f0.x, y: f0.y, dx: 18, dy: 4, text: `v0 · ${f0.v.plain}, correct` },
                { x: m4.x, y: m4.v.mtp[0], dx: 10, dy: 22, text: "v4 · MTP drafts" },
-               { x: fl.x, y: fl.v.mtp[1], dx: -12, dy: -2, anchor: "end", bold: true, text: `v8.1 · ${fl.v.mtp[0]}–${fl.v.mtp[1]}` }],
+               { x: fl.x, y: fl.v.mtp[1], dx: -12, dy: -2, anchor: "end", bold: true, text: `v10 · ${fl.v.mtp[0]}–${fl.v.mtp[1]}` }],
       tip: (p) => `<b>${esc(p.v.tag)}</b> · ${fx(p.x, 1)} h after v0<br>${p.v.mtp
-        ? `<span class="k">${sw(S1)} MTP ${p.v.mtp[0]}–${p.v.mtp[1]} tok/s</span> · plain ${p.v.plain}`
+        ? `<span class="k">${sw(S1)} MTP ${p.v.mtp[0]}–${p.v.mtp[1]} tok/s</span>${p.v.plain ? ` · plain ${p.v.plain}` : ""}`
         : `<span class="k">${sw(S1)} ${p.v.plain} tok/s</span>, plain decoding`}<small>${esc(p.v.note)}</small>`,
+      href: (p) => commit(p.v),
+      linkLabel: (p) => `${p.v.tag}: open its commit on GitHub`,
+      onMark: (i) => chips.forEach((c, j) => c.classList.toggle("on", j === i)),
+    });
+    // the tag rail under the chart: one link per version; hovering a tag lights its point
+    rail.insertAdjacentHTML("beforeend", `<span class="tags-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Every version on GitHub</span>`);
+    plot.pts.forEach((q, i) => {
+      const a = document.createElement("a");
+      a.className = "tag"; a.href = commit(q.d.v); a.target = "_blank"; a.rel = "noopener"; a.textContent = q.d.v.tag;
+      a.setAttribute("aria-label", `${q.d.v.tag}: open its commit on GitHub`);
+      const on = () => { plot.mark(q); plot.tipAt(q); }, off = () => { plot.mark(null); hideTip(); };
+      a.addEventListener("pointerenter", on); a.addEventListener("pointerleave", off);
+      a.addEventListener("focus", on); a.addEventListener("blur", off);
+      rail.appendChild(a); chips.push(a);
     });
   })();
 
@@ -356,8 +427,8 @@
   (() => {
     const t = $("q4-table");
     t.innerHTML = `<thead><tr><th>Domain</th><th>llama.cpp tok/s</th><th>InferEvolver tok/s</th><th>Speedup</th><th>First token, s <small>llama.cpp / InferEvolver</small></th><th>First run <small>llama.cpp / InferEvolver</small></th><th>Output tokens <small>llama.cpp / InferEvolver</small></th><th>Drafts accepted</th></tr></thead><tbody>${
-      Q.domains.map((d) => `<tr><th>${esc(d.domain)}</th><td>${fx(d.llama)}</td><td>${fx(d.fq4)}</td><td><b>${fx(d.ratio, 2)}×</b></td><td>${fx(d.ttft_llama, 2)} / ${fx(d.ttft_fq4, 2)}</td><td>${fx(d.cold_llama)} / ${fx(d.cold_fq4)}</td><td>${d.tokens_llama} / ${d.tokens_fq4}</td><td>${Math.round(d.accept * 100)}%</td></tr>`).join("")
-    }<tr><th>Geometric mean</th><td>${fx(Q.geomean_llama)}</td><td>${fx(Q.geomean_fq4)}</td><td><b>${fx(Q.geomean_ratio, 2)}×</b></td><td></td><td></td><td></td><td></td></tr></tbody>`;
+      Q.domains.map((d) => `<tr><th>${esc(d.domain)}</th><td>${fx(d.llama)}</td><td>${fx(d.evo)}</td><td><b>${fx(d.ratio, 2)}×</b></td><td>${fx(d.ttft_llama, 2)} / ${fx(d.ttft_evo, 2)}</td><td>${fx(d.cold_llama)} / ${fx(d.cold_evo)}</td><td>${d.tokens_llama} / ${d.tokens_evo}</td><td>${Math.round(d.accept * 100)}%</td></tr>`).join("")
+    }<tr><th>Geometric mean</th><td>${fx(Q.geomean_llama)}</td><td>${fx(Q.geomean_evo)}</td><td><b>${fx(Q.geomean_ratio, 2)}×</b></td><td></td><td></td><td></td><td></td></tr></tbody>`;
   })();
 
   /* copy BibTeX */

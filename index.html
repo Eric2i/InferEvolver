@@ -9,7 +9,7 @@
 <meta property="og:description" content="Your RTX GPU can be more efficient than you think. InferEvolver uses AI to write a CUDA inference engine for your model on your GPU: 2.0–2.65× llama.cpp on Qwen4-35B-A3B.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' fill='none' stroke='%232a78d6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=f5a29675">
+<link rel="stylesheet" href="assets/site.css?v=e8cd3a93">
 </head>
 <body>
 
@@ -52,8 +52,8 @@
     </div>
     <div class="glass pill pill-r" id="pill-r" data-config='{"blurAmount":0.32,"cornerRadius":26,"zRadius":22,"refraction":0.55,"chromAberration":0.04,"edgeHighlight":0.12,"specular":0.25,"shadowOpacity":0.18,"brightness":0.08}'>
       <span class="pill-who"><i class="dot blue"></i><span>InferEvolver<span class="wide"> engine</span></span></span>
-      <span class="pill-val"><b id="v-fq4">0</b> tok/s</span>
-      <span class="pill-sub" id="s-fq4">waiting for the first token</span>
+      <span class="pill-val"><b id="v-evo">0</b> tok/s</span>
+      <span class="pill-sub" id="s-evo">waiting for the first token</span>
     </div>
   </div>
   <figcaption class="race-cap">
@@ -130,7 +130,7 @@
       <h3>Decode speed by domain</h3>
       <p class="chart-sub">tok/s, one prompt per domain, median of 3 runs, up to 512 tokens. Hover a row for time to first token and draft acceptance.</p>
     </div>
-    <p class="legend"><span><i class="sw blue"></i>InferEvolver engine (v8.1)</span><span><i class="sw pink"></i>llama.cpp, fastest config on this machine (MTP, 2 drafts)</span></p>
+    <p class="legend"><span><i class="sw blue"></i>InferEvolver engine (v10)</span><span><i class="sw pink"></i>llama.cpp, fastest config on this machine (MTP, 2 drafts)</span></p>
     <div class="hbars" id="q4-bars"></div>
     <p class="fine">The speedup follows how predictable the text is: 83–95% of drafts are accepted in math, translation and code, 44% in open-ended writing.</p>
   </div>
@@ -138,10 +138,11 @@
   <div class="chart-card">
     <div class="chart-head">
       <h3>From the first correct engine to the final one</h3>
-      <p class="chart-sub">Decode speed of each tagged version on the run's own benchmark: 256 tokens after a short prompt, five prompts. x = hours after v0. Hover a point.</p>
+      <p class="chart-sub">Decode speed of each tagged version on the run's own benchmark: 256 tokens after a short prompt, five prompts. x = hours after v0. Each point is a tagged commit in the <a href="https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080">engine's repository</a>: click one, or a version tag under the chart, to open it.</p>
     </div>
     <p class="legend"><span><i class="sw blue"></i>the engine at each version; a bar spans the five prompts</span><span><i class="sw pink"></i>llama.cpp (MTP), measured at the start of the run</span></p>
     <div class="plot" id="q4-ladder"></div>
+    <nav class="tags" id="q4-tags" aria-label="Each version's commit on GitHub"></nav>
   </div>
 
   <h3 class="sub">Optimizations the agent found on its own</h3>
@@ -163,7 +164,7 @@
     <div class="table-wrap"><table class="rtable" id="q4-table"></table></div>
     <div class="table-wrap"><table class="rtable" id="q4-qtable"></table></div>
     <p class="fine">Each engine runs behind its own OpenAI-compatible streaming endpoint; one client sends the same message, greedy, thinking off, up to 512 tokens, no prompt cache, one warm-up request, then 3 runs per prompt. Decode tok/s = (tokens − 1) ÷ (last chunk − first chunk). llama.cpp <code>9b2d800</code> runs this machine's production config: <code>--spec-type draft-mtp --spec-draft-n-max 2</code>, q8_0 KV cache, <code>--n-cpu-moe 40 --moe-cache-mib 8192</code>, <code>-fa on</code>, context cut from 131,072 to 4,096 to leave more VRAM for its expert cache. The engines are not bitwise equal (top-1 agreement 96.5%, mean KL 0.0266 against llama.cpp's CPU backend; llama.cpp's own CUDA backend: 0.022), so greedy text can part ways at a near-tie; speed is computed over each engine's own output. MBPP+ and MATH-500: greedy, thinking off, up to 2,048 tokens, the same token ids for both engines.</p>
-    <p class="fine">This run came before the framework automated rounds and paired timing. It followed the same order in interactive Claude Code sessions: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line; a person set the goals and reviewed each version. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source will be released separately.</p>
+    <p class="fine">InferEvolver produced this run end to end: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source is in <a href="https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080">InferEvolver-Qwen4-35B-A3B-RTX5080</a>, one tagged commit per version from v0 to v10.</p>
   </details>
 </section>
 
@@ -229,8 +230,8 @@ python3 evo.py status --spec spec.yaml</pre>
 
 <div class="tip" id="tip" role="status" hidden></div>
 
-<script src="assets/data.js?v=abec19d5"></script>
-<script src="assets/site.js?v=28fcc218"></script>
+<script src="assets/data.js?v=53ba2298"></script>
+<script src="assets/site.js?v=3caec197"></script>
 <script src="assets/gpu.js?v=5d2346c1" defer></script>
 <script src="assets/recipe.js?v=a120b700" defer></script>
 <script type="module" src="assets/glass.js?v=8c05d387"></script>
