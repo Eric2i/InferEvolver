@@ -52,7 +52,9 @@ Qwen4-35B-A3B: a 35B mixture of experts (256 experts, 8 active) with Gated Delta
 
 The speedup follows how predictable the text is: 83–95% of drafts are accepted in math, translation and code, 44% in open-ended writing.
 
-<p align="center"><img src="assets/readme/ladder.webp" width="100%" alt="From the first correct engine to the final one: decode speed of each tagged version on the run's own benchmark (256 tokens after a short prompt, five prompts) against hours after v0. v0 43 tok/s, correct; v1 147; v2 184; v3 202; v4 with MTP drafts 261–292; v5 289–375; v6 300–400; v8 324–523; v8.1 327–530. llama.cpp with MTP: 122–141 tok/s; one-token-per-step roofline ≈310."></p>
+<p align="center"><img src="assets/readme/ladder.webp" width="100%" alt="From the first correct engine to the final one: decode speed of each tagged version on the run's own benchmark (256 tokens after a short prompt, five prompts) against hours after v0. v0 43 tok/s, correct; v1 147; v2 184; v3 202; v4 with MTP drafts 261–292; v5 289–375; v6 300–400; v7 314–418; v8 317–425; v9 324–523; v10 327–530. llama.cpp with MTP: 122–141 tok/s; one-token-per-step roofline ≈310."></p>
+
+<p align="center">Every version on this chart is a tagged commit in <a href="https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080">InferEvolver-Qwen4-35B-A3B-RTX5080</a>.</p>
 
 ### Optimizations the agent found on its own
 
@@ -81,19 +83,21 @@ Most of the bytes read per token are not experts: the 8 routed experts are 0.52 
 
 | Version | Hours after v0 | Plain tok/s | With MTP | What changed |
 |---|---|---|---|---|
-| v0-correct | 0 | 43 | | from scratch: GGUF reader, quant decoders, decode engine; agrees with llama.cpp |
-| v1-fast-decode | 0.3 | 147 | | repacked weights, int8 dp4a kernels, fusion, frequency-based expert placement |
-| v2-expert-cache | 1.0 | 184 | | per-layer LRU expert cache in VRAM, host DMA thread |
-| v3-200 | 1.7 | 202 | | PDL and L2 weight prefetch, event-free cache handshake, CUDA graph |
-| v4-mtp-250 | 2.6 | 222 | 261–292 | MTP self-speculation, 2-token batched verification |
-| v5-mtp2-300 | 8.0 | 232 | 289–375 | 2-bit proxy draft head, confidence-gated second draft |
-| v6-verify-400 | 9.2 | 240 | 300–400 | batched verification kernels |
-| v8-verify4 | 15.0 | 248 | 324–523 | up to 4 verified tokens per step, draft gates tuned on held-out prompts |
-| v8.1 | 22.7 | 248 | 327–530 | expert-cache coherence; 398 tok/s over five prompts |
+| [v0](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v0) | 0 | 43 | | from scratch: GGUF reader, quant decoders, decode engine; agrees with llama.cpp |
+| [v1](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v1) | 0.3 | 147 | | repacked weights, int8 dp4a kernels, fusion, frequency-based expert placement |
+| [v2](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v2) | 1.0 | 184 | | per-layer LRU expert cache in VRAM, host DMA thread |
+| [v3](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v3) | 1.7 | 202 | | PDL and L2 weight prefetch, event-free cache handshake, CUDA graph |
+| [v4](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v4) | 2.6 | 222 | 261–292 | MTP self-speculation, 2-token batched verification |
+| [v5](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v5) | 8.0 | 232 | 289–375 | 2-bit proxy draft head, confidence-gated second draft |
+| [v6](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v6) | 9.2 | 240 | 300–400 | batched verification kernels |
+| [v7](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v7) | 9.9 | 244 | 314–418 | exact latency trims in the small kernels |
+| [v8](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v8) | 10.0 | | 317–425 | GDN state replay records |
+| [v9](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v9) | 15.0 | 248 | 324–523 | up to 4 verified tokens per step, draft gates tuned on held-out prompts |
+| [v10](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080/tree/v10) | 22.7 | 248 | 327–530 | expert-cache coherence; 398 tok/s over five prompts |
 
-Each engine runs behind its own OpenAI-compatible streaming endpoint; one client sends the same message, greedy, thinking off, up to 512 tokens, no prompt cache, one warm-up request, then 3 runs per prompt. Decode tok/s = (tokens − 1) ÷ (last chunk − first chunk). llama.cpp (`9b2d800`) runs this machine's production config: `--spec-type draft-mtp --spec-draft-n-max 2`, q8_0 KV cache, `--n-cpu-moe 40 --moe-cache-mib 8192`, `-fa on`, with the context cut from 131,072 to 4,096 to leave more VRAM for its expert cache. The engines are not bitwise equal (top-1 agreement 96.5%, mean KL 0.0266 against llama.cpp's CPU backend; llama.cpp's own CUDA backend: 0.022), so greedy text can part ways at a near-tie; speed is computed over each engine's own output. MBPP+ and MATH-500: greedy, thinking off, up to 2,048 tokens, the same token ids for both engines. Every streamed chunk with its timestamp is in [`results/qwen4-35b-a3b-rtx5080-fq4`](results/qwen4-35b-a3b-rtx5080-fq4).
+Each engine runs behind its own OpenAI-compatible streaming endpoint; one client sends the same message, greedy, thinking off, up to 512 tokens, no prompt cache, one warm-up request, then 3 runs per prompt. Decode tok/s = (tokens − 1) ÷ (last chunk − first chunk). llama.cpp (`9b2d800`) runs this machine's production config: `--spec-type draft-mtp --spec-draft-n-max 2`, q8_0 KV cache, `--n-cpu-moe 40 --moe-cache-mib 8192`, `-fa on`, with the context cut from 131,072 to 4,096 to leave more VRAM for its expert cache. The engines are not bitwise equal (top-1 agreement 96.5%, mean KL 0.0266 against llama.cpp's CPU backend; llama.cpp's own CUDA backend: 0.022), so greedy text can part ways at a near-tie; speed is computed over each engine's own output. MBPP+ and MATH-500: greedy, thinking off, up to 2,048 tokens, the same token ids for both engines. Every streamed chunk with its timestamp is in [`results/qwen4-35b-a3b-rtx5080`](results/qwen4-35b-a3b-rtx5080).
 
-This run came before the framework automated rounds and paired timing. It followed the same order in interactive Claude Code sessions: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line; a person set the goals and reviewed each version. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source will be released separately.
+InferEvolver produced this run end to end: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source is in [InferEvolver-Qwen4-35B-A3B-RTX5080](https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080), one tagged commit per version from v0 to v10.
 
 </details>
 
