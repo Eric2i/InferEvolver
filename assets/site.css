@@ -217,6 +217,19 @@ h1 .nw { white-space: nowrap; }
 .tip { position: fixed; z-index: 40; pointer-events: none; max-width: 320px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 28px rgba(0, 0, 0, .16), 0 0 0 .5px rgba(0, 0, 0, .08); font-size: 13px; line-height: 1.45; }
 .tip b { font-weight: 600; } .tip small { display: block; color: var(--ink-2); font-size: 12.5px; }
 .tip .k { display: inline-flex; align-items: center; gap: 6px; }
+.tip .go { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--hair); color: var(--blue); font-size: 12.5px; font-weight: 500; }
+/* Linked chart points (the Qwen4 ladder): a soft halo on the point under the pointer, and a rail of version tags under the plot. */
+.plot a { cursor: pointer; }
+.plot a:focus { outline: none; }
+.plot .hl { opacity: 0; transition: opacity .12s; }
+.plot .hl.on { opacity: 1; }
+.plot .halo { fill: var(--s1); opacity: .16; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.tags-label { display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; font-size: 13px; color: var(--ink-2); }
+.tags-label svg { width: 15px; height: 15px; fill: currentColor; }
+.tag { padding: 4px 11px 5px; border-radius: 980px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); font: 500 12.5px var(--mono); letter-spacing: 0; color: var(--ink); text-decoration: none; transition: background .12s, color .12s, box-shadow .12s; }
+.tag:hover, .tag.on, .tag:focus-visible { background: var(--s1); color: #fff; box-shadow: none; }
+@media (max-width: 640px) { .tags-label { flex-basis: 100%; margin: 0 0 2px; } }
 
 @media (max-width: 980px) {
   .engines, .tiles, .run { grid-template-columns: 1fr; }
@@ -252,50 +265,108 @@ h1 .nw { white-space: nowrap; }
   .hbar i { transition: none; }
 }
 
-/* Recipe: a model and a GPU (stacked, the inputs) -> InferEvolver -> CUDA engine. assets/recipe.js draws the wires into
-   #rc-wires from the laid-out positions and plays the cycle; without JS, or with reduced motion, it shows the finished
-   state. Evo and engine sit level with the midpoint of the two inputs (margin-top), so the output wire is straight. */
-.recipe { margin-top: 40px; }
-.rc-stage { position: relative; display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; column-gap: clamp(72px, 9vw, 124px); align-items: start; padding: 48px 40px 44px; border-radius: var(--r-lg); background: radial-gradient(120% 100% at 50% 0%, #fff 0%, var(--stage) 72%); }
-.rc-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.rc-wires .w { fill: none; stroke-width: 4.4; stroke-linecap: round; stroke-dasharray: 0 12; opacity: .28; transition: opacity .4s; }
-.rc-wires .head { opacity: .28; transition: opacity .4s; }
-.rc-inputs { display: grid; gap: 30px; }
-.rc-item { position: relative; display: grid; justify-items: center; align-content: start; gap: 14px; text-align: center; }
-.rc-img { position: relative; width: 100%; height: 210px; display: flex; align-items: flex-end; justify-content: center; }
-.rc-img img { display: block; width: auto; max-width: 100%; }
-.rc-model .rc-img { height: 150px; } .rc-model img { height: 142px; }
-.rc-gpu .rc-img { height: 124px; } .rc-gpu .gpu-wrap { width: min(100%, 232px); } .rc-gpu .gpu { width: 100%; height: auto; }
-.rc-evo, .rc-engine { margin-top: 82px; }
-.rc-evo img { height: 206px; }
-.rc-engine img { --p: 1; height: 176px; filter: drop-shadow(0 0 calc(var(--p) * 24px) rgba(118, 185, 0, calc(var(--p) * .55))); transition: filter .5s; }
-.rc-label { display: grid; gap: 4px; max-width: 15em; }
-.rc-label b { font: 600 17px/1.25 var(--display); letter-spacing: -.01em; color: var(--ink); }
-.rc-label > span { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
-.rc-badge { position: absolute; top: 4px; right: -4px; display: flex; align-items: baseline; gap: 5px; padding: 7px 13px 8px; border-radius: 980px; background: #76b900; color: var(--ink); font: 600 12.5px/1 var(--sans); box-shadow: 0 4px 16px rgba(118, 185, 0, .38); white-space: nowrap; }
-.rc-badge b { min-width: 2.75em; text-align: right; font: 700 21px/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.recipe figcaption { margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--ink-3); text-align: center; text-wrap: balance; }
-/* still (reduced motion, no JS): every wire at full strength */
-.recipe:not(.on) .rc-wires .w, .recipe:not(.on) .rc-wires .head { opacity: .9; }
-/* playing */
-.recipe.on .rc-wires .w { animation: rc-dots .7s linear infinite; }
-.recipe.feed .rc-wires .in, .recipe.evolve .rc-wires .in, .recipe.done .rc-wires .out { opacity: 1; }
-.recipe.on .rc-img { animation: rc-bob 4.2s ease-in-out infinite alternate; }
-.recipe.on .rc-gpu .rc-img { animation-delay: -1.1s; } .recipe.on .rc-evo .rc-img { animation-delay: -2.3s; } .recipe.on .rc-engine .rc-img { animation-delay: -3.2s; }
-.recipe.on .rc-badge { opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .35s, transform .45s cubic-bezier(.2,1.4,.4,1); }
-.recipe.on.evolve .rc-badge, .recipe.on.done .rc-badge { opacity: 1; transform: none; }
-.recipe.done .rc-badge { animation: rc-pop .6s cubic-bezier(.2,1.4,.4,1); }
-.recipe.evolve .rc-evo img { animation: rc-pulse 1.1s ease-in-out infinite alternate; }
-.recipe.done .rc-engine img { animation: rc-pop .7s cubic-bezier(.2,1.4,.4,1); }
-@keyframes rc-dots { to { stroke-dashoffset: -12; } }
-@keyframes rc-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
-@keyframes rc-pulse { from { filter: drop-shadow(0 0 4px rgba(0, 113, 227, .25)); } to { filter: drop-shadow(0 0 22px rgba(0, 113, 227, .7)) brightness(1.08) saturate(1.25); } }
-@keyframes rc-pop { 40% { transform: scale(1.06); } }
-@media (max-width: 860px) {
-  .rc-stage { grid-template-columns: 1fr; padding: 36px 20px 32px; }
-  .rc-inputs { grid-template-columns: 1fr 1fr; align-items: end; gap: 16px; }
-  .rc-evo { margin-top: 84px; } .rc-engine { margin-top: 64px; }
-  .rc-model .rc-img { height: 118px; } .rc-model img { height: 112px; }
-  .rc-gpu .rc-img { height: 100px; }
-  .rc-img { height: 170px; } .rc-evo img { height: 170px; } .rc-engine img { height: 150px; }
+/* Recipe: the loop itself is the picture. The engine sits in the middle; every round leaves it, passes four steps and
+   comes back only if it measured faster. Renders are the inputs (model, card), white cards the steps, and
+   the engine is a stack with one layer per kept version.
+   Blue is the InferEvolver engine, pink llama.cpp, a hollow grey ring a reverted change, as in the rest of the page.
+   assets/recipe.js draws every frame from one clock. */
+.rl { margin-top: 40px; }
+.rl-stage { padding: 40px 36px 26px; border-radius: var(--r-lg); background: var(--stage); }
+.rl-loop { position: relative; display: grid; grid-template-columns: 172px minmax(0, 262px) minmax(230px, 1fr) minmax(0, 262px); grid-template-rows: 146px 146px; row-gap: 92px; column-gap: 0; }
+.rl-loop p, .rl-loop h3 { margin: 0; }
+.rl-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rl-wires path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rl-wires .track { stroke: #dcdce1; stroke-width: 3; }
+.rl-wires .dir { stroke: #b4b4bc; stroke-width: 2.5; }
+.rl-wires .glow { stroke: var(--s1); stroke-width: 3; }
+.rl-wires .feed { stroke: var(--ink-3); stroke-width: 3; stroke-dasharray: 0 9; }
+.rl-wires .puck { fill: var(--s1); stroke: #fff; stroke-width: 3; filter: drop-shadow(0 2px 5px rgba(42, 120, 214, .5)); }
+
+.rl-in { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; margin-right: 44px; }
+.rl-model { grid-area: 1 / 1; } .rl-gpu { grid-area: 2 / 1; }
+.rl-model > img { display: block; height: 100px; width: auto; }
+.rl-card3 { position: relative; display: block; width: 142px; } .rl-card3 img { display: block; width: 100%; height: auto; }
+.rl-in b, .rl-core b { display: block; font: 600 15px/1.25 var(--display); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+.rl-in p span, .rl-core p > span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.rl-in p span { white-space: nowrap; }
+.rl-core b .cuda { display: inline; }
+.rl-fan { position: absolute; visibility: hidden; } .rl-fan i { position: absolute; inset: 0; border-radius: 50%; background: center / 100% 100% no-repeat; }
+
+.rl-step { position: relative; min-width: 0; display: grid; grid-template-rows: auto auto 1fr; padding: 14px 16px 15px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 0 0 .5px rgba(0, 0, 0, .06); --on: 0; }
+.rl-step::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--on); box-shadow: 0 0 0 2px var(--s1), 0 12px 32px rgba(42, 120, 214, .2); }
+.rl-step[data-s="0"] { grid-area: 1 / 2; } .rl-step[data-s="1"] { grid-area: 1 / 4; }
+.rl-step[data-s="3"] { grid-area: 2 / 2; } .rl-step[data-s="2"] { grid-area: 2 / 4; }
+.rl-step h3 { font: 600 16px/1.25 var(--display); letter-spacing: -.015em; }
+.rl-q { font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.rl-art { align-self: end; min-width: 0; opacity: calc(.5 + .5 * var(--on)); transition: opacity .3s; }
+.rl.rest .rl-art { opacity: 1; }
+
+.rl-hyp p { font: 500 13px/1.3 var(--sans); min-height: 1.3em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rl-gain { display: flex; margin-top: 9px; height: 14px; }
+.rl-gain i { display: block; height: 14px; }
+#rl-now { background: var(--s1); opacity: .38; border-radius: 0; }
+#rl-guess { border: 1.5px dashed var(--s1); border-radius: 0 4px 4px 0; }
+.rl-code { display: grid; padding: 7px 10px; border-radius: 9px; background: var(--stage); }
+.rl-code code { display: block; height: 16px; font: 11px/16px var(--mono); color: var(--ink); white-space: pre; overflow: hidden; }
+.rl-code .car { display: inline-block; width: 6px; height: 12px; margin-left: 1px; vertical-align: -2px; background: var(--s1); }
+.rl-toks { display: grid; gap: 5px; }
+.rl-toks div { display: flex; align-items: center; gap: 4px; overflow: hidden; }
+.rl-toks span { flex: none; width: 60px; font-size: 11.5px; color: var(--ink-2); }
+.rl-toks b { flex: none; font: 500 11.5px/1 var(--mono); padding: 5px 6px; border-radius: 6px; color: var(--ink); background: var(--stage); }
+.rl-toks .mine b { background: #dfebf9; }
+.rl-race { display: grid; gap: 7px; }
+.rl-race div { display: flex; align-items: center; gap: 7px; height: 17px; }
+.rl-race span { flex: none; width: 26px; font: 500 12px var(--mono); letter-spacing: 0; color: var(--ink-2); }
+.rl-race i { display: block; height: 14px; border-radius: 0 4px 4px 0; }
+.rl-race .old { background: var(--s1); opacity: .38; } .rl-race .new { background: var(--s1); }
+.rl-race .new.lost { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ghost); }
+.rl-race b { font: 600 12.5px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rl-verdict { position: absolute; top: 13px; right: 14px; padding: 3px 10px 4px; border-radius: 980px; font: 600 12px/1.3 var(--sans); background: var(--s1); color: #fff; }
+.rl-verdict.no { background: #fff; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--ghost); }
+
+.rl-core { position: relative; grid-area: 1 / 3 / 3 / 4; place-self: center; display: grid; justify-items: center; gap: 12px; text-align: center; padding-top: 32px; }
+.rl-engine { position: relative; width: 174px; height: 172px; }
+.rl-engine svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.rl-engine .foot { fill: var(--stage); stroke: #b9b9c0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.rl-engine .rim { fill: none; stroke: #fff; stroke-width: 1; }
+.rl-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--ink-2); }
+.rl-ver { position: absolute; top: -34px; left: 50%; translate: -50% 0; padding: 6px 12px 7px; border-radius: 980px; background: var(--s1); color: #fff; font: 600 13px/1 var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 4px 14px rgba(42, 120, 214, .32); }
+.rl-ver b { display: inline; font: 700 19px/1 var(--display); letter-spacing: -.02em; color: inherit; margin-right: 4px; }
+
+.rl-scale { position: relative; height: 82px; margin-top: 34px; }
+.rl-scale > *, #rl-past i { position: absolute; }
+#rl-past { left: 0; right: 0; top: 0; }
+.rl-line { left: 0; right: 0; top: 40px; height: 6px; border-radius: 3px; background: #e0e0e5; }
+.rl-ref { top: 35px; height: 16px; border-radius: 3px; } .rl-ref.llama { background: var(--s2); } .rl-ref.cap { z-index: 1; width: 2px; margin-left: -1px; background: var(--ink); }
+.rl-reft { top: 57px; font-size: 13px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; transform: translateX(-50%); } .rl-reft b { font-weight: 600; color: var(--ink); }
+.rl-unit { left: 0; top: 57px; font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+#rl-past i { top: 40px; height: 6px; width: 2px; margin-left: -1px; background: var(--s1); opacity: .55; }
+.rl-mark { top: 36px; height: 14px; border-radius: 7px; background: var(--s1); box-shadow: 0 0 0 3px var(--stage); }
+.rl-now { top: 7px; font-size: 13px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.rl-now b { font: 700 17px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.rl-drop { width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2.5px solid var(--ghost); background: #fff; top: 43px; box-shadow: 0 0 0 2px var(--stage); }
+.rl figcaption { margin-top: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.rl figcaption span { max-width: 62em; }
+.rl .replay { min-width: 76px; }
+
+@media (max-width: 1040px) {
+  .rl-stage { padding: 26px 14px 20px; }
+  .rl-loop { max-width: 600px; margin: 0 auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto 142px auto 142px auto; row-gap: 26px; column-gap: 12px; }
+  .rl-in { grid-column: 1 / 3; grid-template-columns: calc(50% - 6px) auto; align-items: center; justify-content: start; gap: 6px; margin: 0; text-align: left; width: 100%; }
+  .rl-in p { justify-self: start; }
+  .rl-model { grid-row: 1; } .rl-gpu { grid-row: 5; } .rl-model > img { height: 84px; } .rl-card3 { width: 124px; }
+  .rl-step[data-s="0"] { grid-area: 2 / 1; } .rl-step[data-s="1"] { grid-area: 2 / 2; }
+  .rl-core { grid-area: 3 / 1 / 4 / 3; padding-top: 34px; } .rl-step[data-s="3"] { grid-area: 4 / 1; } .rl-step[data-s="2"] { grid-area: 4 / 2; }
+  .rl-core p > span { max-width: 11em; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .rl-engine { width: 128px; height: 127px; }
+  .rl-core b { font-size: 14px; } .rl-core p > span { font-size: 12px; } .rl-core { padding-top: 34px; }
+  .rl-step { padding: 12px 11px 12px; } .rl-q { font-size: 11.5px; } .rl-code { padding: 6px 7px; } .rl-code code { font-size: 9.5px; letter-spacing: -.03em; }
+  .rl-hyp p { white-space: normal; font-size: 12px; line-height: 1.25; } .rl-gain { margin-top: 6px; }
+  .rl-toks span, .rl-toks b:nth-of-type(3) { display: none; } .rl-code code { mask-image: linear-gradient(90deg, #000 84%, transparent); } .rl-toks b { font-size: 10.5px; padding: 5px; }
+  .rl-race b { font-size: 11.5px; } .rl-race span { width: 22px; font-size: 11px; } .rl-race div { gap: 5px; }
+  .rl-verdict { top: 11px; right: 9px; padding: 2px 8px 3px; font-size: 11px; }
+  .rl-reft, .rl-now { font-size: 11.5px; } .rl-reft { text-align: center; } .rl-reft b { display: block; } .rl-scale { height: 104px; } .rl-unit { top: 90px; font-size: 11.5px; }
+  .rl figcaption { flex-direction: column; gap: 12px; }
 }

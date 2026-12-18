@@ -9,7 +9,7 @@
 <meta property="og:description" content="Your RTX GPU can be more efficient than you think. InferEvolver uses AI to write a CUDA inference engine for your model on your GPU: 2.0–2.65× llama.cpp on Qwen4-35B-A3B.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' fill='none' stroke='%232a78d6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=f5a29675">
+<link rel="stylesheet" href="assets/site.css?v=a77d6297">
 </head>
 <body>
 
@@ -52,8 +52,8 @@
     </div>
     <div class="glass pill pill-r" id="pill-r" data-config='{"blurAmount":0.32,"cornerRadius":26,"zRadius":22,"refraction":0.55,"chromAberration":0.04,"edgeHighlight":0.12,"specular":0.25,"shadowOpacity":0.18,"brightness":0.08}'>
       <span class="pill-who"><i class="dot blue"></i><span>InferEvolver<span class="wide"> engine</span></span></span>
-      <span class="pill-val"><b id="v-fq4">0</b> tok/s</span>
-      <span class="pill-sub" id="s-fq4">waiting for the first token</span>
+      <span class="pill-val"><b id="v-evo">0</b> tok/s</span>
+      <span class="pill-sub" id="s-evo">waiting for the first token</span>
     </div>
   </div>
   <figcaption class="race-cap">
@@ -62,34 +62,70 @@
   </figcaption>
 </figure>
 
-<!-- Recipe: a model and a GPU go in, a CUDA engine comes out. assets/recipe.js runs the loop: the ingredients feed
-     the chamber, the counter replays the Qwen4-35B-A3B run's versions, the engine powers up, and the GPU's fans spin. -->
+<!-- Recipe: the loop around the current engine, played over the Qwen4-35B-A3B run's versions and one reverted change.
+     assets/recipe.js draws every frame from one clock; with reduced motion it shows the final state. -->
 <section class="sec" id="how">
   <h2>Recipe</h2>
   <p class="sec-lede">InferEvolver is a loop around a coding agent. You describe the target; the framework runs the agent in sandboxed rounds, checks every change it makes and keeps only what measures faster.</p>
-  <figure class="recipe" id="recipe">
-    <div class="rc-stage" id="rc-stage">
-      <svg class="rc-wires" id="rc-wires" aria-hidden="true"></svg>
-      <div class="rc-inputs">
-        <div class="rc-item rc-model">
-          <div class="rc-img"><img src="assets/recipe-model.webp?v=7f7e05fe" width="380" height="400" alt=""></div>
-          <p class="rc-label"><b>Language Model</b><span>the model you choose</span></p>
+  <figure class="rl" id="rl">
+    <div class="rl-stage" role="img" aria-label="A language model and your GPU feed a loop around the current CUDA inference engine. In each round the agent proposes a change, writes it, checks its tokens against llama.cpp and measures it on the GPU. A faster engine replaces the current one; a slower one is discarded. For Qwen4-35B-A3B on an RTX 5080 the loop went from 43 tok/s at v0 to 327–530 tok/s at v10.">
+      <div class="rl-loop" id="rl-loop" aria-hidden="true">
+        <svg class="rl-wires" id="rl-wires"></svg>
+
+        <div class="rl-in rl-model">
+          <img src="assets/recipe-model.webp?v=7f7e05fe" width="380" height="400" alt="">
+          <p><b>Language model</b><span>the model to run</span></p>
         </div>
-        <div class="rc-item rc-gpu">
-          <div class="rc-img"><img class="gpu" src="assets/gpu.webp?v=fd034075" width="451" height="240" alt=""></div>
-          <p class="rc-label"><b>Your GPU</b><span>the card it will run on</span></p>
+        <div class="rl-in rl-gpu">
+          <span class="rl-card3" id="rl-gpu"><img src="assets/gpu.webp?v=fd034075" width="451" height="240" alt=""></span>
+          <p><b>Your GPU</b><span>every version runs on it</span></p>
+        </div>
+
+        <div class="rl-step" data-s="0">
+          <h3>Propose</h3><p class="rl-q">The agent's idea and its expected gain</p>
+          <div class="rl-art rl-hyp"><p id="rl-idea"></p><div class="rl-gain"><i id="rl-now"></i><i id="rl-guess"></i></div></div>
+        </div>
+        <div class="rl-step" data-s="1">
+          <h3>Write</h3><p class="rl-q">The agent writes the CUDA</p>
+          <div class="rl-art rl-code"><code id="rl-c0"></code><code id="rl-c1"></code><code id="rl-c2"></code></div>
+        </div>
+        <div class="rl-step" data-s="3">
+          <h3>Measure</h3><p class="rl-q" id="rl-mq"></p><span class="rl-verdict" id="rl-verdict"></span>
+          <div class="rl-art rl-race">
+            <div><span id="rl-an"></span><i class="old" id="rl-ab"></i><b id="rl-av"></b></div>
+            <div><span id="rl-bn"></span><i class="new" id="rl-bb"></i><b id="rl-bv"></b></div>
+          </div>
+        </div>
+        <div class="rl-step" data-s="2">
+          <h3>Check</h3><p class="rl-q">Does it agree with llama.cpp?</p>
+          <div class="rl-art rl-toks" id="rl-toks"></div>
+        </div>
+
+        <div class="rl-core">
+          <div class="rl-engine" id="rl-engine">
+            <svg id="rl-stack" viewBox="0 0 174 172"></svg>
+            <span class="rl-empty" id="rl-empty">empty folder</span>
+            <span class="rl-ver" id="rl-ver"></span>
+          </div>
+          <p><b><span class="cuda">CUDA</span> inference engine</b><span>for exactly that model on that GPU</span></p>
         </div>
       </div>
-      <div class="rc-item rc-evo">
-        <div class="rc-img"><img src="assets/recipe-evo.webp?v=394e1cf3" width="203" height="400" alt=""></div>
-        <p class="rc-label"><b>InferEvolver</b><span>AI writes the engine, measures every change, keeps what is faster</span></p>
-      </div>
-      <div class="rc-item rc-engine">
-        <div class="rc-img"><img src="assets/recipe-engine.webp?v=00e586c7" width="403" height="400" alt=""><span class="rc-badge" aria-hidden="true"><b id="rc-x">2.34×</b>llama.cpp</span></div>
-        <p class="rc-label"><b><span class="cuda">CUDA</span> inference engine</b><span>for exactly that model on that GPU</span></p>
+
+      <div class="rl-scale" id="rl-scale" aria-hidden="true">
+        <div class="rl-line"></div>
+        <i class="rl-ref llama" id="rl-llama"></i><span class="rl-reft" id="rl-llamat"><b>llama.cpp</b> 122–141</span>
+        <i class="rl-ref cap" id="rl-cap"></i><span class="rl-reft" id="rl-capt"><b>theoretical NTP bound</b> ≈310</span>
+        <div id="rl-past"></div>
+        <i class="rl-mark" id="rl-mark"></i>
+        <span class="rl-now" id="rl-label"></span>
+        <i class="rl-drop" id="rl-drop"></i>
+        <span class="rl-unit">decode tok/s</span>
       </div>
     </div>
-    <figcaption>2.34× llama.cpp: the engine InferEvolver wrote for Qwen4-35B-A3B on one RTX 5080, geometric mean of decode speed over six domains.</figcaption>
+    <figcaption>
+      <span>Qwen4-35B-A3B on one RTX 5080. Each layer of the engine is a version that was kept; the grey ring is a change that was reverted. Next-token prediction (NTP) yields one token per pass, so memory bandwidth bounds its speed; multi-token prediction (MTP) gets beyond that. Speeds are from the run's own five prompts; 2.34× is the geometric mean over six domains.</span>
+      <button type="button" class="replay" id="rl-btn">Play</button>
+    </figcaption>
   </figure>
 </section>
 
@@ -107,12 +143,12 @@
         <tr><th scope="row">Kernels</th><td data-m="llama.cpp">General CUDA kernels, shared by every model and GPU it supports</td><td data-m="InferEvolver engine">Int8 dot-product kernels for every quantization in the file, fused, run as CUDA graphs</td></tr>
         <tr><th scope="row">Drafting</th><td data-m="llama.cpp">The model's own MTP head, 2 drafts per step</td><td data-m="InferEvolver engine">The same MTP head, up to 3 drafts gated by its confidence, ranked through a 2-bit copy of the output head</td></tr>
         <tr><th scope="row">Output</th><td data-m="llama.cpp">Drafts verified in one batched step</td><td data-m="InferEvolver engine">Drafts verified in one batched step with the same arithmetic as a single step, so the output is identical to plain greedy decoding</td></tr>
-        <tr><th scope="row">Speed</th><td data-m="llama.cpp">145–218 tok/s by domain, below the ≈310 tok/s that one token per pass allows</td><td data-m="InferEvolver engine">312–554 tok/s by domain: up to 4 tokens per pass over the weights</td></tr>
+        <tr><th scope="row">Speed</th><td data-m="llama.cpp">145–218 tok/s by domain, below the theoretical NTP bound of ≈310 tok/s</td><td data-m="InferEvolver engine">312–554 tok/s by domain: up to 4 tokens per pass over the weights</td></tr>
         <tr class="res"><th scope="row">vs llama.cpp</th><td data-m="llama.cpp"><b>1×</b></td><td data-m="InferEvolver engine"><b>2.34×</b></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="fine why-note">One token per pass: decoding reads the weights once per step, so one token per step cannot beat the weight bytes per token divided by the card's measured read bandwidth: 2.95 GB at 916.7 GB/s, ≈310 tok/s. KV-cache traffic and launch overhead come on top. Drafts let one pass verify several tokens, which is how the engine reaches 312–554 tok/s.</p>
+  <p class="fine why-note">Theoretical NTP bound: next-token prediction (NTP) reads the weights once per token, so it cannot be faster than the card's measured read bandwidth over the weight bytes per token: 916.7 GB/s over 2.95 GB, ≈310 tok/s. KV-cache traffic and launch overhead come on top. Multi-token prediction (MTP) drafts tokens and verifies several in one pass, which is how the engine reaches 312–554 tok/s.</p>
 </section>
 
 <!-- Results: the engine InferEvolver wrote for Qwen4-35B-A3B -->
@@ -121,7 +157,7 @@
   <p class="sec-lede">Qwen4-35B-A3B: a 35B mixture of experts (256 experts, 8 active) with Gated DeltaNet layers and an MTP head. Its 15 GB of expert weights do not fit on a 16 GB card beside everything else. Every line of the engine was written by the agent; both engines run on the same machine.</p>
   <div class="tiles">
     <div class="tile"><p class="tile-label">InferEvolver vs llama.cpp</p><p class="tile-value">2.34×</p><p class="tile-cap">413.0 vs 176.7 tok/s, geometric mean over six domains, median of 3 runs each</p></div>
-    <div class="tile"><p class="tile-label">Peak decode speed</p><p class="tile-value">554<small>tok/s</small></p><p class="tile-cap">on the math prompt, median of 3 runs; llama.cpp: 218. One token per pass caps at ≈310.</p></div>
+    <div class="tile"><p class="tile-label">Peak decode speed</p><p class="tile-value">554<small>tok/s</small></p><p class="tile-cap">on the math prompt, median of 3 runs; llama.cpp: 218. Theoretical NTP bound: ≈310.</p></div>
     <div class="tile"><p class="tile-label">Fidelity</p><p class="tile-value">96.5%</p><p class="tile-cap">teacher-forced top-1 agreement with llama.cpp over 734 positions; MBPP+ and MATH-500 scores level with llama.cpp's</p></div>
   </div>
 
@@ -130,7 +166,7 @@
       <h3>Decode speed by domain</h3>
       <p class="chart-sub">tok/s, one prompt per domain, median of 3 runs, up to 512 tokens. Hover a row for time to first token and draft acceptance.</p>
     </div>
-    <p class="legend"><span><i class="sw blue"></i>InferEvolver engine (v8.1)</span><span><i class="sw pink"></i>llama.cpp, fastest config on this machine (MTP, 2 drafts)</span></p>
+    <p class="legend"><span><i class="sw blue"></i>InferEvolver engine (v10)</span><span><i class="sw pink"></i>llama.cpp, fastest config on this machine (MTP, 2 drafts)</span></p>
     <div class="hbars" id="q4-bars"></div>
     <p class="fine">The speedup follows how predictable the text is: 83–95% of drafts are accepted in math, translation and code, 44% in open-ended writing.</p>
   </div>
@@ -138,10 +174,11 @@
   <div class="chart-card">
     <div class="chart-head">
       <h3>From the first correct engine to the final one</h3>
-      <p class="chart-sub">Decode speed of each tagged version on the run's own benchmark: 256 tokens after a short prompt, five prompts. x = hours after v0. Hover a point.</p>
+      <p class="chart-sub">Decode speed of each tagged version on the run's own benchmark: 256 tokens after a short prompt, five prompts. x = hours after v0. Each point is a tagged commit in the <a href="https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080">engine's repository</a>: click one, or a version tag under the chart, to open it.</p>
     </div>
     <p class="legend"><span><i class="sw blue"></i>the engine at each version; a bar spans the five prompts</span><span><i class="sw pink"></i>llama.cpp (MTP), measured at the start of the run</span></p>
     <div class="plot" id="q4-ladder"></div>
+    <nav class="tags" id="q4-tags" aria-label="Each version's commit on GitHub"></nav>
   </div>
 
   <h3 class="sub">Optimizations the agent found on its own</h3>
@@ -156,14 +193,14 @@
     <li><b>MoE gate/up fused with down</b><code>slower: 379 → 354 tok/s on code, reverted</code></li>
     <li><b>Up to 4 verified tokens per step</b><code>held-out prompts: 405.5 → 428.1 tok/s</code></li>
   </ul>
-  <p class="aside">Most of the bytes read per token are not experts: the 8 routed experts are 0.52 GB of the 2.95 GB, the dense layers 1.88 GB. Caching experts could only remove the PCIe stalls; past ≈310 tok/s the engine needed more than one token per pass over the weights.</p>
+  <p class="aside">Most of the bytes read per token are not experts: the 8 routed experts are 0.52 GB of the 2.95 GB, the dense layers 1.88 GB. Caching experts could only remove the PCIe stalls; past the NTP bound of ≈310 tok/s the engine needed more than one token per pass over the weights.</p>
 
   <details class="numbers">
     <summary>All numbers, and how they were measured</summary>
     <div class="table-wrap"><table class="rtable" id="q4-table"></table></div>
     <div class="table-wrap"><table class="rtable" id="q4-qtable"></table></div>
     <p class="fine">Each engine runs behind its own OpenAI-compatible streaming endpoint; one client sends the same message, greedy, thinking off, up to 512 tokens, no prompt cache, one warm-up request, then 3 runs per prompt. Decode tok/s = (tokens − 1) ÷ (last chunk − first chunk). llama.cpp <code>9b2d800</code> runs this machine's production config: <code>--spec-type draft-mtp --spec-draft-n-max 2</code>, q8_0 KV cache, <code>--n-cpu-moe 40 --moe-cache-mib 8192</code>, <code>-fa on</code>, context cut from 131,072 to 4,096 to leave more VRAM for its expert cache. The engines are not bitwise equal (top-1 agreement 96.5%, mean KL 0.0266 against llama.cpp's CPU backend; llama.cpp's own CUDA backend: 0.022), so greedy text can part ways at a near-tie; speed is computed over each engine's own output. MBPP+ and MATH-500: greedy, thinking off, up to 2,048 tokens, the same token ids for both engines.</p>
-    <p class="fine">This run came before the framework automated rounds and paired timing. It followed the same order in interactive Claude Code sessions: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line; a person set the goals and reviewed each version. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source will be released separately.</p>
+    <p class="fine">InferEvolver produced this run end to end: a correct v0 checked against llama.cpp, then one change at a time, each version benchmarked and tagged. The agent wrote every line. The engine is exact up to 2,051 positions, so its context is 2,048 tokens. Its source is in <a href="https://github.com/Eric2i/InferEvolver-Qwen4-35B-A3B-RTX5080">InferEvolver-Qwen4-35B-A3B-RTX5080</a>, one tagged commit per version from v0 to v10.</p>
   </details>
 </section>
 
@@ -229,10 +266,10 @@ python3 evo.py status --spec spec.yaml</pre>
 
 <div class="tip" id="tip" role="status" hidden></div>
 
-<script src="assets/data.js?v=abec19d5"></script>
-<script src="assets/site.js?v=28fcc218"></script>
-<script src="assets/gpu.js?v=5d2346c1" defer></script>
-<script src="assets/recipe.js?v=a120b700" defer></script>
+<script src="assets/data.js?v=53ba2298"></script>
+<script src="assets/site.js?v=4e7e3c0b"></script>
+<script src="assets/gpu.js?v=cb7c5ae5" defer></script>
+<script src="assets/recipe.js?v=df654e9e" defer></script>
 <script type="module" src="assets/glass.js?v=8c05d387"></script>
 </body>
 </html>

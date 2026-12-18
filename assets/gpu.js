@@ -1,10 +1,10 @@
-/* The GPU's spinning fans. GPUFans.attach(img) wraps a copy of the GPU render (assets/gpu.webp) and lays a rotor over
+/* The GPU's spinning fans. attach(img) wraps a copy of the GPU render (assets/gpu.webp) and lays a rotor over
    each fan: a front-on texture (assets/gpu-fan-N.webp, cut from the render by build/gpu_fans.py) turning inside a box
    that a CSS matrix() maps onto the fan's ellipse, so the spin follows the card's perspective. The hub caps stay in
    the base image. A motion-blurred copy fades in at speed, and the rotors stop on a whole turn so they line up with
    the still image, which shows again at rest.
-   The subtitle's GPU spins up as the pointer comes near (or on a tap) and its wind blows the words after it away;
-   the recipe drives its own GPU (assets/recipe.js). */
+   The subtitle's GPU spins up as the pointer comes near (or on a tap) and its wind blows the words after it away.
+   The Recipe's GPU (assets/recipe.js) turns the same rotors from its own clock. */
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,7 +72,6 @@
     ctl.level = () => speed / MAX;
     return ctl;
   }
-  window.GPUFans = { attach };
 
   // The subtitle: spin with the pointer's distance from the card, and let the fans' wind blow the words after it.
   const img = document.querySelector(".subtitle .gpu");
